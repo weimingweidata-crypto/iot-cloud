@@ -1,0 +1,39 @@
+name: PolarDynamics IoT Cloud CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  backend-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run Pure Domain Unit Tests & ArchUnit Hexagonal Guardrails
+        run: mvn -f backend/pom.xml test
+      - name: Build Executable Backend JAR
+        run: mvn -f backend/pom.xml package -DskipTests
+
+  frontend-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install & Build All Frontend Packages (shared-api, admin-web, rider-app)
+        working-directory: frontend
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm build

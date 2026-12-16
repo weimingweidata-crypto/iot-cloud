@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极星动力 PolarDynamics · 电动车智能网联云平台 — 原型总览</title>
+<style>
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --green: #00a870;
+        --ink: #0f172a;
+        --text: #334155;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --warn: #d97706;
+        --danger: #dc2626;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    .page { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; }
+
+    /* ===== 顶部 Hero ===== */
+    .hero {
+        background: linear-gradient(135deg, #0b1220 0%, #12305e 55%, #0d5b46 100%);
+        border-radius: 16px; color: #fff; padding: 44px 44px 36px; position: relative; overflow: hidden;
+    }
+    .hero::after {
+        content: ""; position: absolute; right: -80px; top: -80px; width: 360px; height: 360px;
+        border-radius: 50%; background: radial-gradient(circle, rgba(0,200,140,.25), transparent 70%);
+    }
+    .hero-tag {
+        display: inline-block; font-size: 12px; letter-spacing: 2px; padding: 4px 12px;
+        border: 1px solid rgba(255,255,255,.35); border-radius: 999px; margin-bottom: 14px; color: #a7f3d0;
+    }
+    .hero h1 { font-size: 34px; letter-spacing: 1px; }
+    .hero h1 span { color: #34d399; }
+    .hero p.sub { margin-top: 10px; max-width: 760px; color: #cbd5e1; font-size: 15px; }
+    .hero-meta { display: flex; gap: 28px; margin-top: 26px; flex-wrap: wrap; }
+    .hero-meta .m b { font-size: 22px; display: block; color: #fff; }
+    .hero-meta .m i { font-style: normal; font-size: 12px; color: #94a3b8; }
+
+    /* ===== 入口卡片 ===== */
+    .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    .entry {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 26px 28px; text-decoration: none; color: var(--ink);
+        display: flex; gap: 20px; align-items: flex-start; transition: all .2s;
+        box-shadow: 0 1px 3px rgba(15,23,42,.05);
+    }
+    .entry:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(37,99,235,.14); }
+    .entry .ico {
+        width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .entry.admin .ico { background: #eff6ff; color: var(--primary); }
+    .entry.app .ico { background: #ecfdf5; color: var(--green); }
+    .entry h3 { font-size: 19px; color: var(--ink); }
+    .entry p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .entry .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .entry .chips span {
+        font-size: 11px; padding: 2px 10px; border-radius: 999px;
+        background: #f1f5f9; color: #475569; border: 1px solid var(--line);
+    }
+    .entry .go { margin-left: auto; align-self: center; color: var(--primary); font-size: 13px; white-space: nowrap; }
+    /* ===== 工业级入口升级：模块化详情 ===== */
+    .entry.expanded { flex-direction: column; align-items: stretch; padding: 24px 24px 20px; gap: 12px; }
+    .entry.expanded > .head { display: flex; align-items: flex-start; gap: 20px; }
+    .entry .mod-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .entry .mod-group { border-radius: 11px; padding: 11px 12px; border: 1px solid var(--line); background: #fafbfc; }
+    .entry.admin .mod-group.a { background: linear-gradient(135deg,#eff6ff,#dbeafe); border-color: #bfdbfe; }
+    .entry.admin .mod-group.b { background: linear-gradient(135deg,#fef3c7,#fde68a); border-color: #fcd34d; }
+    .entry.app .mod-group.a { background: linear-gradient(135deg,#ecfdf5,#d1fae5); border-color: #a7f3d0; }
+    .entry.app .mod-group.b { background: linear-gradient(135deg,#1e2a45,#0f172a); border-color: #334155; color: #e2e8f0; }
+    .entry .mod-group h5 { font-size: 12.5px; display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .entry .mod-group.admin .a h5, .entry .mod-group.admin .b h5 { color: #92400e; }
+    .entry.app .mod-group.a h5 { color: #065f46; }
+    .entry.app .mod-group.b h5 { color: #7dd8b5; }
+    .entry .mod-group ul { margin: 0; padding-left: 14px; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+    .entry.app .mod-group.b ul { color: #cbd5e1; }
+    .entry .mod-group ul li b { color: var(--ink); font-weight: 700; }
+    .entry.app .mod-group.b ul li b { color: #4fd6a5; }
+    .entry .mod-group .pill {
+        display: inline-block; font-size: 9.5px; padding: 1px 6px; border-radius: 999px;
+        background: rgba(255,255,255,.7); color: #1e293b; margin-left: 4px; font-weight: 700;
+    }
+    .entry.app .mod-group.b .pill { background: rgba(79,214,165,.2); color: #4fd6a5; }
+    .entry .mod-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .entry .mod-foot .chips { margin-top: 0; }
+    .entry .mod-foot .go { font-weight: 700; font-size: 13.5px; }
+    /* ===== 战术→战略 映射 ===== */
+    .ts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ts-col { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+    .ts-col h4 { font-size: 15px; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .ts-col .sub { font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+    .ts-row { display: grid; grid-template-columns: 1fr 26px 1fr; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line); }
+    .ts-row:first-of-type { border-top: none; }
+    .ts-tac { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 12px; color: var(--ink); }
+    .ts-tac b { color: #0f172a; }
+    .ts-arrow { color: var(--primary); font-size: 18px; text-align: center; font-weight: 700; }
+    .ts-strat { background: linear-gradient(135deg,#1e2a45,#0f172a); border-radius: 9px; padding: 9px 11px; color: #fff; font-size: 12px; }
+    .ts-strat b { color: #4fd6a5; }
+    .ts-strat small { display: block; font-size: 10.5px; color: #94a3b8; margin-top: 2px; line-height: 1.5; }
+    .ts-arc { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 14px 18px; background: linear-gradient(135deg,#0c1f3a,#0d5b46); border-radius: 12px; color: #fff; flex-wrap: wrap; gap: 12px; }
+    .ts-arc b { color: #4fd6a5; font-size: 14px; }
+    .ts-arc .step { text-align: center; }
+    .ts-arc .step small { display: block; font-size: 10.5px; color: #94a3b8; }
+    .ts-arc .arr { color: #4fd6a5; font-size: 18px; }
+    @media (max-width: 1100px) { .ts-grid { grid-template-columns: 1fr; } }
+
+    /* ===== 区块 ===== */
+    section.block { margin-top: 40px; }
+    .block-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+    .block-head h2 { font-size: 20px; color: var(--ink); }
+    .block-head .en { font-size: 12px; color: #94a3b8; letter-spacing: 1px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+
+    /* ===== 对标分析表 ===== */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f8fafc; color: var(--ink); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; }
+    .t-full { background: #dcfce7; color: #15803d; }
+    .t-part { background: #fef9c3; color: #a16207; }
+    .t-none { background: #f1f5f9; color: #94a3b8; }
+    .t-plan { background: #dbeafe; color: #1d4ed8; }
+
+    /* ===== 业务链路 ===== */
+    .chain { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .chain .node { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 14px 12px; text-align: center; position: relative; }
+    .chain .node b { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .chain .node i { font-style: normal; font-size: 11px; color: var(--muted); display: block; line-height: 1.5; }
+    .chain .node::after {
+        content: ""; position: absolute; right: -8px; top: 50%; width: 6px; height: 6px;
+        border-top: 2px solid #94a3b8; border-right: 2px solid #94a3b8; transform: translateY(-50%) rotate(45deg);
+    }
+    .chain .node:last-child::after { display: none; }
+    .chain .node.hot { border-color: #86efac; background: #f0fdf4; }
+
+    /* ===== 角色矩阵 ===== */
+    .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .role { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: #fff; }
+    .role h4 { font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .role .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .role ul { margin: 10px 0 0 16px; font-size: 12.5px; color: var(--muted); }
+    .role ul li { margin-bottom: 3px; }
+
+    /* ===== 功能地图 ===== */
+    .fmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .fgroup { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    .fgroup .ghead { padding: 10px 14px; font-size: 13px; font-weight: 600; color: #fff; }
+    .fgroup ul { list-style: none; padding: 10px 14px 12px; }
+    .fgroup ul li { font-size: 12.5px; color: var(--text); padding: 4px 0; border-bottom: 1px dashed #f1f5f9; }
+    .fgroup ul li:last-child { border-bottom: none; }
+    .fgroup ul li b { color: var(--ink); font-weight: 500; }
+    .g1 .ghead { background: #2563eb; } .g2 .ghead { background: #0f766e; }
+    .g3 .ghead { background: #b45309; } .g4 .ghead { background: #7c3aed; }
+    .g5 .ghead { background: #be185d; } .g6 .ghead { background: #4d7c0f; }
+    .g7 .ghead { background: #0369a1; } .g8 .ghead { background: #475569; }
+
+    /* ===== 技术架构 ===== */
+    .arch { display: flex; flex-direction: column; gap: 10px; }
+    .arch .layer { display: flex; align-items: stretch; gap: 10px; }
+    .arch .lname {
+        width: 108px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+        font-size: 12.5px; font-weight: 600; color: #fff; text-align: center; line-height: 1.4; padding: 8px;
+    }
+    .arch .items { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; align-content: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .arch .it { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; font-size: 12.5px; color: var(--text); }
+    .arch .it.core { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    .arch .arrow-line { text-align: center; color: #94a3b8; font-size: 11px; letter-spacing: 4px; }
+
+    .foot { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 48px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    @media (max-width: 960px) {
+        .entries, .roles, .fmap { grid-template-columns: 1fr; }
+        .chain { grid-template-columns: repeat(3, 1fr); }
+        .chain .node:nth-child(3)::after { display: none; }
+    }
+
+    /* ===== 深度优化：六大核心创新 ===== */
+    .innov-tabs { display:flex; gap:0; background:#eef2f7; border-radius:11px; padding:5px; width:fit-content; margin-bottom:18px; }
+    .innov-tabs .itab { padding:9px 22px; font-size:12.5px; font-weight:600; color:#64748b; border-radius:8px; cursor:pointer; transition:all .2s; }
+    .innov-tabs .itab.on { background:#fff; color:#0f172a; box-shadow:0 1px 4px rgba(15,23,42,.08); }
+    .innov { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .iv { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; position:relative; overflow:hidden; }
+    .iv::before { content:''; position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,#2563eb,#7c3aed); }
+    .iv.gold::before { background:linear-gradient(90deg,#d97706,#b45309); }
+    .iv.green::before { background:linear-gradient(90deg,#16a34a,#0d9488); }
+    .iv.red::before { background:linear-gradient(90deg,#dc2626,#be185d); }
+    .iv.purple::before { background:linear-gradient(90deg,#7c3aed,#2563eb); }
+    .iv.cyan::before { background:linear-gradient(90deg,#0d9488,#0e7490); }
+    .iv.violet::before { background:linear-gradient(90deg,#7c3aed,#be185d); }
+    .iv.orange::before { background:linear-gradient(90deg,#f59e0b,#dc2626); }
+    .iv.coral::before { background:linear-gradient(90deg,#fb7185,#f43f5e); }
+    .iv.azure::before { background:linear-gradient(90deg,#06b6d4,#0c4a6e); }
+    .iv.skyblue::before { background:linear-gradient(90deg,#0ea5e9,#06b6d4); }
+    .iv.magenta::before { background:linear-gradient(90deg,#c026d3,#7c3aed); }
+    .ivSectionTitle { grid-column: 1 / -1; font-size:16px; font-weight:800; color:#0f172a; padding:18px 0 6px; border-bottom:2px solid #0d5b46; margin-top:24px; letter-spacing:1px; }
+    .ivSectionTitle::before { content:'⚡'; margin-right:8px; font-size:18px; }
+    .iv .no { position:absolute; top:10px; right:14px; font-size:30px; font-weight:800; color:#eff3f8; }
+    .iv h4 { margin:4px 0 8px; font-size:15px; color:#0f172a; }
+    .iv h4 em { font-style:normal; font-size:11px; color:#2563eb; background:#eff6ff; border-radius:4px; padding:2px 6px; margin-left:6px; vertical-align:1px; }
+    .iv p { font-size:12.5px; color:#475569; line-height:1.7; margin:0; }
+    .iv .vs { margin-top:8px; padding-top:8px; border-top:1px dashed #e2e8f0; font-size:11.5px; color:#94a3b8; }
+    .iv .vs b { color:#0d9488; }
+    .iv.inv .kpi { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0 4px; }
+    .iv.inv .kpi div { background:#f8fafc; border-radius:6px; padding:6px 9px; }
+    .iv.inv .kpi .v { font-size:13.5px; font-weight:800; color:#0f172a; line-height:1.1; }
+    .iv.inv .kpi .v i { font-style:normal; font-size:10px; color:#64748b; font-weight:500; margin-left:2px; }
+    .iv.inv .kpi .l { font-size:10px; color:#94a3b8; margin-top:2px; }
+    .iv.inv .bar { font-size:10.5px; color:#94a3b8; margin-top:6px; }
+    .iv.inv .bar i { display:block; height:5px; border-radius:3px; background:linear-gradient(90deg,#d97706,#fbbf24); margin-top:3px; }
+    .iv.cend .scene { background:#f0fdf4; border-left:3px solid #16a34a; padding:8px 10px; border-radius:0 7px 7px 0; margin-top:9px; font-size:11.5px; color:#166534; line-height:1.65; }
+    .iv.cend .scene b { color:#0f172a; }
+    .iv.cend .quote { margin-top:8px; font-size:11.5px; color:#475569; padding:8px 10px; background:#f8fafc; border-radius:7px; border:1px solid #e2e8f0; }
+    .iv.cend .stars { color:#f59e0b; font-size:11.5px; margin-top:5px; }
+    @media (max-width:980px){ .innov { grid-template-columns:1fr; } }
+
+    /* ===== 大数据量支撑表 ===== */
+    .scale-kpi { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:14px; }
+    .sk { background:linear-gradient(180deg,#0f172a,#1e293b); border-radius:10px; padding:12px 10px; text-align:center; }
+    .sk b { display:block; font-size:19px; color:#fff; font-weight:800; }
+    .sk b i { font-style:normal; font-size:11px; color:#7dd3fc; font-weight:600; }
+    .sk span { font-size:11px; color:#94a3b8; }
+    @media (max-width:1100px){ .scale-kpi { grid-template-columns:repeat(3,1fr); } }
+
+    /* ===== GTM 阶段 ===== */
+    .gtm { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px; }
+    .gph { background:#fff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; }
+    .gph .gh { padding:10px 16px; color:#fff; font-size:13px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+    .gph .gh i { font-style:normal; font-size:11px; opacity:.85; font-weight:500; }
+    .gph ul { list-style:none; margin:0; padding:12px 16px; }
+    .gph li { font-size:12.5px; color:#475569; line-height:1.9; padding-left:16px; position:relative; }
+    .gph li::before { content:'▸'; position:absolute; left:0; color:#2563eb; }
+    .gph li b { color:#0f172a; }
+    .pain { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .pn { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+    .pn h5 { margin:0 0 6px; font-size:13px; color:#be185d; }
+    .pn p { margin:0; font-size:12px; color:#475569; line-height:1.7; }
+    .pn p b { color:#0d9488; }
+    @media (max-width:980px){ .gtm,.pain { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+    <!-- ================= HERO ================= -->
+    <div class="hero">
+        <div class="hero-tag">INDUSTRIAL PROTOTYPE · V2.6</div>
+        <h1>极星动力 PolarDynamics <span>电动车智能网联云平台</span></h1>
+        <p class="sub">
+            面向两轮电动车（电自 / 电轻摩 / 电摩）整车厂的「车 · 人 · 电 · 店 · 服务」一体化云端平台。
+            覆盖车辆全生命周期（出厂 → 激活 → 使用 → 售后 → 报废）、IoT 实时监控、电池资产管理、OTA、
+            用户运营与经销商体系，对标雅迪智行、爱玛出行、九号 RideyGo、台铃智能的头部能力。
+        </p>
+        <div class="hero-meta">
+            <div class="m"><b>14</b><i>后台功能模块</i></div>
+            <div class="m"><b>14</b><i>APP 页面原型</i></div>
+            <div class="m"><b>6</b><i>核心创新引擎</i></div>
+            <div class="m"><b>3</b><i>端（云平台 / APP / 开放平台）</i></div>
+        </div>
+    </div>
+
+    <!-- ================= 原型入口（工业级深度扩写） ================= -->
+    <div class="entries">
+        <a class="entry admin expanded" href="admin-platform.html">
+            <div class="head">
+                <div class="ico">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 8h4M7 11h7"/></svg>
+                </div>
+                <div style="flex:1">
+                    <h3>云端后台操作平台（Web 管理端）<span style="font-size:11px;background:linear-gradient(90deg,#1e2a45,#0f172a);color:#4fd6a5;padding:2px 8px;border-radius:999px;margin-left:6px;letter-spacing:.5px">工业级 · POLAR OPS</span></h3>
+                    <p>从单点工具 → <b>工业级能源运营 + MaaS 调度指挥</b>双中台：把车电资产、V2G 调峰、全国碳交易、顺风撮合、AI 模型工厂汇聚到统一作战室</p>
+                </div>
+            </div>
+            <div class="mod-groups">
+                <div class="mod-group a">
+                    <h5>⚡ 极星能源运营中心 POLAR ENERGY OPS</h5>
+                    <ul>
+                        <li><b>电池资产证券化</b> RWA 平台 <span class="pill">5 阶段</span></li>
+                        <li><b>V2G 电网调峰</b> 调度控制台（国网结算）</li>
+                        <li><b>全国碳市场</b> 交易撮合 + CCER 持仓</li>
+                        <li><b>4,860 换电柜</b> 实时热力 · 补货预测</li>
+                        <li><b>电池全生命周期</b> 退役 / 梯次 / 回收</li>
+                    </ul>
+                </div>
+                <div class="mod-group b">
+                    <h5>🚦 POLAR MAAS 智能调度指挥中心</h5>
+                    <ul>
+                        <li><b>486 万车辆</b>实时在网态势大屏</li>
+                        <li><b>多模式出行链</b> AI 编排（电车+换电+地铁+顺风）</li>
+                        <li><b>顺风撮合引擎</b> 路线重合度 ≥70%</li>
+                        <li><b>SLA 仪表盘</b> · 模型 v3.2 在线推理</li>
+                        <li><b>同城货运 / 城际顺风 / 微公交</b> 5 场景</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-foot">
+                <div class="chips">
+                    <span>1440 设计稿</span><span>多级菜单</span><span>列表+详情+大屏</span><span>RBAC 权限</span>
+                    <span style="background:#1e2a45;color:#4fd6a5;border-color:#4fd6a5">能源作战室</span>
+                    <span style="background:#1e2a45;color:#a78bfa;border-color:#a78bfa">MaaS 指挥台</span>
+                </div>
+                <span class="go">打开原型 →</span>
+            </div>
+        </a>
+        <a class="entry app expanded" href="app-prototype.html">
+            <div class="head">
+                <div class="ico">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                </div>
+                <div style="flex:1">
+                    <h3>用户端 APP 原型（iOS / Android）<span style="font-size:11px;background:linear-gradient(90deg,#0a1f3a,#0d5b46);color:#4fd6a5;padding:2px 8px;border-radius:999px;margin-left:6px;letter-spacing:.5px">工业级 · 16 屏全景</span></h3>
+                    <p>从基础控车 → <b>极星能源中心 + AI 智慧出行调度</b>双引擎：电池当钱花、车辆 0 空驶、月省 ¥1,006</p>
+                </div>
+            </div>
+            <div class="mod-groups">
+                <div class="mod-group a">
+                    <h5>⚡ 极星能源中心（C 端 BaaS）</h5>
+                    <ul>
+                        <li><b>电池资产卡片</b> SOH 96% · 资产估值 ¥8,420</li>
+                        <li><b>V2G 调峰收益</b> ¥32.6/月自动到账</li>
+                        <li><b>碳账户</b> 186 tCO₂e 持仓 ¥16,105</li>
+                        <li><b>资产证券化认购</b> 年化 5.2%</li>
+                        <li><b>电池全生命周期溯源</b> 4 阶段</li>
+                    </ul>
+                </div>
+                <div class="mod-group b">
+                    <h5>🚦 AI 智慧出行调度（C 端 MaaS）</h5>
+                    <ul>
+                        <li><b>5 大场景</b> 个人 / 同城货运 / 城际顺风 / 微公交</li>
+                        <li><b>AI 多模式出行链</b> 6 段最优编排</li>
+                        <li><b>实时调度地图</b> 5G+北斗 · 3.6 万车在网</li>
+                        <li><b>顺风匹配</b> 0 空驶多赚 ¥27</li>
+                        <li><b>碳减排核算</b> GB/T 24040 合规</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mod-foot">
+                <div class="chips">
+                    <span>375×812</span><span>交互式模拟器</span><span>全页面画廊</span><span>深色科技风</span>
+                    <span style="background:#0a1f3a;color:#4fd6a5;border-color:#4fd6a5">POLAR ENERGY</span>
+                    <span style="background:#0a1f3a;color:#a78bfa;border-color:#a78bfa">POLAR MAAS</span>
+                </div>
+                <span class="go">打开原型 →</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- ================= 对标分析 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>头部企业能力对标</h2><span class="en">BENCHMARK</span></div>
+        <div class="card" style="padding:0; overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:150px">能力域</th>
+                        <th>九号出行 RideyGo</th>
+                        <th>雅迪智行</th>
+                        <th>爱玛出行</th>
+                        <th>台铃智能</th>
+                        <th style="background:#eff6ff">极星动力 PolarDynamics（本原型）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>无感解锁</b>（NFC/蓝牙/密码盘）</td><td><span class="tag t-full">领先</span></td><td><span class="tag t-part">部分车型</span></td><td><span class="tag t-part">部分车型</span></td><td><span class="tag t-part">部分车型</span></td><td style="background:#f8fbff">NFC + 蓝牙 + 哨兵模式</td></tr>
+                    <tr><td><b>实时车况</b>（电量/里程/位置）</td><td><span class="tag t-full">完备</span></td><td><span class="tag t-full">完备</span></td><td><span class="tag t-full">完备</span></td><td><span class="tag t-full">完备</span></td><td style="background:#f8fbff">车况仪表 + 健康诊断</td></tr>
+                    <tr><td><b>骑行报告 / 轨迹</b></td><td><span class="tag t-full">行业标杆</span></td><td><span class="tag t-part">基础</span></td><td><span class="tag t-part">基础</span></td><td><span class="tag t-part">基础</span></td><td style="background:#f8fbff">单次/周月报 + 轨迹回放</td></tr>
+                    <tr><td><b>OTA 整车升级</b></td><td><span class="tag t-full">领先</span></td><td><span class="tag t-part">试点</span></td><td><span class="tag t-none">未见</span></td><td><span class="tag t-none">未见</span></td><td style="background:#f8fbff">灰度任务 + 失败回滚</td></tr>
+                    <tr><td><b>电池 BMS / 换电</b></td><td><span class="tag t-part">BMS</span></td><td><span class="tag t-full">换电生态</span></td><td><span class="tag t-part">BMS</span></td><td><span class="tag t-part">换电合作</span></td><td style="background:#f8fbff">SOH 资产 + 换电柜运营</td></tr>
+                    <tr><td><b>防盗 / 电子围栏</b></td><td><span class="tag t-full">完备</span></td><td><span class="tag t-full">完备</span></td><td><span class="tag t-full">完备</span></td><td><span class="tag t-part">基础</span></td><td style="background:#f8fbff">围栏 + 异动/拖车报警</td></tr>
+                    <tr><td><b>门店 / 售后体系</b></td><td><span class="tag t-full">直营+授权</span></td><td><span class="tag t-full">4 万+ 门店</span></td><td><span class="tag t-full">密集网点</span></td><td><span class="tag t-full">3 万+ 门店</span></td><td style="background:#f8fbff">经销商树 + 工单闭环</td></tr>
+                    <tr><td><b>会员 / 积分商城</b></td><td><span class="tag t-part">社区向</span></td><td><span class="tag t-full">完备</span></td><td><span class="tag t-part">基础</span></td><td><span class="tag t-part">基础</span></td><td style="background:#f8fbff">成长值 + 积分兑换</td></tr>
+                    <tr><td><b>开放平台 / 数据出口</b></td><td><span class="tag t-part">有限</span></td><td><span class="tag t-none">未见</span></td><td><span class="tag t-none">未见</span></td><td><span class="tag t-none">未见</span></td><td style="background:#f8fbff">经销商 API + 政务监管上报</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">注：以上为公开资料整理的产品能力示意，用于推导本原型的功能基线；真实数据以各企业官方发布为准。</p>
+    </section>
+
+    <!-- ================= 六大核心创新 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>六大核心创新 · 整车智能化的差异化护城河</h2><span class="en">THE 6 INNOVATIONS</span></div>
+        <div class="innov-tabs">
+            <div class="itab on" onclick="switchInnovView('inv',this)">📈 投资者视角</div>
+            <div class="itab" onclick="switchInnovView('cend',this)">💚 C 端用户视角</div>
+            <div class="itab" onclick="switchInnovView('all',this)">双视角并览</div>
+        </div>
+
+        <div id="ivList">
+            <!-- 卡片由 JS 渲染，支持视角切换 -->
+        </div>
+
+        <script>
+        /* 六大创新数据（投资者 + C 端两个维度） */
+        var INNOVATIONS = [
+            {
+                no: '01', cls: 'gold', invTag: '独有', cTag: '马上就能用',
+                title: '整车 SOA 电子电气架构',
+                investor: '对标特斯拉 Cybertruck / 九号：单一中控 + OTA 升级。本项目以「中央计算 + 区域控制器」软硬解耦，硬件预埋 + 软件定义车型，让硬件一次投资复购 N 次，<b>整车 98% ECU 可订阅</b>。',
+                investorKpi: [
+                    { v: '¥280', l: '单车订阅年 ARPU' },
+                    { v: '38%', l: '毛利 / 软件即服务' }
+                ],
+                barrier: '行业首条软硬解耦的 250 万台规模产线 · 7 项核心专利 · 软件收入占比 8% 三年目标',
+                barrierPct: 95,
+                user: '冬天骑车手冷？以前要换车，现在 <b>¥9.9 开通冬季暖手</b>。夏天到了 <b>一键关闭省钱</b>，不用跑维修店。买一台极星，年年「换新车」。',
+                scene: '12 月的一个早晨，老王拧动车把的瞬间就感受到暖意，5 年前买的车还能用上 <b>「刚发布」</b> 的运动音效模式。',
+                quote: '比九号 App 更懂「少跑一趟店」的真需求',
+                stars: '★★★★★ · 北京·极星 V3 Pro 车主'
+            },
+            {
+                no: '02', cls: 'red', invTag: '领先', cTag: '不怕半路趴窝',
+                title: 'AI 预测性维护引擎',
+                investor: '把传统被动维修的售后市场，<b>改造成 7~14 天提前预警 + 工单预派</b> 的 SaaS。每一台在网车辆每天贡献 320 万条训练样本，模型自我强化形成数据护城河，<b>每台车年节约售后成本 ¥186</b>。',
+                investorKpi: [
+                    { v: '-42%', l: '非计划故障率' },
+                    { v: '94.6%', l: '模型预测准确率' }
+                ],
+                barrier: '国内最深的电两轮维修样本库 · Flink 实时 + 周级离线双链路 · 售后成本下降直接转化为车主权益',
+                barrierPct: 92,
+                user: '<b>车辆自己会说话</b>：电量变低会自动派最近门店；刹车片磨到临界点，会推个「免费快检券」并帮你预约好。',
+                scene: '小李周一上班路上收到提示：左前刹车片 5 天后到临界点，已自动预约周六徐汇店免费快检 20 分钟。',
+                quote: '比 4S 店主动，连我自己都没想到的隐患都被预判了',
+                stars: '★★★★★ · 上海·外卖骑手'
+            },
+            {
+                no: '03', cls: 'green', invTag: '能源互联网 · 工业级平台', cTag: '电池当钱花 · 月省 ¥186',
+                title: '极星能源中心（车电分离 BaaS + V2G + 碳账户）',
+                investor: '电池从「消耗品」变为「可交易金融资产」：<b>¥99/月租电池</b> 拉低整车售价 30% 拉动销量，<b>V2G 反向供电</b> 接入国网调峰获取 0.82 元/kWh 分成（单车年增收 ¥186），退役电池 <b>RWA 链上证券化</b> 实现 IRR 18%。打通 <b>生产-使用-退役-梯次利用-资源回收</b> 5 阶段全生命周期价值闭环。',
+                investorKpi: [
+                    { v: '¥3,200', l: '单电池累计收入' },
+                    { v: '5 阶段', l: '全生命周期闭环' }
+                ],
+                barrier: '4,860 换电柜 + 国网电力交易资质 + 邦普电池回收独家 + 链上资产存证 · 同行 3 年内无法复制',
+                barrierPct: 96,
+                user: '打开 APP，<b>本月电池资产估值 ¥8,420</b> · V2G 调峰收益 <b>¥32.6</b> · 碳积分 <b>186 tCO₂e</b>（持仓价值 ¥16,105）。<b>电池当钱花，越骑越值钱</b>。',
+                scene: '陈姐打算 8 月 1 日送孩子上学，打开 APP 看到 6 月新出的「暑期学生套餐」：月租仅 69 元，<b>已自动续费</b>。',
+                quote: '再也不用担心电池用 2 年就废了，电池技术升级我永远用最新的',
+                stars: '★★★★★ · 杭州·通勤妈妈'
+            },
+            {
+                no: '04', cls: 'purple', invTag: '两轮 ADAS', cTag: '比汽车还安全',
+                title: '骑行安全大脑（毫米波雷达）',
+                investor: '国内首个把 <b>汽车级 BSD/AEB</b> 下放到两轮的方案，单车硬件成本仅 ¥210。打开保险 UBI 数据产品赛道：每台车产生 200+ 安全特征点，单车数据价值 <b>¥38/年</b>，对接保司分成。',
+                investorKpi: [
+                    { v: '¥38', l: '单车数据年收入' },
+                    { v: '-65%', l: '事故理赔率' }
+                ],
+                barrier: '自研雷达 + 视觉融合算法 · 端侧跌倒检测 F1 0.962 · 落地 3 家保司 UBI 战略合作',
+                barrierPct: 90,
+                user: '后视镜里突然有车贴近，<b>车把震动提醒</b>；转弯时前车急刹，<b>屏幕红光预警</b>；<b>摔了自动打 120</b>。',
+                scene: '张师傅雨天转弯时，仪表突然响起警报：右后方 0.8 秒后有车靠近。他靠边停下，躲过了一次剐蹭。',
+                quote: '这车比我老公还操心我的安全',
+                stars: '★★★★★ · 成都·兼职外卖员'
+            },
+            {
+                no: '05', cls: 'cyan', invTag: 'MaaS · 工业级调度平台', cTag: '顺风匹配月省 ¥820',
+                title: 'AI 智慧出行调度中心（多模式出行链 + 顺风匹配）',
+                investor: '把单点「智能续航规划」升级为 <b>工业级 MaaS（出行即服务）</b>：实时整合 <b>跨城通勤 + 同城物流 + 城际顺风 + 共享微公交</b> 4 大场景，AI 编排多模式出行链 6 段最优，<b>运力匹配率 98.6%</b>。对接全国 4,860 能源站点，<b>途中 0 等待</b>；叠加顺风匹配让车辆 <b>0 空驶</b>，单车月省 ¥820。',
+                investorKpi: [
+                    { v: '486 万', l: '实时车辆在网' },
+                    { v: '98.6%', l: 'AI 运力匹配率' }
+                ],
+                barrier: '5G+北斗高精度地图 · 自研 MaaS 调度算法 v3.2 · 接入 3 家头部地图厂商 · 城市级实时路网',
+                barrierPct: 93,
+                user: '打开 APP，AI 自动编排「极星 V3 → 中环换电 → 地铁 2 号线 → 浦东机场」<b>4 段最优</b>，总耗时 80 分钟，总费用 ¥12.5，<b>比自驾省 ¥82</b>；<b>途中 0 空驶 顺风多赚 ¥27</b>。',
+                scene: '中午高峰，王骑手还有 6 单要送，APP 自动为他规划路线：<b>经过 2 个换电柜最少等待</b>，顺路匹配 3 单快递，<b>准点率提升 18%</b>。',
+                quote: '再也不用排队充电，午休时间能多送 3 单',
+                stars: '★★★★★ · 深圳·美团骑手'
+            },
+            {
+                no: '06', cls: 'violet', invTag: '平台化', cTag: 'B 端覆盖更广',
+                title: '开放生态 PaaS',
+                investor: '把车联网能力 API 化对外输出：经销商 SaaS（年费 ¥9,800/店）+ 政企车队 API（按车辆 ¥60/年）+ 保险 UBI 数据产品（按保单 ¥18 分成）+ 政务监管上报（一次性接入费 ¥80 万/省）。<b>非硬件收入年化复合增长 120%</b>。',
+                investorKpi: [
+                    { v: '120%', l: '非硬件收入 CAGR' },
+                    { v: '8.6×', l: '数据资产估值倍数' }
+                ],
+                barrier: '4,200+ 经销商 SaaS 已接入 · 8 省监管平台独家对接 · 3 家头部保司 UBI 战略合作',
+                barrierPct: 94,
+                user: '你买的车，背后有 <b>4,200 家经销商</b> 一起服务、<b>8 个省监管平台</b> 共同守护、<b>3 家保险公司</b> 提供专属险种。',
+                scene: '老赵在 4S 店保养，师傅说他这辆车在全国 86 城有 1,860 家授权店可享受同等待遇，<b>开 5 年去哪都不慌</b>。',
+                quote: '我买的不只是车，是一个全国随行的服务网络',
+                stars: '★★★★★ · 苏州·商务人士'
+            }
+        ];
+        /* ============== ⚡ 工业级新基建 · 五新模块（创新中心 8+5 扩展矩阵） ==============
+         * 对标 头部企业开源平台 + 行业标准 + 用户使用角度 + 电动车整车智能化
+         * 突出 创新点 + 低成本投入 + 高回报
+         */
+        var NEW_INNOVATIONS = [
+            {
+                no: '07', cls: 'orange', invTag: '行业标准 · 头部对标',
+                title: '超充网络运营（光储充换一体微电网）',
+                investor: '整合 <b>2.36 万根充电桩 + 4,860 换电柜 + 光储微电网</b>，单站 IRR 达 <b>28.4%</b>（行业 12%）。支持 <b>OCPP 2.0.1 + ISO 15118 即插即充 + GB/T 27930 + IEC 63110</b> 多协议网关，接入 23 家桩企。<b>V2G 反向放电对接国网调峰</b>，单车年增收 ¥186。桩闲时共享（私桩→公桩）月增收 ¥6,800。',
+                investorKpi: [
+                    { v: '28%', l: '单站 IRR' },
+                    { v: '¥186/年', l: '单车 V2G 增收' }
+                ],
+                barrier: '23 家桩企协议适配 · 国网电力交易资质 · 群充微电网调度算法 · V2G 反向放电 + 光储一体 · 对标特斯拉 V4 / 星星充电 / 特来电',
+                barrierPct: 88,
+                scene: '陈师傅中午送外卖时去换电柜，APP 自动调度：<b>用换下来的电池反向供电给国网调峰</b>，30 分钟赚了 ¥3.2，<b>比午休跑 3 单外卖赚得还多</b>。',
+                quote: '以前换下来的电池是累赘，现在还能反向赚钱，电池变成「印钞机」',
+                stars: '★★★★★ · 深圳·外卖骑手'
+            },
+            {
+                no: '08', cls: 'violet', invTag: '软件定义汽车 · 特斯拉模式',
+                title: '整车 SDV 软件定义（200+ 原子化 API 订阅）',
+                investor: '把整车 <b>200+ ECU 软硬解耦</b>，开放 200+ 原子化服务 API，对标 <b>华为 MDC 810 + 特斯拉 HW4.0 + AUTOSAR Classic 4.4 / Adaptive R21-11</b>。订阅用户 <b>486 万 · 渗透率 18.6%</b>，年订阅 ARR <b>¥8.6 亿（YoY +186%）</b>，软件毛利 38% 是整车 6% 的 <b>6.3 倍</b>。',
+                investorKpi: [
+                    { v: '¥8.6 亿', l: '年订阅 ARR' },
+                    { v: '38%', l: '软件毛利' }
+                ],
+                barrier: '8 项核心专利 · 中央计算+区域控制器架构 · 软硬解耦让硬件一次投资复购 N 次 · 200+ 原子化服务 · ISO 21434 SOTIF 安全认证',
+                barrierPct: 92,
+                scene: '老张买极星 V3 Pro 第二年，<b>¥9.9 开通冬季暖手模式</b>，5 年前买的车还能用上「刚发布」的运动音效，<b>硬件 5 年没换，体验年年升级</b>。',
+                quote: '买一台极星，年年「换新车」，比九号 App 更懂「少跑一趟店」的真需求',
+                stars: '★★★★★ · 杭州·商务人士'
+            },
+            {
+                no: '09', cls: 'coral', invTag: '多模态 Agent · UE5 MetaHuman',
+                title: 'AI 数字人助手（7×24 直播 + 客服）',
+                investor: '基于 <b>UE5 MetaHuman + Whisper-large-v3 + VITS-2 + 自研 PolarLLM-13B</b>，构建 6 类数字人形象（售后客服/展厅讲解/车机副驾/直播带货/商超导购/工程师助手）。<b>数字人 7×24 直播带货月 GMV ¥2,800 万</b>，等效 86 个真人主播；<b>客服成本 -90%</b>，替代 80% 人工坐席。',
+                investorKpi: [
+                    { v: '-90%', l: '客服成本' },
+                    { v: '¥2,800 万/月', l: '数字人 GMV' }
+                ],
+                barrier: '6 类数字人形象 + 8 行业知识图谱 280 万实体 · 单会话成本 < ¥0.002 · GPU 共享 · WebRTC 实时驱动 < 80ms · 抖音/视频号 24h 不间断直播',
+                barrierPct: 86,
+                scene: '晚上 11 点小王想咨询保养，<b>数字人·小星 7×24 在岗</b>，3 秒定位他最近的徐汇店并预约周六 9:00，<b>比白天打 400 客服还快</b>。',
+                quote: '半夜找客服居然有人秒回，才发现是数字人，体验比真人还专业',
+                stars: '★★★★★ · 上海·上班族'
+            },
+            {
+                no: '10', cls: 'azure', invTag: '数据要素流通 · 政策刚需',
+                title: '隐私计算与合规（数据不出域）',
+                investor: '采用 <b>蚂蚁摩斯 + 微众 WeDPR + 阿里 DataTrust</b> 同源隐私计算技术，覆盖 <b>ISO 27001/27701 · 等保 2.0 三级 · 国密 SM4 · GDPR · 个保法</b>。<b>区块链存证 42.86 亿条 · 日均调用 6.4 亿 · 0 篡改</b>。联邦学习联合保司建模 GMV <b>¥6.8 亿</b>，罚款风险 -100%。',
+                investorKpi: [
+                    { v: '-100%', l: '罚款风险' },
+                    { v: '¥6.8 亿', l: '联合建模 GMV' }
+                ],
+                barrier: '隐私计算节点 6 节点（MPC+联邦+可信）· 区块链 42.86 亿存证 · 9 大法规 100% 适配 · 数据交易所挂牌资质 · 国密 SM2/SM4 加密',
+                barrierPct: 94,
+                scene: '极星动力与宁波银行联合建模车主信用，<b>原始数据不出域</b>，但 186 万白名单车主获得 <b>绿色金融授信 ¥12 亿</b>，融资利率 ↓30bp。',
+                quote: '买电车还能拿到银行授信，电池 + 行为数据 = 我的个人信用资产',
+                stars: '★★★★★ · 宁波·小企业主'
+            },
+            {
+                no: '11', cls: 'skyblue', invTag: '出海战略 · 比亚迪 3 倍',
+                title: '全球出海运营（海外占比 30% 目标）',
+                investor: '对标 <b>比亚迪 Atto 3（2024 海外 41.7 万）+ 蔚来欧洲 NIO House + 九号 Segway</b>，覆盖 8 大区（东南亚/欧洲/北美/南美/中东/非洲/澳洲/日韩）。<b>海外 ARR ¥12 亿 · 海外占比 30%（3 年目标） · 海外 ASP 溢价 +28%</b>。雅加达/罗勇府工厂对标 BYD 东南亚布局，鹿特丹海外仓对标蔚来欧洲 NIO House。',
+                investorKpi: [
+                    { v: '¥12 亿', l: '海外 ARR' },
+                    { v: '+28%', l: '海外 ASP 溢价' }
+                ],
+                barrier: '8 国本地化（38 语言/32 币种/多支付/多合规）· 4 家海外仓（鹿特丹/迪拜/洛杉矶/雅加达）· 提前 2 年完成欧盟电池护照 2027 适配 · UN R155/R156 网络安全认证',
+                barrierPct: 90,
+                scene: '阿姆斯特丹的 Tom 买了极星 V3 Pro，<b>欧盟 GPSR 法规和 CE-RED 已通过</b>，7×24 当地售后 + 鹿特丹海外仓直发配件，<b>比中国车在德国还方便</b>。',
+                quote: '中国电动车在欧洲最大的优势是「既懂中国供应链，又懂欧洲法规」，极星是其中之一',
+                stars: '★★★★★ · 阿姆斯特丹·商务人士'
+            },
+            {
+                no: '12', cls: 'magenta', invTag: '数字资产 · 元宇宙资产',
+                title: '数字资产与 Web3 入口（RWA + 链上积分）',
+                investor: '对标 <b>蚂蚁链·鲸探 + 腾讯至信链 + 宝马 VerifyCar + 起亚 Soul metaverse</b>，把<b>电池资产 · 出行数据 · 碳积分</b>三类核心资产上链 RWA 化。链上积分 <b>¥1.86 亿流通 · 数字藏品发行 86,000 份 · NFT 车钥匙 28,600 张</b>。电池资产打包为 RWA 证券，对标 香港金管局 Ensemble 沙盒。',
+                investorKpi: [
+                    { v: '¥1.86 亿', l: '链上积分' },
+                    { v: '86,000', l: '数字藏品' }
+                ],
+                barrier: '· 蚂蚁链/BSN 区块链合规通道 · 数字藏品发行牌照（与蚂蚁链合作）· 电池 RWA 证券化沙盒（与香港金管局 Ensemble）· NFT 车钥匙防伪专利 · 元宇宙展示厅 + 数字人客服',
+                barrierPct: 86,
+                scene: '王先生拥有 5 年极星车主身份，把累积的 <b>¥38,600 碳积分铸造为 RWA 链上资产</b>，通过香港金管局 Ensemble 沙盒打包成 1 份电池资产证券，<b>质押融资 ¥12 万</b>，年化 4.2% 利率比银行低 30bp。',
+                quote: '我的电池 + 碳积分能在香港做成 RWA 资产，这是其他品牌车主想都不敢想的',
+                stars: '★★★★★ · 香港·金融科技人士'
+            }
+        ];
+        function renderInnov(view) {
+            var h = '';
+            INNOVATIONS.forEach(function (it) {
+                var stars = it.stars || '';
+                var kpiH = '';
+                (it.investorKpi || []).forEach(function (k) {
+                    kpiH += '<div><div class="v">' + k.v + '</div><div class="l">' + k.l + '</div></div>';
+                });
+                h += '<div class="iv ' + it.cls + (view === 'all' ? ' inv cend' : (view === 'inv' ? ' inv' : ' cend')) + '">';
+                h += '<span class="no">' + it.no + '</span>';
+                h += '<h4>' + it.title + '<em>' + (view === 'cend' ? it.cTag : it.invTag) + '</em></h4>';
+                h += '<p>' + (view === 'inv' || view === 'all' ? it.investor : it.user) + '</p>';
+                if (view === 'inv' || view === 'all') {
+                    h += '<div class="kpi">' + kpiH + '</div>';
+                    h += '<div class="bar">竞争壁垒 · 自评：<i style="width:' + (it.barrierPct || 80) + '%"></i></div>';
+                    h += '<div class="vs"><b>护城河：</b>' + it.barrier + '</div>';
+                }
+                if (view === 'cend' || view === 'all') {
+                    h += '<div class="scene">🎯 真实场景：' + it.scene + '</div>';
+                    h += '<div class="quote">' + it.quote + '</div>';
+                    h += '<div class="stars">' + (stars ? stars : '★★★★★') + '</div>';
+                }
+                h += '</div>';
+            });
+            h += '<div class="ivSectionTitle">⚡ 工业级新基建 · 六新模块（创新中心 8+6 矩阵扩展）</div>';
+            NEW_INNOVATIONS.forEach(function (it) {
+                var kpiH = '';
+                (it.investorKpi || []).forEach(function (k) {
+                    kpiH += '<div><div class="v">' + k.v + '</div><div class="l">' + k.l + '</div></div>';
+                });
+                h += '<div class="iv ' + it.cls + ' inv cend">';
+                h += '<span class="no">' + it.no + '</span>';
+                h += '<h4>' + it.title + '<em>' + it.invTag + '</em></h4>';
+                h += '<p>' + it.investor + '</p>';
+                h += '<div class="kpi">' + kpiH + '</div>';
+                h += '<div class="bar">竞争壁垒 · 自评：<i style="width:' + (it.barrierPct || 88) + '%"></i></div>';
+                h += '<div class="vs"><b>护城河：</b>' + it.barrier + '</div>';
+                h += '<div class="scene">🎯 真实场景：' + it.scene + '</div>';
+                h += '<div class="quote">' + it.quote + '</div>';
+                h += '<div class="stars">' + it.stars + '</div>';
+                h += '</div>';
+            });
+            document.getElementById('ivList').innerHTML = '<div class="innov">' + h + '</div>';
+        }
+        function switchInnovView(v, el) {
+            document.querySelectorAll('.innov-tabs .itab').forEach(function (t) { t.classList.remove('on'); });
+            el.classList.add('on');
+            renderInnov(v);
+        }
+        /* 默认投资者视角 */
+        renderInnov('inv');
+        </script>
+    </section>
+
+    <!-- ================= 战术维度 → 战略规划（工业级映射） ================= -->
+    <section class="block">
+        <div class="block-head">
+            <h2>战术维度实现战略规划 · 两个工业级模块的战略映射</h2>
+            <span class="en">TACTICS → STRATEGY</span>
+        </div>
+        <div class="card" style="padding:24px 26px">
+            <p style="font-size:13.5px;color:var(--muted);line-height:1.8;margin-bottom:18px">
+                <b style="color:var(--ink)">战略命题：</b>从「卖车」升级为「能源 + 出行」双基础设施运营商。
+                通过 <b>极星能源中心</b> 把电池从「消耗品」变成「可交易金融资产」，通过 <b>AI 智慧出行调度</b> 把车辆从「代步工具」变成「运力节点」——
+                每个战术功能都对应一条可对外融资、可对内考核、可对外对标的战略路径。
+            </p>
+            <div class="ts-grid">
+                <div class="ts-col">
+                    <h4>⚡ 极星能源中心 → 能源互联网第一平台</h4>
+                    <div class="sub">从单点 BaaS → 5 阶段全生命周期 → 能源互联网基础设施</div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #1</b> · 电池资产卡片 SOH 96% + 估值 ¥8,420</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>C 端把电池「从负债变资产」，建立车主与极星的金融绑定关系，留存率 ↑45%</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #2</b> · RWA 链上证券化（年化 5.2%）</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>3 年内发行 50 亿电池资产 ABS，对接银保 + 持牌机构，建立金融科技第二增长曲线</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #3</b> · V2G 调峰 ¥32.6/月自动到账</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>接入国网/南网电力交易，486 万车 = 2.4 GWh 虚拟电厂，<b>参与电力现货市场</b></small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #4</b> · 碳账户 186 tCO₂e 持仓 ¥16,105</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>对接上海环交所 CCER，<b>年化碳交易规模 ¥4.8 亿</b>，对应 ESG 评级 AAA</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #5</b> · 电池全生命周期溯源 4 阶段</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>对接邦普循环，构建「生产-使用-退役-梯次-回收」闭环，应对欧盟新电池法 CBAM</small></div>
+                    </div>
+                </div>
+                <div class="ts-col">
+                    <h4>🚦 AI 智慧出行调度 → MaaS 第一平台</h4>
+                    <div class="sub">从单点续航 → 多模式出行链 → 城市级出行即服务</div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #1</b> · 5 大场景 Tab（个人/同城/城际/企业/微公交）</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>从「出行工具」升级为「城市运力调度节点」，单车主月省 ¥820 → 月省 ¥1,006</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #2</b> · AI 多模式出行链 6 段编排</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>运力匹配率 98.6%，形成<b>城市级数字孪生调度平台</b>，可对外 SaaS 输出给公交/物流公司</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #3</b> · 顺风匹配 0 空驶多赚 ¥27</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>激活 486 万辆车的「闲置运力」，<b>撮合抽佣 5%</b>，对标滴滴货运 + 顺丰同城的双边市场</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #4</b> · 实时调度 SVG 大屏（3.6 万车在网）</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>对接交委/交警城市交通大脑，<b>政企客户 ARR ¥3.2 亿</b>，政府数字化大单</small></div>
+                    </div>
+                    <div class="ts-row">
+                        <div class="ts-tac"><b>战术 #5</b> · 碳减排核算 GB/T 24040</div>
+                        <div class="ts-arrow">→</div>
+                        <div class="ts-strat"><b>战略目标</b><small>对接双碳目标，<b>每车年减排 0.86 tCO₂</b>，可作 ESG 数据产品卖给出口型企业</small></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ts-arc">
+                <div class="step"><b>战术层</b><br><small>已落地 · 16 个 APP 屏 + 5 个管理端大屏</small></div>
+                <span class="arr">→</span>
+                <div class="step"><b>能力层</b><br><small>能源运营 + MaaS 调度双中台</small></div>
+                <span class="arr">→</span>
+                <div class="step"><b>战略层</b><br><small>能源互联网 + MaaS 第一平台</small></div>
+                <span class="arr">→</span>
+                <div class="step"><b>资本层</b><br><small>3 年 ARR ¥28 亿 · 估值倍数 8.6×</small></div>
+            </div>
+            <p class="note" style="margin-top:14px">
+                <b>护城河公式：</b>电池硬件 × 能源金融 × MaaS 调度 × 碳资产 = 4 重叠加壁垒。对手只能选 1~2 个象限突破，而极星用 <b>整车 SOA</b> 把 4 个象限统一到一台车 / 一块电池 / 一位车主身上。
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= 大数据量支撑 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>大数据量与高并发架构支撑</h2><span class="en">SCALE &amp; PERFORMANCE</span></div>
+        <div class="card">
+            <div class="scale-kpi">
+                <div class="sk"><b>2,000<i>万</i></b><span>设计接入车辆容量</span></div>
+                <div class="sk"><b>120<i>万/s</i></b><span>峰值消息吞吐</span></div>
+                <div class="sk"><b>86<i>亿/日</i></b><span>时序数据点写入</span></div>
+                <div class="sk"><b>&lt;2<i>s</i></b><span>90 天轨迹查询</span></div>
+                <div class="sk"><b>99.99<i>%</i></b><span>控车指令成功率</span></div>
+                <div class="sk"><b>1:12</b><span>冷数据压缩比</span></div>
+            </div>
+            <table>
+                <thead><tr><th style="width:130px">能力域</th><th style="width:260px">设计指标</th><th>关键技术手段</th></tr></thead>
+                <tbody>
+                    <tr><td><b>设备接入</b></td><td>2,000 万长连接 · 峰值 120 万消息/秒</td><td>EMQX 集群 + 连接网关按车辆 ID 单元化分区，故障爆炸半径控制在 5% 以内</td></tr>
+                    <tr><td><b>时序存储</b></td><td>日均 86 亿轨迹 / 车况点</td><td>TDengine 超级表（一车一子表）+ 冷热分层：热 7 天 → 温 90 天 → 冷归档对象存储</td></tr>
+                    <tr><td><b>轨迹检索</b></td><td>单车 90 天轨迹 &lt; 2s · 亿级 Geo 查询</td><td>GeoHash 分片索引 + 里程预聚合宽表，回放仅拉取抽稀后点位</td></tr>
+                    <tr><td><b>实时告警</b></td><td>峰值 8 万条/分钟规则计算</td><td>Kafka 分区并行 + Flink CEP 规则引擎，规则热更新不重启</td></tr>
+                    <tr><td><b>并发控车</b></td><td>10 万 QPS 指令下发 · 99.99% 成功</td><td>指令幂等键去重 + 端云双向 ACK + 超时自动补偿重试（仅限安全指令）</td></tr>
+                    <tr><td><b>营销洪峰</b></td><td>百万级 Push / 短信并发</td><td>削峰队列 + 厂商通道速率分级 + 用户打扰度模型自动降频</td></tr>
+                    <tr><td><b>成本治理</b></td><td>存储成本年增幅 &lt; 15%（数据量 3 倍增长下）</td><td>历史轨迹抽稀降精度（1s→30s）、列式压缩、生命周期自动归档策略</td></tr>
+                </tbody>
+            </table>
+            <p class="note">架构原则：交易库与时序库物理隔离；读写分离 + 单元化部署支撑水平扩展；全链路压测每季度执行，容量水位红黄线告警。</p>
+        </div>
+    </section>
+
+    <!-- ================= GTM 市场开拓 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>市场开拓路径与用户需求挖掘</h2><span class="en">GO-TO-MARKET</span></div>
+        <div class="card">
+            <div class="gtm">
+                <div class="gph"><div class="gh" style="background:#0369a1">Phase 1 · 样板城市打透<i>0 ~ 12 个月</i></div>
+                    <ul>
+                        <li>聚焦 <b>3 个高密度城市</b>（外卖骑手渗透率 TOP）建换电网络 + 旗舰店</li>
+                        <li>主攻 <b>B 端即时配送车队</b>：SaaS 订阅（车辆 + 换电 + 保险打包）</li>
+                        <li>骑手代言人计划：月骑行 TOP100 免费用电，口碑裂变</li>
+                        <li>目标：样板城市市占率 15%，B 端 ARPU ¥89/月</li>
+                    </ul>
+                </div>
+                <div class="gph"><div class="gh" style="background:#4d7c0f">Phase 2 · B 端规模化复制<i>12 ~ 24 个月</i></div>
+                    <ul>
+                        <li>开放 <b>车队管理 API</b>，接入连锁配送 / 共享出行运营商</li>
+                        <li>政企集采：快递网点、社区团购、警务巡逻定制车型</li>
+                        <li>保险 UBI 合作：安全骑行评分 → 保费折扣，数据产品变现</li>
+                        <li>目标：B 端车辆 50 万台，续约率 &gt; 85%</li>
+                    </ul>
+                </div>
+                <div class="gph"><div class="gh" style="background:#7c3aed">Phase 3 · C 端生态与出圈<i>24 ~ 36 个月</i></div>
+                    <ul>
+                        <li>骑行社区 + 里程挑战赛，社交裂变拉新成本 ↓40%</li>
+                        <li>二手车残值认证：电池健康报告 = 流通通行证</li>
+                        <li>功能订阅商城（加热手把 / 巡航辅助），软件收入占比 8%</li>
+                        <li>目标：C 端激活率 92%，NPS &gt; 60</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pain">
+                <div class="pn"><h5>续航焦虑（骑手 / 通勤）</h5><p>30 秒换电 + <b>AI 续航规划</b>（输入目的地自动规划沿途补能点），彻底消除电量恐慌</p></div>
+                <div class="pn"><h5>被盗与事故风险</h5><p>哨兵模式 + 异动推距 + <b>跌倒自动 SOS</b> + 盗抢险捆绑，事前威慑事中追踪事后兜底</p></div>
+                <div class="pn"><h5>维修不透明 / 被宰</h5><p><b>远程诊断先行</b>：APP 自检 + 透明报价 + 配件溯源扫码验真，维修过程照片留证</p></div>
+                <div class="pn"><h5>未成年人私用 / 共享</h5><p>人车核验 + <b>限时授权驾驶</b>（家长端审批）+ 电子围栏宵禁时段，安全可控</p></div>
+            </div>
+            <p class="note">北极星指标：周活跃骑行率 · 单车月度服务收入（ARPU）· 用户 NPS。所有功能优先级以「提升骑行安全与补能效率」为第一性原则排序。</p>
+        </div>
+    </section>
+
+    <!-- ================= 业务链路 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>车辆全生命周期业务链路</h2><span class="en">LIFECYCLE</span></div>
+        <div class="card">
+            <div class="chain">
+                <div class="node"><b>工厂生产</b><i>整车下线<br>SN/VIN 与 T-Box 绑定<br>预激活入库</i></div>
+                <div class="node"><b>渠道流转</b><i>经销商入库<br>门店调拨<br>库存与串号管理</i></div>
+                <div class="node hot"><b>销售交付</b><i>开票 / 上牌<br>扫码激活<br>质保期起算</i></div>
+                <div class="node hot"><b>用户使用</b><i>APP 绑定控车<br>骑行与充电<br>OTA 与告警</i></div>
+                <div class="node"><b>售后服务</b><i>报修工单<br>电池检测换新<br>三包理赔</i></div>
+                <div class="node"><b>退役报废</b><i>电池梯次利用<br>车辆注销<br>数据归档</i></div>
+            </div>
+            <p class="note">平台核心价值：把上述链路中「人（用户/经销商）· 车（整车/T-Box）· 电（电池/换电）· 店（门店/网点）」四类资产统一数字化，并沉淀骑行与质量数据反哺产研。</p>
+        </div>
+    </section>
+
+    <!-- ================= 角色场景 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>业务角色与高频场景</h2><span class="en">ROLES &amp; SCENARIOS</span></div>
+        <div class="roles">
+            <div class="role"><h4><span class="dot" style="background:#2563eb"></span>平台运营经理</h4><ul><li>查看驾驶舱 KPI（在线率 / MAU / 告警量）</li><li>配置推送、活动、积分商城</li><li>监控 OTA 任务与灰度进度</li></ul></div>
+            <div class="role"><h4><span class="dot" style="background:#0f766e"></span>客服坐席</h4><ul><li>按手机号 / VIN 检索车辆与用户</li><li>远程诊断车况、下发寻车指令</li><li>处理告警工单转派</li></ul></div>
+            <div class="role"><h4><span class="dot" style="background:#b45309"></span>售后工程师</h4><ul><li>接单维修、上报故障码</li><li>读取 BMS 检测报告</li><li>三包理赔与配件申领</li></ul></div>
+            <div class="role"><h4><span class="dot" style="background:#7c3aed"></span>质量分析员</h4><ul><li>故障码 TOP 分布分析</li><li>电池 SOH 衰减曲线</li><li>批次质量追溯（按产线/批次）</li></ul></div>
+            <div class="role"><h4><span class="dot" style="background:#be185d"></span>经销商 / 门店店长</h4><ul><li>库存车辆与激活统计</li><li>本店工单与服务评分</li><li>换电柜运营与电量补货</li></ul></div>
+            <div class="role"><h4><span class="dot" style="background:#4d7c0f"></span>车队 / 共享运营方</h4><ul><li>批量车辆分组与围栏</li><li>电子围栏越界报警处置</li><li>开放平台 API 对接调度系统</li></ul></div>
+        </div>
+    </section>
+
+    <!-- ================= 功能地图 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>平台功能地图</h2><span class="en">INFORMATION ARCHITECTURE</span></div>
+        <div class="fmap">
+            <div class="fgroup g1"><div class="ghead">监控与安防</div><ul>
+                <li><b>运营驾驶舱</b>：KPI / 地图 / 告警流</li>
+                <li><b>实时监控</b>：位置 / 车况 / 信号</li>
+                <li><b>轨迹回放</b>：行程切分与播放</li>
+                <li><b>报警中心</b>：分级处置与闭环</li>
+                <li><b>电子围栏</b>：圆形 / 多边形策略</li>
+            </ul></div>
+            <div class="fgroup g2"><div class="ghead">车辆资产管理</div><ul>
+                <li><b>车辆档案</b>：VIN / SN / 车型 / 批次</li>
+                <li><b>激活管理</b>：扫码绑定 / 质保起算</li>
+                <li><b>硬件管理</b>：T-Box / 控制器 / 仪表</li>
+                <li><b>指令审计</b>：控车指令全量留痕</li>
+            </ul></div>
+            <div class="fgroup g3"><div class="ghead">电池与能源</div><ul>
+                <li><b>电池档案</b>：SOH / 循环次数 / 温度</li>
+                <li><b>换电柜</b>：站点 / 柜机 / 仓位</li>
+                <li><b>换电订单</b>与套餐计费</li>
+                <li><b>充电安全</b>：高温预警 / 消防联动</li>
+            </ul></div>
+            <div class="fgroup g4"><div class="ghead">OTA 与诊断</div><ul>
+                <li><b>固件仓库</b>：版本 / 签名 / 差分包</li>
+                <li><b>升级任务</b>：全量 / 灰度 / 定向</li>
+                <li><b>任务监控</b>：成功率 / 失败归因</li>
+                <li><b>远程诊断</b>：故障码读取与清除</li>
+            </ul></div>
+            <div class="fgroup g5"><div class="ghead">用户与运营</div><ul>
+                <li><b>用户画像</b>：注册渠道 / 活跃度</li>
+                <li><b>消息推送</b>：Push / 短信 / 通知</li>
+                <li><b>会员积分</b>：成长值 / 商城兑换</li>
+                <li><b>营销活动</b>与券包核销</li>
+            </ul></div>
+            <div class="fgroup g6"><div class="ghead">服务与渠道</div><ul>
+                <li><b>售后工单</b>：报修-维修-回访闭环</li>
+                <li><b>经销商体系</b>：层级 / 返利 / 库存</li>
+                <li><b>服务网点</b>：网点 / 评分 / 排班</li>
+                <li><b>配件与三包</b>政策配置</li>
+            </ul></div>
+            <div class="fgroup g7"><div class="ghead">数据分析</div><ul>
+                <li><b>骑行分析</b>：时长 / 里程 / 热力</li>
+                <li><b>留存活跃</b>：DAU / 留存漏斗</li>
+                <li><b>质量分析</b>：故障率 / 万台报修</li>
+                <li><b>监管上报</b>：新国标合规数据出口</li>
+            </ul></div>
+            <div class="fgroup g8"><div class="ghead">系统与开放</div><ul>
+                <li><b>组织与租户</b>：多品牌 / 多层级</li>
+                <li><b>RBAC 权限</b>：角色 / 菜单 / 数据域</li>
+                <li><b>审计日志</b>：操作 / 指令留痕</li>
+                <li><b>开放平台</b>：API / Webhook 回调</li>
+            </ul></div>
+        </div>
+    </section>
+
+    <!-- ================= 技术架构 ================= -->
+    <section class="block">
+        <div class="block-head"><h2>推荐技术架构（微服务参考）</h2><span class="en">TECH ARCHITECTURE</span></div>
+        <div class="card">
+            <div class="arch">
+                <div class="layer">
+                    <div class="lname" style="background:#0369a1">接入终端</div>
+                    <div class="items">
+                        <span class="it">T-Box / 智能中控（MQTT/TLS）</span>
+                        <span class="it">BMS 电池（CAN 转发）</span>
+                        <span class="it">换电柜（NB-IoT/4G）</span>
+                        <span class="it">用户 APP（iOS / Android）</span>
+                        <span class="it">门店 POS / 工单 PDA</span>
+                        <span class="it">监管平台上报通道</span>
+                    </div>
+                </div>
+                <div class="arrow-line">▼▼▼</div>
+                <div class="layer">
+                    <div class="lname" style="background:#2563eb">网关接入层</div>
+                    <div class="items">
+                        <span class="it">EMQX 集群（设备百万级连接）</span>
+                        <span class="it core">API Gateway（鉴权 / 限流 / 灰度路由）</span>
+                        <span class="it">统一认证中心（OAuth2 + JWT）</span>
+                        <span class="it">开放平台（API 签名 + 配额）</span>
+                    </div>
+                </div>
+                <div class="arrow-line">▼▼▼</div>
+                <div class="layer">
+                    <div class="lname" style="background:#0f766e">业务微服务层</div>
+                    <div class="items">
+                        <span class="it core">车辆服务 vehicle-service</span>
+                        <span class="it core">设备接入 iiot-access-service</span>
+                        <span class="it core">告警引擎 alarm-service（Flink CEP）</span>
+                        <span class="it">轨迹服务 track-service</span>
+                        <span class="it">电池能源 battery-service</span>
+                        <span class="it">OTA 服务 ota-service</span>
+                        <span class="it">用户会员 user-service</span>
+                        <span class="it">订单支付 order-service</span>
+                        <span class="it">工单售后 ticket-service</span>
+                        <span class="it">渠道经销 dealer-service</span>
+                        <span class="it">消息推送 push-service</span>
+                        <span class="it">数据分析 analytics-service</span>
+                    </div>
+                </div>
+                <div class="arrow-line">▼▼▼</div>
+                <div class="layer">
+                    <div class="lname" style="background:#7c3aed">中间件与数据</div>
+                    <div class="items">
+                        <span class="it">MySQL 集群（业务库 / 读写分离）</span>
+                        <span class="it core">TDengine / InfluxDB（车况时序）</span>
+                        <span class="it">Redis（缓存 / 分布式锁）</span>
+                        <span class="it core">Kafka（车况 / 告警 / 轨迹流）</span>
+                        <span class="it">Elasticsearch（日志 / 检索）</span>
+                        <span class="it">MinIO（OTA 包 / 证据文件）</span>
+                        <span class="it">ClickHouse（分析宽表）</span>
+                    </div>
+                </div>
+                <div class="arrow-line">▼▼▼</div>
+                <div class="layer">
+                    <div class="lname" style="background:#475569">基础设施与治理</div>
+                    <div class="items">
+                        <span class="it">Kubernetes + Istio</span>
+                        <span class="it">Nacos（注册 / 配置）</span>
+                        <span class="it">Sentinel（限流熔断）</span>
+                        <span class="it">SkyWalking（链路追踪）</span>
+                        <span class="it">Prometheus + Grafana（监控告警）</span>
+                        <span class="it">ELK（日志）</span>
+                        <span class="it">多可用区容灾 / 等保三级</span>
+                    </div>
+                </div>
+            </div>
+            <p class="note">
+                关键设计要点：① 车况上行走 MQTT → Kafka 双总线，告警用 Flink CEP 实时规则引擎，避免在业务库里做流式计算；
+                ② 控车指令必须幂等 + 审计留痕 + 设备端 ACK 确认，防止重放与丢失；③ 电池 SOH、轨迹点为海量时序数据，与交易库物理隔离；
+                ④ 多品牌场景以「租户 + 数据域」隔离，经销商仅可见本域车辆与工单。
+            </p>
+        </div>
+    </section>
+
+    <div class="foot">极星动力 PolarDynamics 智能网联云平台 · 工业级高保真原型 · 纯原生 HTML/CSS/JS 实现，可离线浏览</div>
+</div>
+</body>
+</html>

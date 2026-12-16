@@ -1,0 +1,18 @@
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY backend/pom.xml .
+COPY backend/polar-common/pom.xml polar-common/
+COPY backend/polar-domain/pom.xml polar-domain/
+COPY backend/polar-application/pom.xml polar-application/
+COPY backend/polar-infrastructure/pom.xml polar-infrastructure/
+COPY backend/polar-interfaces/pom.xml polar-interfaces/
+COPY backend/polar-bootstrap/pom.xml polar-bootstrap/
+RUN mvn -B dependency:go-offline
+COPY backend/ .
+RUN mvn -B package -DskipTests
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/polar-bootstrap/target/polar-bootstrap-0.1.0-SNAPSHOT.jar app.jar
+EXPOSE 8088
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极星动力 PolarDynamics · 用户端 APP 原型</title>
+<link rel="stylesheet" href="assets/app.css?v=3">
+<style>
+/* ============ 关键布局修复（内联避免 CSS 缓存） ============ */
+.proto-layout { display: flex !important; flex-direction: column !important; gap: 24px; }
+.phone-stage-wrap { display: flex !important; justify-content: center !important; }
+@media (max-width: 720px) { .proto-layout { gap: 16px !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="proto-head">
+        <h1>极星动力 PolarDynamics · 用户端 APP 原型</h1>
+        <p>对标九号 RideyGo / 雅迪智行 / 爱玛出行 / 台铃智能 的 C 端核心体验：无感控车 · 骑行报告 · 安全防盗 · 服务网络</p>
+        <div class="chips">
+            <span>375 × 812 iOS 规范</span><span>50 个工业级页面</span><span>10 大旅程分组</span><span>横向导航</span><span>可交互模拟器</span><span>底部 5 Tab + 二级页</span><span style="background:#fef3c7;color:#92400e">🏍 整车智能化 · 新增 8 屏</span>
+        </div>
+    </div>
+
+    <div class="proto-layout">
+        <!-- 顶部：横向平铺导航 -->
+        <div class="screen-nav" id="screenNav"></div>
+
+        <!-- 中间：交互模拟器 -->
+        <div class="phone-stage-wrap">
+            <div class="phone-stage">
+                <div class="phone">
+                    <div class="notch"></div>
+                    <div class="home-ind"></div>
+                    <div class="screen" id="phoneScreen">
+                        <!-- 屏幕内容由 app.js 渲染 -->
+                    </div>
+                </div>
+                <div style="font-size:12px;color:#94a3b8">iPhone 15 · 375 × 812 · 交互式原型</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全页面画廊 -->
+    <div class="gallery">
+        <h2>全页面流程画廊</h2>
+        <p>双视口设计：上方真实内容 + 下一步操作卡 + 滚动分隔 + 下方骨架预览 · 10 大旅程分组 · 50 个工业级页面 · 点击跳转预览</p>
+        <div class="g-flow" id="gallery"></div>
+    </div>
+
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
