@@ -136,7 +136,7 @@ public class SafetyAlarmApplicationService {
         String resolvedStoreId = (storeId != null && !storeId.isBlank()) ? storeId
                 : (vehicle != null && vehicle.storeId() != null ? vehicle.storeId() : "store_xz");
         String storeName = aftersalesRepository.findStoreById(resolvedStoreId)
-                .map(AftersalesRepository.ServiceStore::name).orElse("极星·莘庄旗舰店");
+                .map(AftersalesRepository.ServiceStore::name).orElse("物联网·莘庄旗舰店");
 
         ServiceTicket ticket = ServiceTicket.create(
                 ServiceTicket.Type.REPAIR, alarm.vehicleId(), alarm.vehicleSn(), alarm.riderId(),

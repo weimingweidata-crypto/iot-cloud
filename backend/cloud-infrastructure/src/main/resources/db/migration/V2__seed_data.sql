@@ -13,12 +13,12 @@ INSERT INTO sys_org (org_id, parent_org_id, name, level, region) VALUES
 ('org_sc', 'org_sw', '蓉程商贸（省代）', 'DEALER', '四川');
 
 INSERT INTO service_store (store_id, store_code, org_id, name, level, auth_scope, address, lat, lng, stock_count, monthly_activations, service_score, status) VALUES
-('store_xz', 'ST-SH-0021', 'org_sh', '极星·莘庄旗舰店', '旗舰店', '销售+服务+换电', '上海市闵行区沪闵公路 6088 号', 31.1118, 121.3852, 86, 142, 4.86, 'OPEN'),
-('store_ja', 'ST-SH-0036', 'org_sh', '极星·静安标准店', '标准店', '销售+服务', '上海市静安区延安中路 881 号', 31.2241, 121.4519, 42, 68, 4.72, 'OPEN'),
-('store_xh', 'ST-SH-0058', 'org_sh', '极星·徐汇标准店', '标准店', '销售+服务', '上海市徐汇区漕溪北路 558 号', 31.1920, 121.4375, 51, 74, 4.65, 'OPEN'),
-('store_yp', 'ST-SH-0072', 'org_sh', '极星·杨浦服务点', '服务点', '服务', '上海市杨浦区控江路 1677 号', 31.2784, 121.5228, 0, 0, 4.41, 'OPEN'),
-('store_ns', 'ST-SZ-0203', 'org_gd', '极星·深圳南山旗舰店', '旗舰店', '销售+服务+换电', '深圳市南山区科苑路 168 号', 22.5405, 113.9432, 64, 118, 4.79, 'OPEN'),
-('store_gx', 'ST-CD-0088', 'org_sc', '极星·成都高新标准店', '标准店', '销售+服务+换电', '成都市高新区天府五街 200 号', 30.5378, 104.0658, 39, 61, 4.62, 'OPEN');
+('store_xz', 'ST-SH-0021', 'org_sh', '物联网·莘庄旗舰店', '旗舰店', '销售+服务+换电', '上海市闵行区沪闵公路 6088 号', 31.1118, 121.3852, 86, 142, 4.86, 'OPEN'),
+('store_ja', 'ST-SH-0036', 'org_sh', '物联网·静安标准店', '标准店', '销售+服务', '上海市静安区延安中路 881 号', 31.2241, 121.4519, 42, 68, 4.72, 'OPEN'),
+('store_xh', 'ST-SH-0058', 'org_sh', '物联网·徐汇标准店', '标准店', '销售+服务', '上海市徐汇区漕溪北路 558 号', 31.1920, 121.4375, 51, 74, 4.65, 'OPEN'),
+('store_yp', 'ST-SH-0072', 'org_sh', '物联网·杨浦服务点', '服务点', '服务', '上海市杨浦区控江路 1677 号', 31.2784, 121.5228, 0, 0, 4.41, 'OPEN'),
+('store_ns', 'ST-SZ-0203', 'org_gd', '物联网·深圳南山旗舰店', '旗舰店', '销售+服务+换电', '深圳市南山区科苑路 168 号', 22.5405, 113.9432, 64, 118, 4.79, 'OPEN'),
+('store_gx', 'ST-CD-0088', 'org_sc', '物联网·成都高新标准店', '标准店', '销售+服务+换电', '成都市高新区天府五街 200 号', 30.5378, 104.0658, 39, 61, 4.62, 'OPEN');
 
 INSERT INTO sys_role (role_code, role_name, role_type, permission_summary, data_scope, active) VALUES
 ('PLATFORM_ADMIN', '平台管理员', '内置', '全部模块 · 全国数据域 · 高危操作审批', 'ALL', TRUE),
@@ -46,14 +46,14 @@ INSERT INTO rider_account (rider_id, phone, nickname, vip_level, growth_points, 
 ('rider_005', '13500139910', '敏敏子', '普通', 420, 620, 18.00, 1, '老客转介绍', TRUE);
 
 INSERT INTO vehicle (vehicle_id, sn, vin, model_code, model_name, color, factory_batch, manufactured_date, plate_no, battery_sn, org_id, store_id, owner_rider_id, activated_date, warranty_expire_date, total_mileage_km, total_ride_count, lifecycle_status, tbox_model, tbox_imei, tbox_version, controller_version, dashboard_version, bms_version) VALUES
-('veh_001', 'YD2026080012345', 'LVE8A2C30K9001234', 'V3PRO', '极星 V3 Pro 冠航版', '星空灰', '2026-08-W1', '2026-07-26', '沪A·0821765', 'BT2608A01122', 'org_sh', 'store_xz', 'rider_001', '2026-08-02', '2029-08-01', 1286.4, 87, 'ACTIVE', 'TB-5A', '864123056700189', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
-('veh_002', 'YD2026080012346', 'LVE8A2C30K9001235', 'S1',    '极星 S1 新国标电自', '月光白', '2026-08-W1', '2026-07-25', '沪A·0821780', 'BT2608A01123', 'org_sh', 'store_xh', 'rider_002', '2026-08-01', '2029-07-31', 86.2,   12, 'ACTIVE', 'TB-5A', '864123056700190', 'v5.0.7', 'v2.3.9', 'v2.4.1', 'v1.8.3'),
-('veh_003', 'YD2026080011902', 'LVE8A2C30K9001188', 'M2',    '极星 M2 都市版',     '活力橙', '2026-07-W4', '2026-07-20', '粤B·9932104', 'BT2607B03108', 'org_gd', 'store_ns', 'rider_003', '2026-07-28', '2029-07-27', 342.8,  34, 'ACTIVE', 'TB-5A', '864123056700191', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.3'),
-('veh_004', 'YD2026080099314', 'LVE8A2C30K9001312', 'T9',    '极星 T9 电摩',       '曜石黑', '2026-08-W2', '2026-07-28', '川A·6612098', 'BT2608C00217', 'org_sc', 'store_gx', 'rider_004', '2026-08-05', '2029-08-04', 2108.6, 146,'ACTIVE', 'TB-5A', '864123056700192', 'v5.0.7', 'v2.4.0', 'v2.4.1', 'v1.8.3'),
-('veh_005', 'YD2026080044219', 'LVE8A2C30K9001266', 'V3PRO', '极星 V3 Pro 冠航版', '星空灰', '2026-08-W2', '2026-08-03', '沪A·0828812', 'BT2608A00891', 'org_sh', 'store_ja', 'rider_005', '2026-08-09', '2029-08-08', 45.2,   6,  'ACTIVE', 'TB-5A', '864123056700193', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
-('veh_006', 'YD2026073012883', 'LVE8A2C30K9000677', 'M2',    '极星 M2 都市版',     '湖光蓝', '2026-07-W2', '2026-07-10', '粤B·9910421', 'BT2607B02864', 'org_gd', 'store_ns', 'rider_003', '2026-07-15', '2029-07-14', 892.4,  68, 'IN_REPAIR','TB-5A','864123056700194', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
-('veh_007', 'YD2026051773398', 'LVE8A2C30K8988213', 'V3PRO', '极星 V3 Pro 冠航版', '橄榄绿', '2026-05-W3', '2026-05-15', '沪A·0798123', 'BT2605A10233', 'org_sh', 'store_yp', 'rider_002', '2026-05-20', '2029-05-19', 3286.1, 214,'IN_REPAIR','TB-5A','864123056700195', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
-('veh_008', 'YD2026080123990', 'LVE8A2C30K9001422', 'S1',    '极星 S1 新国标电自', '湖光蓝', '2026-08-W3', '2026-08-12', NULL,          'BT2608A01480', 'org_sh', 'store_xz', NULL,        NULL,         NULL,         0.0,    0,  'INACTIVE','TB-5A', '864123056700196', 'v5.0.8', 'v2.4.0', 'v2.4.0', 'v1.8.3');
+('veh_001', 'YD2026080012345', 'LVE8A2C30K9001234', 'V3PRO', '物联网 V3 Pro 冠航版', '星空灰', '2026-08-W1', '2026-07-26', '沪A·0821765', 'BT2608A01122', 'org_sh', 'store_xz', 'rider_001', '2026-08-02', '2029-08-01', 1286.4, 87, 'ACTIVE', 'TB-5A', '864123056700189', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
+('veh_002', 'YD2026080012346', 'LVE8A2C30K9001235', 'S1',    '物联网 S1 新国标电自', '月光白', '2026-08-W1', '2026-07-25', '沪A·0821780', 'BT2608A01123', 'org_sh', 'store_xh', 'rider_002', '2026-08-01', '2029-07-31', 86.2,   12, 'ACTIVE', 'TB-5A', '864123056700190', 'v5.0.7', 'v2.3.9', 'v2.4.1', 'v1.8.3'),
+('veh_003', 'YD2026080011902', 'LVE8A2C30K9001188', 'M2',    '物联网 M2 都市版',     '活力橙', '2026-07-W4', '2026-07-20', '粤B·9932104', 'BT2607B03108', 'org_gd', 'store_ns', 'rider_003', '2026-07-28', '2029-07-27', 342.8,  34, 'ACTIVE', 'TB-5A', '864123056700191', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.3'),
+('veh_004', 'YD2026080099314', 'LVE8A2C30K9001312', 'T9',    '物联网 T9 电摩',       '曜石黑', '2026-08-W2', '2026-07-28', '川A·6612098', 'BT2608C00217', 'org_sc', 'store_gx', 'rider_004', '2026-08-05', '2029-08-04', 2108.6, 146,'ACTIVE', 'TB-5A', '864123056700192', 'v5.0.7', 'v2.4.0', 'v2.4.1', 'v1.8.3'),
+('veh_005', 'YD2026080044219', 'LVE8A2C30K9001266', 'V3PRO', '物联网 V3 Pro 冠航版', '星空灰', '2026-08-W2', '2026-08-03', '沪A·0828812', 'BT2608A00891', 'org_sh', 'store_ja', 'rider_005', '2026-08-09', '2029-08-08', 45.2,   6,  'ACTIVE', 'TB-5A', '864123056700193', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
+('veh_006', 'YD2026073012883', 'LVE8A2C30K9000677', 'M2',    '物联网 M2 都市版',     '湖光蓝', '2026-07-W2', '2026-07-10', '粤B·9910421', 'BT2607B02864', 'org_gd', 'store_ns', 'rider_003', '2026-07-15', '2029-07-14', 892.4,  68, 'IN_REPAIR','TB-5A','864123056700194', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
+('veh_007', 'YD2026051773398', 'LVE8A2C30K8988213', 'V3PRO', '物联网 V3 Pro 冠航版', '橄榄绿', '2026-05-W3', '2026-05-15', '沪A·0798123', 'BT2605A10233', 'org_sh', 'store_yp', 'rider_002', '2026-05-20', '2029-05-19', 3286.1, 214,'IN_REPAIR','TB-5A','864123056700195', 'v5.0.7', 'v2.3.9', 'v2.4.0', 'v1.8.2'),
+('veh_008', 'YD2026080123990', 'LVE8A2C30K9001422', 'S1',    '物联网 S1 新国标电自', '湖光蓝', '2026-08-W3', '2026-08-12', NULL,          'BT2608A01480', 'org_sh', 'store_xz', NULL,        NULL,         NULL,         0.0,    0,  'INACTIVE','TB-5A', '864123056700196', 'v5.0.8', 'v2.4.0', 'v2.4.0', 'v1.8.3');
 
 INSERT INTO vehicle_shadow (vehicle_id, vehicle_sn, lat, lng, location_label, soc_percent, estimated_range_km, speed_kmh, battery_temp_c, motion_status, lock_status, power_cut, headlight_on, sentry_enabled, active_fault_code, last_heartbeat_at) VALUES
 ('veh_001', 'YD2026080012345', 31.1124, 121.3856, '上海市闵行区 · 莘庄商务区地下车库 B2', 76, 68, 0.0,  31.0, 'IDLE',   'LOCKED',   FALSE, FALSE, TRUE,  NULL,  NOW() - INTERVAL '1 minute'),
@@ -61,7 +61,7 @@ INSERT INTO vehicle_shadow (vehicle_id, vehicle_sn, lat, lng, location_label, so
 ('veh_003', 'YD2026080011902', 22.5412, 113.9448, '深圳市南山区 · 科技园科苑路',         64, 58, 21.0, 33.0, 'RIDING', 'UNLOCKED', FALSE, FALSE, FALSE, NULL,  NOW() - INTERVAL '35 seconds'),
 ('veh_004', 'YD2026080099314', 30.5382, 104.0664, '成都市高新区 · 天府大道软件园',       19, 17, 0.0,  28.0, 'IDLE',   'LOCKED',   FALSE, FALSE, TRUE,  NULL,  NOW() - INTERVAL '2 hours'),
 ('veh_005', 'YD2026080044219', 31.2248, 121.4522, '上海市静安区 · 延安中路静安寺',       92, 83, 0.0,  27.5, 'IDLE',   'LOCKED',   FALSE, FALSE, TRUE,  NULL,  NOW() - INTERVAL '2 minutes'),
-('veh_006', 'YD2026073012883', 22.5405, 113.9432, '深圳市南山区 · 极星南山旗舰店工位',   41, 37, 0.0,  58.0, 'IDLE',   'LOCKED',   FALSE, FALSE, TRUE,  'B07', NOW() - INTERVAL '3 minutes'),
+('veh_006', 'YD2026073012883', 22.5405, 113.9432, '深圳市南山区 · 物联网南山旗舰店工位',   41, 37, 0.0,  58.0, 'IDLE',   'LOCKED',   FALSE, FALSE, TRUE,  'B07', NOW() - INTERVAL '3 minutes'),
 ('veh_007', 'YD2026051773398', 31.2784, 121.5228, '上海市杨浦区 · 控江路服务点',         52, 47, 0.0,  35.0, 'IDLE',   'LOCKED',   FALSE, FALSE, TRUE,  'P19', NOW() - INTERVAL '4 minutes'),
 ('veh_008', 'YD2026080123990', 31.1118, 121.3852, '上海市闵行区 · 莘庄旗舰店展厅（待激活）', 100, 90, 0.0, 25.0, 'IDLE', 'LOCKED',   FALSE, FALSE, TRUE,  NULL,  NOW() - INTERVAL '1 minute');
 
@@ -109,9 +109,9 @@ INSERT INTO battery_asset (battery_id, battery_sn, spec, bound_target, soh_perce
 ('bat_008', 'SW2608X09221', '48V 24Ah 换电专供', '柜机 SH-MH-0042',  97.2, 165,  44,  30.0, 'NORMAL');
 
 INSERT INTO swap_cabinet (cabinet_id, cabinet_code, site_name, city, lat, lng, total_slots, empty_slots, full_slots, today_swap_count, status, operator_name) VALUES
-('cab_001', 'SH-MH-0042', '莘庄商务区南门换电柜', '上海', 31.1102, 121.3865, 12, 2, 9,  94,  'ONLINE', '极星自营'),
-('cab_002', 'SH-PD-0187', '张江路地铁站 A 口换电柜', '上海', 31.2060, 121.6012, 12, 3, 7,  68,  'FAULT',  '极星自营'),
-('cab_003', 'SZ-NS-0203', '南山科技园科苑路换电柜', '深圳', 22.5420, 113.9460, 14, 1, 12, 122, 'ONLINE', '极星自营'),
+('cab_001', 'SH-MH-0042', '莘庄商务区南门换电柜', '上海', 31.1102, 121.3865, 12, 2, 9,  94,  'ONLINE', '物联网自营'),
+('cab_002', 'SH-PD-0187', '张江路地铁站 A 口换电柜', '上海', 31.2060, 121.6012, 12, 3, 7,  68,  'FAULT',  '物联网自营'),
+('cab_003', 'SZ-NS-0203', '南山科技园科苑路换电柜', '深圳', 22.5420, 113.9460, 14, 1, 12, 122, 'ONLINE', '物联网自营'),
 ('cab_004', 'CD-GX-0088', '天府五街地铁口换电柜',   '成都', 30.5390, 104.0672, 10, 1, 8,  87,  'ONLINE', '合作·铁塔');
 
 INSERT INTO swap_order (order_id, order_no, rider_id, rider_name_masked, vehicle_sn, cabinet_code, in_battery_sn, out_battery_sn, soc_delta_percent, fee_display, status, created_at) VALUES
@@ -120,10 +120,10 @@ INSERT INTO swap_order (order_id, order_no, rider_id, rider_name_masked, vehicle
 ('swo_003', 'SW202608200933', 'rider_004', '军*',   'YD2026080099314', 'CD-GX-0088', 'SW2608X00298', 'BT2608C00217', 48, '套餐·次卡 1/10', 'COMPLETED', NOW() - INTERVAL '5 hours');
 
 INSERT INTO firmware_package (firmware_id, file_name, target_component, target_model, version, baseline_version, file_size_display, signature_verified, release_notes, status) VALUES
-('fw_001', 'dash_v3pro_2.4.1.bin', 'DASHBOARD',  '极星 V3 Pro 冠航版', 'v2.4.1', 'v2.4.0', '2.4 MB', TRUE,  '新增骑行报告导出；修复低温电量跳变', 'GRAY_RELEASING'),
+('fw_001', 'dash_v3pro_2.4.1.bin', 'DASHBOARD',  '物联网 V3 Pro 冠航版', 'v2.4.1', 'v2.4.0', '2.4 MB', TRUE,  '新增骑行报告导出；修复低温电量跳变', 'GRAY_RELEASING'),
 ('fw_002', 'tbox5a_5.0.8.bin',     'TBOX',       'T-Box TB-5A',        'v5.0.8', 'v5.0.7', '5.1 MB', TRUE,  '优化弱网重连；北斗/GPS 双模切换',   'GRAY_RELEASING'),
 ('fw_003', 'bms_l49_1.8.3.bin',    'BMS',        'BMS L49',            'v1.8.3', 'v1.8.2', '860 KB', TRUE,  '均衡策略优化，降低单体压差',         'RELEASED'),
-('fw_004', 'dash_m2_2.4.1.bin',    'DASHBOARD',  '极星 M2 都市版',     'v2.4.1', 'v2.4.0', '2.3 MB', FALSE, '待 SM2 签名审核（未签名拦截演示）',  'DRAFT');
+('fw_004', 'dash_m2_2.4.1.bin',    'DASHBOARD',  '物联网 M2 都市版',     'v2.4.1', 'v2.4.0', '2.3 MB', FALSE, '待 SM2 签名审核（未签名拦截演示）',  'DRAFT');
 
 INSERT INTO ota_campaign (campaign_id, campaign_no, firmware_id, firmware_display, target_scope, rollout_strategy, total_count, success_count, failed_count, creator_name, status) VALUES
 ('ota_001', 'T-20260820-01', 'fw_001', 'DASHBOARD v2.4.1', 'V3 Pro 冠航版（灰度组）', '灰度 10%→50%→100%', 100, 48, 2, '赵工（运营经理）', 'RUNNING'),
@@ -136,10 +136,10 @@ INSERT INTO ota_upgrade_log (campaign_id, vehicle_id, vehicle_sn, status, failur
 ('ota_003', 'veh_002', 'YD2026080012346', 'SUCCESS',  NULL);
 
 INSERT INTO service_ticket (ticket_id, ticket_no, type, vehicle_id, vehicle_sn, rider_id, description, store_id, store_name, engineer_name, linked_alarm_no, status, diagnosis_note, rating, sla_deadline, created_at, closed_at) VALUES
-('tkt_001', 'WO-20260820-001', 'REPAIR',         'veh_007', 'YD2026051773398', 'rider_002', '故障码 P19 · 控制器过流保护',          'store_yp', '极星·杨浦服务点',     '钱工', 'AL-20260820-002', 'REPAIRING',     '检测中：准备更换 V2.2 控制器', NULL, NOW() + INTERVAL '2 hours', NOW() - INTERVAL '4 hours', NULL),
-('tkt_002', 'WO-20260820-002', 'WARRANTY_CLAIM', 'veh_006', 'YD2026073012883', 'rider_003', 'BMS 高温 58℃ · 电池检测换新评估',      'store_ns', '极星·深圳南山旗舰店', '孙工', 'AL-20260820-001', 'REPAIRING',     'BMS 单体压差偏大，已申请三包换新', NULL, NOW() + INTERVAL '5 hours', NOW() - INTERVAL '1 hour', NULL),
-('tkt_003', 'WO-20260820-003', 'MAINTENANCE',    'veh_005', 'YD2026080044219', 'rider_005', '1000km 首保 · 刹车片调整与胎压检测',   'store_ja', '极星·静安标准店',     NULL,   NULL,              'WAIT_DISPATCH', NULL, NULL, NOW() + INTERVAL '20 hours', NOW() - INTERVAL '2 hours', NULL),
-('tkt_004', 'WO-20260819-004', 'MAINTENANCE',    'veh_001', 'YD2026080012345', 'rider_001', '首保检测 · 全车紧固与胎压校准',        'store_xz', '极星·莘庄旗舰店',     '周工', NULL,              'CLOSED',        '首保已完成，车况 98 分', 5, NOW() - INTERVAL '1 day', NOW() - INTERVAL '2 days', NOW() - INTERVAL '1 day');
+('tkt_001', 'WO-20260820-001', 'REPAIR',         'veh_007', 'YD2026051773398', 'rider_002', '故障码 P19 · 控制器过流保护',          'store_yp', '物联网·杨浦服务点',     '钱工', 'AL-20260820-002', 'REPAIRING',     '检测中：准备更换 V2.2 控制器', NULL, NOW() + INTERVAL '2 hours', NOW() - INTERVAL '4 hours', NULL),
+('tkt_002', 'WO-20260820-002', 'WARRANTY_CLAIM', 'veh_006', 'YD2026073012883', 'rider_003', 'BMS 高温 58℃ · 电池检测换新评估',      'store_ns', '物联网·深圳南山旗舰店', '孙工', 'AL-20260820-001', 'REPAIRING',     'BMS 单体压差偏大，已申请三包换新', NULL, NOW() + INTERVAL '5 hours', NOW() - INTERVAL '1 hour', NULL),
+('tkt_003', 'WO-20260820-003', 'MAINTENANCE',    'veh_005', 'YD2026080044219', 'rider_005', '1000km 首保 · 刹车片调整与胎压检测',   'store_ja', '物联网·静安标准店',     NULL,   NULL,              'WAIT_DISPATCH', NULL, NULL, NOW() + INTERVAL '20 hours', NOW() - INTERVAL '2 hours', NULL),
+('tkt_004', 'WO-20260819-004', 'MAINTENANCE',    'veh_001', 'YD2026080012345', 'rider_001', '首保检测 · 全车紧固与胎压校准',        'store_xz', '物联网·莘庄旗舰店',     '周工', NULL,              'CLOSED',        '首保已完成，车况 98 分', 5, NOW() - INTERVAL '1 day', NOW() - INTERVAL '2 days', NOW() - INTERVAL '1 day');
 
 INSERT INTO audit_log (audit_id, occurred_at, operator_name, module, action, target_object, success, high_risk, source_ip) VALUES
 ('aud_001', NOW() - INTERVAL '25 minutes', '张敏（客服坐席）',   '远程指令', '寻车鸣笛 (HONK_FIND)', 'YD2026080012345', TRUE, FALSE, '10.20.8.31'),

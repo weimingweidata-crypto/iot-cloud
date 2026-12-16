@@ -6,8 +6,8 @@ import { riderApi } from './api';
 export const JOURNEY_GROUPS: { tag: string; name: string; screens: { id: string; label: string }[] }[] = [
   { tag: '01·入门', name: '注册 / 认证 / 交付', screens: [{ id: 'login', label: '登录' }, { id: 'kyc', label: '实名认证' }, { id: 'delivery', label: '交付中心' }, { id: 'bind', label: '绑定车辆' }] },
   { tag: '02·日常', name: '日常出行核心', screens: [{ id: 'home', label: '首页·车况' }, { id: 'control', label: '车辆控制' }, { id: 'keyshare', label: '数字钥匙' }, { id: 'find', label: 'AR 寻车' }, { id: 'riding', label: '骑行数据' }, { id: 'report', label: '骑行周报' }, { id: 'message', label: '消息告警' }] },
-  { tag: '03·智能', name: '智驾 / 孪生 / OTA', screens: [{ id: 'adas', label: '极星智驾 L2+' }, { id: 'twin', label: '数字孪生' }, { id: 'ota', label: '整车 OTA 中心' }, { id: 'health', label: '车辆体检' }, { id: 'security', label: '安全防盗' }] },
-  { tag: '04·能源', name: '能源 / 充电 / 碳', screens: [{ id: 'battery', label: '极星能源中心' }, { id: 'charge', label: '充电网络地图' }, { id: 'carbon', label: '碳账户' }] },
+  { tag: '03·智能', name: '智驾 / 孪生 / OTA', screens: [{ id: 'adas', label: '物联网智驾 L2+' }, { id: 'twin', label: '数字孪生' }, { id: 'ota', label: '整车 OTA 中心' }, { id: 'health', label: '车辆体检' }, { id: 'security', label: '安全防盗' }] },
+  { tag: '04·能源', name: '能源 / 充电 / 碳', screens: [{ id: 'battery', label: '物联网能源中心' }, { id: 'charge', label: '充电网络地图' }, { id: 'carbon', label: '碳账户' }] },
   { tag: '05·服务', name: '服务 / 助手 / 调度', screens: [{ id: 'service', label: '服务网络' }, { id: 'assistant', label: 'AI 出行助理' }, { id: 'plan', label: 'AI 智慧出行调度' }] },
   { tag: '06·会员', name: '会员 / 订阅 / 保险', screens: [{ id: 'me', label: '我的' }, { id: 'mall', label: '积分商城' }, { id: 'subscribe', label: '功能订阅商城' }, { id: 'insurance', label: 'UBI 智驾保' }] },
   { tag: '07·价值', name: '透明 / 开放 / 合规 / 出海', screens: [{ id: 'factory', label: '工厂直播' }, { id: 'dev', label: '开发者中心' }, { id: 'privacy', label: '数据隐私中心' }, { id: 'global', label: '海外版 Global' }] },
@@ -53,7 +53,7 @@ export function Stage2ScreenRenderer({
   const [postText, setPostText] = useState('');
   const [chatInput, setChatInput] = useState('');
   const [chatLog, setChatLog] = useState<{ role: 'ai' | 'user'; text: string; action?: string }[]>([
-    { role: 'ai', text: '你好！我是极星 AI 管家小星，可实时查询爱车续航、换电柜、OTA 固件与一键预约保养报修。' },
+    { role: 'ai', text: '你好！我是物联网 AI 管家小星，可实时查询爱车续航、换电柜、OTA 固件与一键预约保养报修。' },
   ]);
   const [customColor, setCustomColor] = useState('极光青');
   const [customBattery, setCustomBattery] = useState('72V 32Ah 长续航');
@@ -424,7 +424,7 @@ export function Stage2ScreenRenderer({
           {['车架号 VIN 与 T-Box 核验', '三电健康与 SOH 100% 校验', '刹车灯光与胎压安全测试', 'APP 无感控车与质保起算'].map((it) => (
             <div key={it} style={{ padding: '8px 0', borderBottom: '1px solid #f1f5f9', fontSize: 12.5 }}>✅ {it}</div>
           ))}
-          <button className="a-btn" style={{ marginTop: 10 }} onClick={() => saveExt({ pdiConfirmed: true }, '交付仪式确认完成！欢迎加入极星车主大家庭')}>确认完成交付核验</button>
+          <button className="a-btn" style={{ marginTop: 10 }} onClick={() => saveExt({ pdiConfirmed: true }, '交付仪式确认完成！欢迎加入物联网车主大家庭')}>确认完成交付核验</button>
         </div>
       )}
 
@@ -456,7 +456,7 @@ export function Stage2ScreenRenderer({
         <div className="a-card">
           <b style={{ fontSize: 13.5 }}>AI 6 段多模式出行链 & 顺风撮合</b>
           <div style={{ fontSize: 12, color: '#475569', marginTop: 6, lineHeight: 1.7 }}>
-            推荐方案：极星 V3 → 莘庄南门换电 (30s) → 地铁 1 号线 → 陆家嘴<br />
+            推荐方案：物联网 V3 → 莘庄南门换电 (30s) → 地铁 1 号线 → 陆家嘴<br />
             总耗时 <b>46 分钟</b> · 费用 <b>¥6.5</b> · 顺风捎单可赚 <b style={{ color: '#008a60' }}>+¥18</b>
           </div>
           <button className="a-btn" style={{ marginTop: 10 }} onClick={() => saveExt({ maasOrderAccepted: true }, '已接取顺风撮合行程，路线已下发车机导航')}>一键启动 MaaS 智能导航</button>
@@ -483,7 +483,7 @@ export function Stage2ScreenRenderer({
       {(screen === 'academy' || screen === 'academyPro') && (
         <div className="a-card">
           <b style={{ fontSize: 13.5 }}>GB 17761-2024 骑行学院 · 学-练-考-证</b>
-          <div style={{ fontSize: 12, color: '#64748b', margin: '6px 0 10px' }}>已完成 3/3 必修安全课程 · 已获「极星安全骑士」认证勋章</div>
+          <div style={{ fontSize: 12, color: '#64748b', margin: '6px 0 10px' }}>已完成 3/3 必修安全课程 · 已获「物联网安全骑士」认证勋章</div>
           <button className="a-btn" onClick={() => saveExt({ academyExamPassed: true }, '模拟考满分通过！+20 成长值已发放')}>参加每日安全答题挑战</button>
         </div>
       )}
@@ -497,7 +497,7 @@ export function Stage2ScreenRenderer({
 
       {screen === 'ota' && <div className="a-card"><b style={{ fontSize: 13.5 }}>整车多 ECU 固件管理</b><div style={{ fontSize: 12, color: '#64748b', margin: '6px 0 10px' }}>T-Box / 仪表 / 控制器 / BMS 差分安全升级</div><button className="a-btn" onClick={() => goTo('health')}>进入车辆体检执行在线 OTA 升级 →</button></div>}
       {screen === 'diag' && <div className="a-card"><b style={{ fontSize: 13.5 }}>CAN 总线整车智能诊断</b><div style={{ fontSize: 12, color: '#64748b', margin: '6px 0 10px' }}>AI 故障预测 + 4S 授权店直连透明报价</div><button className="a-btn" onClick={() => goTo('health')}>查看 23 项实时电控体检报告 →</button></div>}
-      {screen === 'cross' && <div className="a-card"><b style={{ fontSize: 13.5 }}>4 品牌互联互通（一码通用）</b><div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>支持极星 / 雅迪 / 爱玛 / 九号 / 台铃标准换电接口协议互通</div></div>}
+      {screen === 'cross' && <div className="a-card"><b style={{ fontSize: 13.5 }}>4 品牌互联互通（一码通用）</b><div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>支持物联网 / 雅迪 / 爱玛 / 九号 / 台铃标准换电接口协议互通</div></div>}
       {screen === 'cockpit' && renderToggleCard('多模态智能座舱场景桌面', '语音 + 导航卡片 + 能量回收实时显示', 'cockpitScene')}
       {screen === 'fleet' && <div className="a-card"><b style={{ fontSize: 13.5 }}>B 端车队骑手工作台</b><div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>今日接单 28 单 · 准点率 98.6% · 换电月卡无限次生效中</div></div>}
       {screen === 'coach' && <div className="a-card"><b style={{ fontSize: 13.5 }}>AI 骑行教练 · 6 维安全评分 94 分</b><div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>弯道倾角平稳 · 急刹频率低于 92% 骑友 · 推荐保持经济挡续航 +14%</div></div>}

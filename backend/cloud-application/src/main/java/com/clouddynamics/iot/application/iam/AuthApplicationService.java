@@ -99,7 +99,7 @@ public class AuthApplicationService {
         }
         RiderAccount rider = iamRepository.findRiderByPhone(phone).orElseGet(() -> {
             RiderAccount created = new RiderAccount(
-                    IdGenerator.uuid("rider"), phone, "极星骑士_" + phone.substring(7),
+                    IdGenerator.uuid("rider"), phone, "物联网骑士_" + phone.substring(7),
                     "普通", 100, 200, 0.0, 2, "APP 注册", true, Instant.now()
             );
             return iamRepository.saveRider(created);

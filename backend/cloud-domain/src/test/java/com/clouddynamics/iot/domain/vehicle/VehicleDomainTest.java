@@ -13,7 +13,7 @@ class VehicleDomainTest {
     private Vehicle newSampleVehicle() {
         return Vehicle.register(
                 "YD2026080099999", "LVE8A2C30K9099999",
-                "V3PRO", "极星 V3 Pro 冠航版", "星空灰",
+                "V3PRO", "物联网 V3 Pro 冠航版", "星空灰",
                 "2026-08-W3", LocalDate.of(2026, 8, 1), "BT2608A99999",
                 "org_sh", "store_xz",
                 new HardwareProfile("TB-5A", "864123056700099", "v5.0.7", "v2.3.9", "v2.4.0", "v1.8.2"),

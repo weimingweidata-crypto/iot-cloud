@@ -116,7 +116,7 @@ export default function App() {
           nickname: p.nickname,
           points: p.pointsBalance,
           sn: v0?.sn ?? 'YD2026080012345',
-          modelName: v0?.modelName ?? '极星 V3 Pro 冠航版',
+          modelName: v0?.modelName ?? '物联网 V3 Pro 冠航版',
           soc: v0?.socPercent ?? 76,
           rangeKm: v0?.estimatedRangeKm ?? 68,
           locationLabel: v0?.locationLabel ?? '上海市闵行区 · 莘庄商务区地下车库 B2',
@@ -303,7 +303,7 @@ export default function App() {
         <div className="float-group">
           <div className="float-pill">
             <span className="dot-live" />
-            <b>极星智行 App</b>
+            <b>物联网智行 App</b>
             <span style={{ color: '#94a3b8' }}>·</span>
             <span>{cloudOnline ? `真库在线 ${activeVehicle?.sn || ''}` : '本地交互模式'}</span>
           </div>
@@ -423,7 +423,7 @@ export default function App() {
                   </div>
                   <form className="sheet-body" onSubmit={submitRepairTicket}>
                     <div style={{ fontSize: 12, color: '#64748b', marginBottom: 10 }}>
-                      当前车辆：<b style={{ color: '#0f172a' }}>{activeVehicle?.sn || 'YD2026080012345'}</b>（直连极星云端售后工单系统）
+                      当前车辆：<b style={{ color: '#0f172a' }}>{activeVehicle?.sn || 'YD2026080012345'}</b>（直连物联网云端售后工单系统）
                     </div>
                     <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
                       <button

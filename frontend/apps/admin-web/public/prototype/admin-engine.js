@@ -514,14 +514,14 @@ function initDashboard() {
             + '<div style="font-size:9.5px;color:#94a3b8;margin-top:1px">' + r.d + '</div></div>').join('')
         + '</div></div>'
         + '<div style="margin-top:10px;padding:9px 11px;background:linear-gradient(135deg,#0d5b46,#0c4a6e);border-radius:9px;font-size:11px;color:#cbd5e1;line-height:1.7">'
-        + '💡 <b style="color:#4fd6a5">用户视角：</b>小王买 V3 Pro 一年后想换车，发现残值 ¥3,860（行业最高 86%）+ 旧车电池可换 ¥686 现金券 + 极星直营店免费上门回收 · 雅迪/台铃残值 50% + 电池无残值'
+        + '💡 <b style="color:#4fd6a5">用户视角：</b>小王买 V3 Pro 一年后想换车，发现残值 ¥3,860（行业最高 86%）+ 旧车电池可换 ¥686 现金券 + 物联网直营店免费上门回收 · 雅迪/台铃残值 50% + 电池无残值'
         + '</div>';
 
     /* ========== ② 5 阶段全生命周期价值流 ========== */
     el('dashLifecycle').innerHTML = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px">'
         + [
             { ph: '① 设计', v: '¥186', icon: '✏️', desc: '车主投票 + 模块化设计', c: '#22c55e', items: ['12 款配色车主投票', 'APP 配置 1.86 万种组合', 'DIY 模块 ¥186 起'] },
-            { ph: '② 生产', v: '¥686', icon: '🏭', desc: '透明工厂 + 4 大基地', c: '#0ea5e9', items: ['雅迪/台铃 1.86 万/日', '极星 12.4 万/日', '智能仓储 99.86%'] },
+            { ph: '② 生产', v: '¥686', icon: '🏭', desc: '透明工厂 + 4 大基地', c: '#0ea5e9', items: ['雅迪/台铃 1.86 万/日', '物联网 12.4 万/日', '智能仓储 99.86%'] },
             { ph: '③ 运营', v: '¥1,860', icon: '⚡', desc: '能源 + MaaS + 数字人', c: '#8b5cf6', items: ['V2G 调峰 ¥186/月', '顺风车 ¥1,860/年', '数字人直播 ¥462 万/日'] },
             { ph: '④ 维保', v: '¥2,460', icon: '🛠️', desc: 'OTA + 上门 + 4S 店', c: '#f59e0b', items: ['上门 28min SLA', '4S 店 4,860 家', 'AI 预诊断 -42%'] },
             { ph: '⑤ 回收', v: '¥3,860', icon: '♻️', desc: '电池护照 + 残值闭环', c: '#dc2626', items: ['残值 86% (行业 50%)', '电池回收 ¥686 券', 'EU 护照 12 维'] }
@@ -684,7 +684,7 @@ function openVehDrawer(sn) {
         '<div class="sec-t">基础信息</div><div class="kv">' +
         '<span class="k">车辆SN</span><span class="v mono">' + sn + '</span>' +
         '<span class="k">VIN</span><span class="v mono">LVE8A2C30K9001234</span>' +
-        '<span class="k">车型</span><span class="v">极星 V3 Pro 冠航版 · 星空灰</span>' +
+        '<span class="k">车型</span><span class="v">物联网 V3 Pro 冠航版 · 星空灰</span>' +
         '<span class="k">出厂批次</span><span class="v">2026-08-W1 · 无锡智能工厂 2 号线</span>' +
         '<span class="k">出厂日期</span><span class="v">2026-07-26</span>' +
         '<span class="k">激活日期</span><span class="v">2026-08-02（质保至 2029-08-01）</span>' +
@@ -954,10 +954,10 @@ function initBattery() {
         { h: '运营方', k: 'op' },
         { h: '操作', f: () => '<span class="link" onclick="toast(\'柜机详情：仓位电量矩阵 / 温度 / 电费统计\')">详情</span>' }
     ], [
-        { id: 'SH-PD-0187', site: '张江路地铁站 A 口', city: '上海', total: 12, empty: 3, full: 7, today: 68, st: '故障', op: '极星自营' },
-        { id: 'SH-MH-0042', site: '莘庄商务区南门', city: '上海', total: 12, empty: 2, full: 9, today: 94, st: '在线', op: '极星自营' },
+        { id: 'SH-PD-0187', site: '张江路地铁站 A 口', city: '上海', total: 12, empty: 3, full: 7, today: 68, st: '故障', op: '物联网自营' },
+        { id: 'SH-MH-0042', site: '莘庄商务区南门', city: '上海', total: 12, empty: 2, full: 9, today: 94, st: '在线', op: '物联网自营' },
         { id: 'HZ-XH-0116', site: '文三路数码城', city: '杭州', total: 10, empty: 4, full: 5, today: 51, st: '在线', op: '合作·铁塔' },
-        { id: 'SZ-NS-0203', site: '南山科技园科苑路', city: '深圳', total: 14, empty: 1, full: 12, today: 122, st: '在线', op: '极星自营' },
+        { id: 'SZ-NS-0203', site: '南山科技园科苑路', city: '深圳', total: 14, empty: 1, full: 12, today: 122, st: '在线', op: '物联网自营' },
         { id: 'CD-GX-0088', site: '天府五街地铁口', city: '成都', total: 10, empty: 0, full: 8, today: 87, st: '在线', op: '合作·铁塔' },
         { id: 'CD-JJ-0031', site: '锦江体育公园东门', city: '成都', total: 10, empty: 6, full: 3, today: 19, st: '离线', op: '合作·铁塔' }
     ]);
@@ -1190,11 +1190,11 @@ function initDealer() {
         { h: '状态', f: r => badge('营业中', 'b-green') },
         { h: '操作', f: () => '<span class="link" onclick="toast(\'门店画像：销售漏斗 / 服务能力 / 返利结算\')">详情</span>' }
     ], [
-        { id: 'ST-SH-0021', n: '极星·莘庄旗舰店', lv: '旗舰店', auth: '销售+服务+换电', addr: '上海市闵行区沪闵公路 6088 号', stock: 86, act: 142, score: 4.86 },
-        { id: 'ST-SH-0036', n: '极星·静安标准店', lv: '标准店', auth: '销售+服务', addr: '上海市静安区延安中路 881 号', stock: 42, act: 68, score: 4.72 },
-        { id: 'ST-SH-0058', n: '极星·徐汇标准店', lv: '标准店', auth: '销售+服务', addr: '上海市徐汇区漕溪北路 558 号', stock: 51, act: 74, score: 4.65 },
-        { id: 'ST-SH-0072', n: '极星·杨浦服务点', lv: '服务点', auth: '服务', addr: '上海市杨浦区控江路 1677 号', stock: 0, act: 0, score: 4.41 },
-        { id: 'ST-SH-0089', n: '极星·闵行标准店', lv: '标准店', auth: '销售+服务', addr: '上海市闵行区雅致路 218 号', stock: 38, act: 56, score: 4.68 }
+        { id: 'ST-SH-0021', n: '物联网·莘庄旗舰店', lv: '旗舰店', auth: '销售+服务+换电', addr: '上海市闵行区沪闵公路 6088 号', stock: 86, act: 142, score: 4.86 },
+        { id: 'ST-SH-0036', n: '物联网·静安标准店', lv: '标准店', auth: '销售+服务', addr: '上海市静安区延安中路 881 号', stock: 42, act: 68, score: 4.72 },
+        { id: 'ST-SH-0058', n: '物联网·徐汇标准店', lv: '标准店', auth: '销售+服务', addr: '上海市徐汇区漕溪北路 558 号', stock: 51, act: 74, score: 4.65 },
+        { id: 'ST-SH-0072', n: '物联网·杨浦服务点', lv: '服务点', auth: '服务', addr: '上海市杨浦区控江路 1677 号', stock: 0, act: 0, score: 4.41 },
+        { id: 'ST-SH-0089', n: '物联网·闵行标准店', lv: '标准店', auth: '销售+服务', addr: '上海市闵行区雅致路 218 号', stock: 38, act: 56, score: 4.68 }
     ]);
 }
 
@@ -1404,14 +1404,14 @@ function initAi() {
         { h: '建议动作', k: 'act' },
         { h: '状态', f: r => badge(r.st, r.st === '已预派' ? 'b-green' : (r.st === '已通知' ? 'b-blue' : 'b-orange')) }
     ], [
-        { sn: 'JX2607A00912', model: '极星 V3 Pro', item: '电池衰减异常（BMS 均衡失效）', conf: 96, win: '5~8 天', act: '召回检测 + 均衡修复', st: '待预派' },
-        { sn: 'JX2605B02301', model: '极星 M2 都市版', item: '控制器 MOS 过热', conf: 93, win: '7~12 天', act: '上门更换控制器', st: '已预派' },
-        { sn: 'JX2607A01188', model: '极星 V3 Pro', item: '电机霍尔传感器漂移', conf: 91, win: '10~15 天', act: '门店检测', st: '已预派' },
-        { sn: 'JX2509C00457', model: '极星 T1 冠航版', item: '刹车片磨损临界', conf: 88, win: '3~6 天', act: '推送自检 + 预约换片', st: '已通知' },
-        { sn: 'JX2603B01866', model: '极星 M2 都市版', item: '充电接口温度异常', conf: 86, win: '2~4 天', act: '紧急推送停充指令', st: '已预派' },
-        { sn: 'JX2608A00234', model: '极星 V3 Pro', item: '仪表 CAN 丢帧率上升', conf: 84, win: '15~20 天', act: 'OTA 参数修复', st: '待预派' },
-        { sn: 'JX2511C00903', model: '极星 T1 冠航版', item: '减震器漏液前兆', conf: 82, win: '8~14 天', act: '门店检测', st: '已通知' },
-        { sn: 'JX2606B01540', model: '极星 M2 都市版', item: '电池衰减异常（低温工况）', conf: 80, win: '12~18 天', act: '召回检测 + 保温套件', st: '待预派' }
+        { sn: 'JX2607A00912', model: '物联网 V3 Pro', item: '电池衰减异常（BMS 均衡失效）', conf: 96, win: '5~8 天', act: '召回检测 + 均衡修复', st: '待预派' },
+        { sn: 'JX2605B02301', model: '物联网 M2 都市版', item: '控制器 MOS 过热', conf: 93, win: '7~12 天', act: '上门更换控制器', st: '已预派' },
+        { sn: 'JX2607A01188', model: '物联网 V3 Pro', item: '电机霍尔传感器漂移', conf: 91, win: '10~15 天', act: '门店检测', st: '已预派' },
+        { sn: 'JX2509C00457', model: '物联网 T1 冠航版', item: '刹车片磨损临界', conf: 88, win: '3~6 天', act: '推送自检 + 预约换片', st: '已通知' },
+        { sn: 'JX2603B01866', model: '物联网 M2 都市版', item: '充电接口温度异常', conf: 86, win: '2~4 天', act: '紧急推送停充指令', st: '已预派' },
+        { sn: 'JX2608A00234', model: '物联网 V3 Pro', item: '仪表 CAN 丢帧率上升', conf: 84, win: '15~20 天', act: 'OTA 参数修复', st: '待预派' },
+        { sn: 'JX2511C00903', model: '物联网 T1 冠航版', item: '减震器漏液前兆', conf: 82, win: '8~14 天', act: '门店检测', st: '已通知' },
+        { sn: 'JX2606B01540', model: '物联网 M2 都市版', item: '电池衰减异常（低温工况）', conf: 80, win: '12~18 天', act: '召回检测 + 保温套件', st: '待预派' }
     ]);
     /* Tab2 智能调度 */
     renderTable('restockTable', [
@@ -1592,7 +1592,7 @@ function drawIntent() {
             { name: '其他', data: [12, 10, 9, 8, 7], color: '#94a3b8' }
         ]
     }, { yFmt: v => v + '%' });
-    /* 3) 头部对标（雅迪·台铃·9号·小牛·极星 6 维度，自绘 SVG 雷达） */
+    /* 3) 头部对标（雅迪·台铃·9号·小牛·物联网 6 维度，自绘 SVG 雷达） */
     (function () {
         const box = el('intentBenchmark'); if (!box) return;
         const W = 480, H = 280, cx = W / 2, cy = H / 2 + 6, R = 96;
@@ -1601,7 +1601,7 @@ function drawIntent() {
             { l: '响应P99', v: 88 }, { l: '方言', v: 86 }, { l: '情感', v: 90 }
         ];
         const brands = [
-            { name: '极星(本平台)', v: [96, 98, 92, 88, 86, 90], c: '#0d9488' },
+            { name: '物联网(本平台)', v: [96, 98, 92, 88, 86, 90], c: '#0d9488' },
             { name: '雅迪冠航', v: [78, 88, 64, 72, 60, 50], c: '#dc2626' },
             { name: '台铃云骑', v: [72, 86, 60, 70, 58, 48], c: '#2563eb' },
             { name: '9号 Segway', v: [82, 90, 70, 78, 64, 58], c: '#7c3aed' },
@@ -1741,7 +1741,7 @@ function drawDigitalHuman() {
             { l: '主动服务' }, { l: '个性化' }, { l: '7×24' }
         ];
         const brands = [
-            { name: '极星', v: [96, 98, 92, 96, 94, 99], c: '#2563eb' },
+            { name: '物联网', v: [96, 98, 92, 96, 94, 99], c: '#2563eb' },
             { name: '蔚来 NOMI', v: [92, 95, 90, 88, 92, 96], c: '#10b981' },
             { name: '雅迪冠航', v: [70, 78, 56, 72, 64, 60], c: '#dc2626' },
             { name: '台铃云骑', v: [64, 72, 50, 66, 58, 56], c: '#7c3aed' },
@@ -1773,7 +1773,7 @@ function drawDigitalHuman() {
     (function () {
         const box = el('digitalHumanMemory'); if (!box) return;
         const profile = {
-            name: '张师傅（脱敏）', car: '极星 V3 Pro', rideYear: 1.8,
+            name: '张师傅（脱敏）', car: '物联网 V3 Pro', rideYear: 1.8,
             pref: ['运动模式', '夜间补电', '顺风出行链'],
             recent: ['周三换电 17:30', '周末郊游 60km', '保养到期 25 天'],
             emotion: '焦虑 → 已安抚', score: 92
@@ -1853,7 +1853,7 @@ function drawMultimodal() {
     barV('multimodalScenes', {
         labels: ['白天', '夜间', '雨', '雾', '逆光', '隧道', '桥洞', '盲区'],
         series: [
-            { name: '极星多模态', data: [99.6, 98.4, 95.2, 94.8, 96.4, 98.2, 97.6, 96.8], color: '#7c3aed' },
+            { name: '物联网多模态', data: [99.6, 98.4, 95.2, 94.8, 96.4, 98.2, 97.6, 96.8], color: '#7c3aed' },
             { name: '单视觉基线', data: [94, 86, 78, 76, 82, 88, 84, 80], color: '#94a3b8' }
         ]
     }, { yFmt: v => v + '%' });
@@ -1863,7 +1863,7 @@ function drawMultimodal() {
         { h: '端侧 NPU', k: 'npu' }, { h: '融合', k: 'fus' },
         { h: '综合', f: r => '<b style="color:' + (r.tot >= 90 ? '#16a34a' : (r.tot >= 70 ? '#d97706' : '#dc2626')) + '">' + r.tot + '</b>' }
     ], [
-        { b: '极星（多模态）', vis: '99.2%', rad: '4D ✓', npu: '32 TOPS', fus: 'Late+Early', tot: 96 },
+        { b: '物联网（多模态）', vis: '99.2%', rad: '4D ✓', npu: '32 TOPS', fus: 'Late+Early', tot: 96 },
         { b: '特斯拉 HW4', vis: '99.0%', rad: '—', npu: '144 TOPS', fus: '纯视觉', tot: 92 },
         { b: '雅迪智驾冠航', vis: '92.0%', rad: '—', npu: '无', fus: '单视觉', tot: 64 },
         { b: '9号 Segway Pilot V', vis: '94.0%', rad: '3D ✓', npu: '16 TOPS', fus: '视觉+雷达', tot: 78 },
@@ -1971,7 +1971,7 @@ function drawCockpit() {
     });
     /* 5) 头部对标（6 维度横向条形） */
     hbars('cockpitBenchmark', [
-        { label: '语音动作数（极星 86 vs 行业 24-46）', value: 100, text: '10 动作/句', color: 'linear-gradient(90deg,#be185d,#ec4899)' },
+        { label: '语音动作数（物联网 86 vs 行业 24-46）', value: 100, text: '10 动作/句', color: 'linear-gradient(90deg,#be185d,#ec4899)' },
         { label: 'P99 响应（420ms vs 行业 1200ms）', value: 92, text: '420 ms', color: 'linear-gradient(90deg,#2563eb,#3b82f6)' },
         { label: 'HUD 集成（8 类 vs 行业 2-3 类）', value: 100, text: '8 信息', color: 'linear-gradient(90deg,#7c3aed,#a78bfa)' },
         { label: 'AI 教练（12 周 vs 行业 4 周）', value: 96, text: '12 周显著', color: 'linear-gradient(90deg,#10b981,#22c55e)' },
@@ -2079,9 +2079,9 @@ function drawFactory() {
     ], [
         { n: '焊接机器人 #R-08', m: 'KUKA KR 16', k: '伺服电机', rul: 18, conf: '94%', act: '更换伺服', st: '已派单' },
         { n: '注塑机 #IM-12', m: '海天 MA1600', k: '螺杆', rul: 42, conf: '91%', act: '加强巡检', st: '已备件' },
-        { n: 'AGV #AGV-26', m: '极星自研', k: '锂电池', rul: 24, conf: '88%', act: '换电维护', st: '已派单' },
+        { n: 'AGV #AGV-26', m: '物联网自研', k: '锂电池', rul: 24, conf: '88%', act: '换电维护', st: '已派单' },
         { n: '贴片机 #SM-04', m: 'ASM SIPLACE', k: '贴装头', rul: 86, conf: '96%', act: '正常保养', st: '巡检中' },
-        { n: '老化柜 #AG-18', m: '极星定制', k: '温控模块', rul: 56, conf: '89%', act: '校准温度', st: '已备件' },
+        { n: '老化柜 #AG-18', m: '物联网定制', k: '温控模块', rul: 56, conf: '89%', act: '校准温度', st: '已备件' },
         { n: '视觉检测台 #VS-22', m: '康耐视', k: '镜头', rul: 120, conf: '92%', act: '清洁镜头', st: '正常' }
     ]);
     /* 5) 头部电动车企业智能制造对标（表格） */
@@ -2093,7 +2093,7 @@ function drawFactory() {
         { h: '能耗', k: 'en' },
         { h: '数字化', k: 'd' }
     ], [
-        { b: '极星', f: '无锡/合肥/重庆/深圳', st: 28, oee: '86.4%', q: '99.4%', en: '↓8.4%', d: 'L4 完全数字孪生' },
+        { b: '物联网', f: '无锡/合肥/重庆/深圳', st: 28, oee: '86.4%', q: '99.4%', en: '↓8.4%', d: 'L4 完全数字孪生' },
         { b: '雅迪', f: '金寨工厂', st: 12, oee: '78.2%', q: '98.6%', en: '↓2.4%', d: 'L3 部分数字孪生' },
         { b: '台铃', f: '东莞工厂', st: 10, oee: '76.8%', q: '98.4%', en: '↓1.8%', d: 'L3 部分数字孪生' },
         { b: '9号', f: '常州工厂', st: 14, oee: '80.4%', q: '99.0%', en: '↓3.6%', d: 'L3 部分数字孪生' },
@@ -2415,12 +2415,12 @@ function initTwin() {
 
     /* === Sub2 高风险车辆预测 TOP 列表 === */
     el('twinRiskTable').innerHTML = '<thead><tr><th>排名</th><th>VIN 码</th><th>车型</th><th>车主</th><th>预测故障</th><th>概率</th><th>预计失效</th><th>建议动作</th><th>操作</th></tr></thead><tbody>'
-        + '<tr><td><b style="color:#dc2626">#1</b></td><td><b>LSRPD5G0×××0128</b></td><td>极星 S5 Pro</td><td>王××</td><td>P19 控制器过流</td><td><span class="badge b-danger">94.2%</span></td><td>4.2 天</td><td>立即派单 · 上门更换</td><td><a onclick="toast(\'已派单至 上海徐汇服务中心，工单 #D20260820-001\')">派单</a></td></tr>'
-        + '<tr><td><b style="color:#dc2626">#2</b></td><td><b>LSRPC8H1×××0086</b></td><td>极星 X3 Max</td><td>李××</td><td>B07 电池单体压差</td><td><span class="badge b-danger">88.6%</span></td><td>7.8 天</td><td>远程均衡 + 预约检修</td><td><a onclick="toast(\'已下发远程均衡指令，并推送 4S 预约\')">派单</a></td></tr>'
-        + '<tr><td><b style="color:#d97706">#3</b></td><td><b>LSRA3F2×××0420</b></td><td>极星 S5 标准</td><td>张××</td><td>P22 电机温度漂移</td><td><span class="badge b-warn">82.4%</span></td><td>9.6 天</td><td>远程标定 + 跟踪</td><td><a onclick="toast(\'已下发远程标定包，48h 后回检\')">派单</a></td></tr>'
-        + '<tr><td><b style="color:#d97706">#4</b></td><td><b>LSRE7G8×××0156</b></td><td>极星 X3 Pro</td><td>陈××</td><td>BMS 通讯异常</td><td><span class="badge b-warn">78.2%</span></td><td>11.4 天</td><td>检查线束 · 远程诊断</td><td><a onclick="toast(\'已下发 UDS 0x19 诊断指令\')">诊断</a></td></tr>'
-        + '<tr><td><b style="color:#d97706">#5</b></td><td><b>LSRB1D4×××0308</b></td><td>极星 S5 Pro</td><td>赵××</td><td>P31 DC-DC 转换异常</td><td><span class="badge b-warn">72.6%</span></td><td>13.8 天</td><td>远程读 DTC + 监控</td><td><a onclick="toast(\'已下发读 DTC 指令，等待回报\')">诊断</a></td></tr>'
-        + '<tr><td><b style="color:#0284c7">#6</b></td><td><b>LSR2F6E×××0204</b></td><td>极星 X3 Max</td><td>刘××</td><td>MCU 软件版本低</td><td><span class="badge b-info">68.4%</span></td><td>15.2 天</td><td>推送 OTA 升级</td><td><a onclick="toast(\'已推送 v2.4.6 升级包，预计 18min 完成\')">OTA</a></td></tr>'
+        + '<tr><td><b style="color:#dc2626">#1</b></td><td><b>LSRPD5G0×××0128</b></td><td>物联网 S5 Pro</td><td>王××</td><td>P19 控制器过流</td><td><span class="badge b-danger">94.2%</span></td><td>4.2 天</td><td>立即派单 · 上门更换</td><td><a onclick="toast(\'已派单至 上海徐汇服务中心，工单 #D20260820-001\')">派单</a></td></tr>'
+        + '<tr><td><b style="color:#dc2626">#2</b></td><td><b>LSRPC8H1×××0086</b></td><td>物联网 X3 Max</td><td>李××</td><td>B07 电池单体压差</td><td><span class="badge b-danger">88.6%</span></td><td>7.8 天</td><td>远程均衡 + 预约检修</td><td><a onclick="toast(\'已下发远程均衡指令，并推送 4S 预约\')">派单</a></td></tr>'
+        + '<tr><td><b style="color:#d97706">#3</b></td><td><b>LSRA3F2×××0420</b></td><td>物联网 S5 标准</td><td>张××</td><td>P22 电机温度漂移</td><td><span class="badge b-warn">82.4%</span></td><td>9.6 天</td><td>远程标定 + 跟踪</td><td><a onclick="toast(\'已下发远程标定包，48h 后回检\')">派单</a></td></tr>'
+        + '<tr><td><b style="color:#d97706">#4</b></td><td><b>LSRE7G8×××0156</b></td><td>物联网 X3 Pro</td><td>陈××</td><td>BMS 通讯异常</td><td><span class="badge b-warn">78.2%</span></td><td>11.4 天</td><td>检查线束 · 远程诊断</td><td><a onclick="toast(\'已下发 UDS 0x19 诊断指令\')">诊断</a></td></tr>'
+        + '<tr><td><b style="color:#d97706">#5</b></td><td><b>LSRB1D4×××0308</b></td><td>物联网 S5 Pro</td><td>赵××</td><td>P31 DC-DC 转换异常</td><td><span class="badge b-warn">72.6%</span></td><td>13.8 天</td><td>远程读 DTC + 监控</td><td><a onclick="toast(\'已下发读 DTC 指令，等待回报\')">诊断</a></td></tr>'
+        + '<tr><td><b style="color:#0284c7">#6</b></td><td><b>LSR2F6E×××0204</b></td><td>物联网 X3 Max</td><td>刘××</td><td>MCU 软件版本低</td><td><span class="badge b-info">68.4%</span></td><td>15.2 天</td><td>推送 OTA 升级</td><td><a onclick="toast(\'已推送 v2.4.6 升级包，预计 18min 完成\')">OTA</a></td></tr>'
         + '</tbody>'
         + '<tfoot><tr><td colspan="9" style="text-align:center;font-size:10.5px;color:#475569;background:#fef3c7;padding:6px">⚠ 本月高风险预测 <b style="color:#dc2626">486 辆</b>，已派单 426 辆 (87.6%) · 避免重大事故 <b style="color:#16a34a">12 起</b></td></tr></tfoot>';
 
@@ -2637,7 +2637,7 @@ function initTwin() {
     /* ============ Sub4 深度扩展 3：头部企业对标（雅迪/艾玛/9号/台铃） ============ */
     if (el('twinBenchmark')) {
         el('twinBenchmark').innerHTML = '<div style="display:flex;flex-direction:column;gap:5px">'
-            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 极星（CLOUD）</b><div style="font-size:9.5px;color:#16a34a">8 域孪生 + 28 传感器 + 数字主线</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">486 万辆</b><div style="font-size:9px;color:#64748b">486,210 在线</div></div></div>'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 物联网（CLOUD）</b><div style="font-size:9.5px;color:#16a34a">8 域孪生 + 28 传感器 + 数字主线</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">486 万辆</b><div style="font-size:9px;color:#64748b">486,210 在线</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">雅迪 Yadea</b><div style="font-size:9px;color:#94a3b8">智行系统 4.0 · 5 域 · GPS 追踪</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">5,200 万辆</span><div style="font-size:9px;color:#94a3b8">5 域 / 16 传感器</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">艾玛 Aima</b><div style="font-size:9px;color:#94a3b8">AM智联 3.0 · 4 域 · 蓝牙锁车</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">3,800 万辆</span><div style="font-size:9px;color:#94a3b8">4 域 / 12 传感器</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">9号 Ninebot</b><div style="font-size:9px;color:#94a3b8">Segway Pilot · 6 域 · OTA 灰度</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">820 万辆</span><div style="font-size:9px;color:#94a3b8">6 域 / 20 传感器</div></div></div>'
@@ -2696,7 +2696,7 @@ function initV2x() {
             svg += '<circle cx="' + r.x + '" cy="' + r.y + '" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>';
             svg += '<text x="' + r.x + '" y="' + (r.y - 12) + '" font-size="10" fill="#4fd6a5" text-anchor="middle" font-weight="700">' + r.name + '</text>';
         });
-        // 极星车队（OBU 车载单元）
+        // 物联网车队（OBU 车载单元）
         const cars = [
             { x: 80, y: 200, c: '#4fd6a5', l: 'V-001' },
             { x: 280, y: 240, c: '#4fd6a5', l: 'V-002' },
@@ -2715,10 +2715,10 @@ function initV2x() {
         svg += '<g><polygon points="470,90 500,70 530,90 530,110 470,110" fill="#dc2626" opacity=".85"/><text x="500" y="98" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">!</text><text x="500" y="128" font-size="10" fill="#fca5a5" text-anchor="middle">前车急刹</text></g>';
         // 顶部信息
         svg += '<text x="20" y="30" font-size="13" fill="#e2e8f0" font-weight="700">上海外滩 · 5G-V2X 协同仿真</text>';
-        svg += '<text x="20" y="50" font-size="10.5" fill="#94a3b8">4 辆极星 + 3 个 RSU + 2 个边缘节点 · 时延 12.4ms · 风险预警 86 条/小时</text>';
+        svg += '<text x="20" y="50" font-size="10.5" fill="#94a3b8">4 辆物联网 + 3 个 RSU + 2 个边缘节点 · 时延 12.4ms · 风险预警 86 条/小时</text>';
         // 底部图例
         svg += '<rect x="20" y="320" width="14" height="14" fill="#22c55e"/><text x="40" y="331" font-size="10.5" fill="#cbd5e1">RSU 路侧</text>';
-        svg += '<rect x="100" y="320" width="14" height="14" fill="#4fd6a5"/><text x="120" y="331" font-size="10.5" fill="#cbd5e1">极星 OBU</text>';
+        svg += '<rect x="100" y="320" width="14" height="14" fill="#4fd6a5"/><text x="120" y="331" font-size="10.5" fill="#cbd5e1">物联网 OBU</text>';
         svg += '<rect x="190" y="320" width="14" height="14" fill="#a78bfa"/><text x="210" y="331" font-size="10.5" fill="#cbd5e1">L4 自动驾驶</text>';
         svg += '<rect x="300" y="320" width="14" height="14" fill="#dc2626"/><text x="320" y="331" font-size="10.5" fill="#cbd5e1">风险预警</text>';
         svg += '</svg>';
@@ -2972,7 +2972,7 @@ function initV2x() {
     });
 
     el('v2xBenchmark').innerHTML = '<div style="display:flex;flex-direction:column;gap:5px">'
-        + '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px"><span style="font-size:11.5px;color:#0f172a;font-weight:500">极星 V2X</span><span style="font-size:10.5px;color:#16a34a;font-weight:700">4,820 RSU</span></div>'
+        + '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px"><span style="font-size:11.5px;color:#0f172a;font-weight:500">物联网 V2X</span><span style="font-size:10.5px;color:#16a34a;font-weight:700">4,820 RSU</span></div>'
         + '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:#f8fafc;border-radius:7px"><span style="font-size:11.5px;color:#475569">百度 ACE</span><span style="font-size:10.5px;color:#64748b">3,200 RSU</span></div>'
         + '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:#f8fafc;border-radius:7px"><span style="font-size:11.5px;color:#475569">华为 OpenHarmony</span><span style="font-size:10.5px;color:#64748b">2,860 RSU</span></div>'
         + '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:#f8fafc;border-radius:7px"><span style="font-size:11.5px;color:#475569">阿里达摩院</span><span style="font-size:10.5px;color:#64748b">1,420 RSU</span></div>'
@@ -2985,7 +2985,7 @@ function initV2x() {
     /* ============ 深度扩展 1：雅迪/艾玛/9号/台铃 车路协同对标 ============ */
     if (el('v2xEvBenchmark')) {
         el('v2xEvBenchmark').innerHTML = '<div style="display:flex;flex-direction:column;gap:5px">'
-            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 极星 CLOUD</b><div style="font-size:9.5px;color:#16a34a">6 大场景全覆盖 · 128 城市 · 5G+PC5</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">4,820 RSU</b><div style="font-size:9px;color:#64748b">486 万 OBU</div></div></div>'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 物联网 CLOUD</b><div style="font-size:9.5px;color:#16a34a">6 大场景全覆盖 · 128 城市 · 5G+PC5</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">4,820 RSU</b><div style="font-size:9px;color:#64748b">486 万 OBU</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">雅迪 Yadea</b><div style="font-size:9px;color:#94a3b8">智行 4.0 · 仅 2 场景 (FCW/BSW)</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">860 RSU</span><div style="font-size:9px;color:#94a3b8">5,200 万车</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">艾玛 Aima</b><div style="font-size:9px;color:#94a3b8">AM智联 3.0 · 仅 FCW</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">420 RSU</span><div style="font-size:9px;color:#94a3b8">3,800 万车</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">9号 Ninebot</b><div style="font-size:9px;color:#94a3b8">Segway Pilot · 4 场景</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">186 RSU</span><div style="font-size:9px;color:#94a3b8">820 万车</div></div></div>'
@@ -3513,7 +3513,7 @@ function drawCarbonProductChart() {
 function drawCarbonBenchmarkChart() {
     el('carbonBenchmarkChart').innerHTML = (function () {
         const items = [
-            { n: '极星（V3 Pro）', v: 86.4, c: '#0d9488' },
+            { n: '物联网（V3 Pro）', v: 86.4, c: '#0d9488' },
             { n: '雅迪（冠能 E10）', v: 92.0, c: '#94a3b8' },
             { n: '台铃（超能版）', v: 95.2, c: '#94a3b8' },
             { n: '9号（M系列）', v: 92.0, c: '#94a3b8' },
@@ -3522,7 +3522,7 @@ function drawCarbonBenchmarkChart() {
         const max = 100;
         return '<div style="padding:8px 6px">'
             + items.map(r => '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:130px;font-size:11.5px;color:#0f172a;font-weight:600">' + r.n + '</div><div style="flex:1;height:18px;background:#f1f5f9;border-radius:4px;overflow:hidden;position:relative"><div style="position:absolute;left:0;top:0;height:100%;width:' + (r.v / max * 100) + '%;background:linear-gradient(90deg,' + r.c + ',' + r.c + 'cc);border-radius:4px"></div><div style="position:absolute;right:6px;top:1px;font-size:10.5px;font-weight:700;color:#0f172a">' + r.v + ' kg</div></div></div>').join('')
-            + '<div style="margin-top:6px;padding:7px 10px;background:#ecfdf5;border-radius:6px;font-size:10.5px;color:#065f46">💡 极星碳足迹 <b>86.4 kg</b> · 行业最低 · 对标 9号 ↓6.1% · 对标小牛 ↓12.4%</div></div>';
+            + '<div style="margin-top:6px;padding:7px 10px;background:#ecfdf5;border-radius:6px;font-size:10.5px;color:#065f46">💡 物联网碳足迹 <b>86.4 kg</b> · 行业最低 · 对标 9号 ↓6.1% · 对标小牛 ↓12.4%</div></div>';
     })();
 }
 function drawCarbonBatteryTrace() {
@@ -3707,12 +3707,12 @@ function drawCarbonPolicyBenefit() {
 }
 function drawCarbonEsgNews() {
     el('carbonEsgNews').innerHTML = [
-        { t: '08-22 16:42', tag: '生态环境部', c: '#16a34a', n: 'CCER 重启后累计成交突破 1,200 万吨 · 极星贡献 8,420t' },
+        { t: '08-22 16:42', tag: '生态环境部', c: '#16a34a', n: 'CCER 重启后累计成交突破 1,200 万吨 · 物联网贡献 8,420t' },
         { t: '08-22 11:20', tag: '工信部', c: '#2563eb', n: 'GB 17761-2024 新国标正式实施 · 平台 86 款车全合规' },
         { t: '08-21 18:30', tag: '国家发改委', c: '#d97706', n: '《2030 碳达峰行动方案》配套实施细则出台' },
         { t: '08-21 09:15', tag: '证监会', c: '#7c3aed', n: 'A 股 ESG 强制披露范围扩大至市值 100 亿 +' },
         { t: '08-20 14:50', tag: '财政部', c: '#16a34a', n: '企业碳资产可计入资产负债表，预计影响 2.6 亿资产' },
-        { t: '08-19 21:00', tag: '海关总署', c: '#dc2626', n: '欧盟 CBAM 2026 全面实施 · 极星 86 款车已 0 关税' }
+        { t: '08-19 21:00', tag: '海关总署', c: '#dc2626', n: '欧盟 CBAM 2026 全面实施 · 物联网 86 款车已 0 关税' }
     ].map(r => '<div style="display:flex;align-items:flex-start;gap:9px;padding:7px 6px;border-bottom:1px dashed #f1f5f9"><span style="font-size:10px;color:#94a3b8;width:84px;flex-shrink:0">' + r.t + '</span><span style="font-size:9.5px;background:' + r.c + ';color:#fff;padding:1px 6px;border-radius:4px;flex-shrink:0">' + r.tag + '</span><span style="font-size:11px;color:#0f172a;line-height:1.5">' + r.n + '</span></div>').join('')
         + '<div style="margin-top:8px;text-align:center;font-size:10.5px;color:#16a34a">↓ 日均抓取 86 条 · 已纳入自动告警</div>';
 }
@@ -3786,7 +3786,7 @@ function initEdge() {
             svg += '<text x="' + cx + '" y="' + (cy + 28) + '" font-size="8" fill="#4fd6a5" text-anchor="middle">在线 · 32 GPU</text>';
         }
         // 4 个车端
-        const cars = [{ x: 60, y: 340, c: '#4fd6a5', l: '极星 V-001' }, { x: 220, y: 340, c: '#4fd6a5', l: '极星 V-002' }, { x: 460, y: 340, c: '#a78bfa', l: '极星 V-003' }, { x: 620, y: 340, c: '#4fd6a5', l: '极星 V-004' }];
+        const cars = [{ x: 60, y: 340, c: '#4fd6a5', l: '物联网 V-001' }, { x: 220, y: 340, c: '#4fd6a5', l: '物联网 V-002' }, { x: 460, y: 340, c: '#a78bfa', l: '物联网 V-003' }, { x: 620, y: 340, c: '#4fd6a5', l: '物联网 V-004' }];
         cars.forEach(c => {
             svg += '<line x1="' + (c.x + 30) + '" y1="' + (c.y - 12) + '" x2="' + (W / 2) + '" y2="66" stroke="#a78bfa" stroke-width="1" stroke-dasharray="2,3" opacity=".4"><animate attributeName="stroke-dashoffset" from="0" to="-8" dur="1.6s" repeatCount="indefinite"/></line>';
             svg += '<rect x="' + c.x + '" y="' + (c.y - 12) + '" width="60" height="16" rx="3" fill="url(#carG)" opacity=".9"/><text x="' + (c.x + 30) + '" y="' + c.y + '" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="700">' + c.l + '</text>';
@@ -4010,7 +4010,7 @@ function initEdge() {
         + '</div>'
         + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px">'
         + '<div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:6px">🔧 OTA 关键指标</div>'
-        + '<div style="font-size:10.5px;color:#475569;line-height:1.7">· 已升级 286 万车次 · 失败回滚 0.4% · 差分升级带宽节省 80%<br>· FOTA 升级签名 SM2 国密 · 时间窗口控制 02:00-04:00<br>· 与极星云端影子账户同步，版本一致性 100%</div>'
+        + '<div style="font-size:10.5px;color:#475569;line-height:1.7">· 已升级 286 万车次 · 失败回滚 0.4% · 差分升级带宽节省 80%<br>· FOTA 升级签名 SM2 国密 · 时间窗口控制 02:00-04:00<br>· 与物联网云端影子账户同步，版本一致性 100%</div>'
         + '</div>';
     // 边缘安全证书
     el('edgeCert').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:10px">'
@@ -4030,7 +4030,7 @@ function initEdge() {
     el('edgeBenchmark').innerHTML = (function () {
         const dims = ['节点数', 'AI 推理', 'MEC 时延', '带宽节省', 'GPU 利用', '5G 切片', 'OTA 覆盖'];
         const brands = [
-            { n: '极星（本平台）', v: [128, 96, 94, 92, 88, 90, 94], c: '#22c55e' },
+            { n: '物联网（本平台）', v: [128, 96, 94, 92, 88, 90, 94], c: '#22c55e' },
             { n: '雅迪', v: [28, 62, 70, 60, 58, 64, 70], c: '#3b82f6' },
             { n: '台铃', v: [22, 58, 66, 56, 52, 60, 66], c: '#a78bfa' },
             { n: '9号', v: [32, 76, 76, 68, 70, 72, 80], c: '#f59e0b' },
@@ -4092,13 +4092,13 @@ function initEdge() {
         + '</div>';
     // 技术栈对比表
     renderTable('edgeStackTable', [
-        { h: '维度' }, { h: '极星（本平台）' }, { h: 'AWS Greengrass' }, { h: 'Azure IoT Edge' }, { h: '阿里云 LinkEdge' }
+        { h: '维度' }, { h: '物联网（本平台）' }, { h: 'AWS Greengrass' }, { h: 'Azure IoT Edge' }, { h: '阿里云 LinkEdge' }
     ], [
         ['边缘节点规模', '<b style="color:#22c55e">128 自建</b>', '依托 EC2 全球 26 区', '依托 Azure 60+ 区', '依托阿里云 28 区域'],
         ['AI 推理框架', '<b>自研 CLOUD-Edge + TensorRT</b>', 'SageMaker Edge', 'Azure ML Edge', 'LinkEdge + PAI Edge'],
         ['5G 集成', '<b style="color:#22c55e">原生 5G+MEC 切片</b>', 'AWS Wavelength', 'Azure Edge Zones', '阿里 5G 专网'],
         ['OTA 能力', '<b>四域差分升级</b>', 'FreeRTOS OTA', 'Azure DPS', 'AliOS Things OTA'],
-        ['车端协议', '<b>极星自研 CLOUD-V</b>', 'MQTT/HTTPS', 'MQTT/AMQP', 'MQTT/CoAP'],
+        ['车端协议', '<b>物联网自研 CLOUD-V</b>', 'MQTT/HTTPS', 'MQTT/AMQP', 'MQTT/CoAP'],
         ['安全合规', '<b>国密 SM2/SM4 + 等保 2.0</b>', 'FIPS 140-2', 'ISO 27001', '等保 2.0 三级'],
         ['综合评分', '<b style="color:#16a34a;font-size:14px">94.6</b>', '82.4', '84.8', '83.6']
     ]);
@@ -4144,7 +4144,7 @@ function initFactory() {
                 svg += '<line x1="' + (s.x + 140) + '" y1="200" x2="' + stations[idx + 1].x + '" y2="200" stroke="#4fd6a5" stroke-width="2"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1.2s" repeatCount="indefinite"/></line>';
             }
         });
-        svg += '<text x="20" y="30" font-size="14" fill="#e2e8f0" font-weight="700">极星工厂 18 号车间 · 5G 全连接 · AI 质检</text>';
+        svg += '<text x="20" y="30" font-size="14" fill="#e2e8f0" font-weight="700">物联网工厂 18 号车间 · 5G 全连接 · AI 质检</text>';
         svg += '<text x="20" y="50" font-size="11" fill="#94a3b8">5 工位串联 · 节拍 24s/台 · 日产能 2,400 台 · OEE 86.2% · 良品率 99.6%</text>';
         svg += '<rect x="860" y="14" width="100" height="40" rx="6" fill="rgba(34,197,94,.18)" stroke="#22c55e"/>';
         svg += '<text x="910" y="32" font-size="10" fill="#4fd6a5" text-anchor="middle" font-weight="700">运行中</text>';
@@ -4291,7 +4291,7 @@ function initFactory() {
     el('factoryAssy').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px">'
         + [
             { n: '协作机器人', v: '12 台', s: 'UR10e', c: '#22c55e' },
-            { n: 'AGV', v: '28 台', s: '极星自研', c: '#3b82f6' },
+            { n: 'AGV', v: '28 台', s: '物联网自研', c: '#3b82f6' },
             { n: 'SCARA', v: '8 台', s: '爱普生', c: '#a78bfa' },
             { n: '机器视觉', v: '32 路', s: '海康/康耐视', c: '#fbbf24' },
             { n: '力控传感', v: '18 套', s: 'ATI', c: '#ec4899' },
@@ -4380,7 +4380,7 @@ function initFactory() {
     el('fac5Benchmark').innerHTML = (function () {
         const dims = ['OEE', '良品率', '单台能耗', '人均产值', '自动化率', '5G 覆盖', 'AI 质检', '数字孪生'];
         const brands = [
-            { n: '极星（本平台）', v: [94, 96, 88, 92, 90, 96, 98, 92], c: '#22c55e' },
+            { n: '物联网（本平台）', v: [94, 96, 88, 92, 90, 96, 98, 92], c: '#22c55e' },
             { n: '雅迪', v: [72, 88, 70, 74, 78, 70, 72, 68], c: '#3b82f6' },
             { n: '台铃', v: [68, 84, 66, 70, 72, 64, 68, 60], c: '#a78bfa' },
             { n: '9号', v: [78, 90, 76, 84, 82, 80, 80, 78], c: '#f59e0b' },
@@ -4431,13 +4431,13 @@ function initFactory() {
         + '</div>'
         + '<div style="margin-top:10px;padding:10px 13px;background:linear-gradient(135deg,#1e2a45,#0f172a);color:#fff;border-radius:9px">'
         + '<b style="font-size:11.5px">🏆 智能制造水平评级</b>'
-        + '<div style="font-size:10.5px;color:#cbd5e1;margin-top:4px;line-height:1.6">极星工厂：智能制造能力 L4 级（雅迪 L3 / 台铃 L3）· 国家智能制造示范工厂</div>'
+        + '<div style="font-size:10.5px;color:#cbd5e1;margin-top:4px;line-height:1.6">物联网工厂：智能制造能力 L4 级（雅迪 L3 / 台铃 L3）· 国家智能制造示范工厂</div>'
         + '</div>';
     // 7 维度能力评分
     el('factoryScore').innerHTML = barV('', {
         labels: ['OEE', '良品率', '自动化率', 'AI 质检', '5G 覆盖', '数字孪生', '绿色制造'],
         series: [
-            { name: '极星（本平台）', data: [94, 96, 90, 98, 96, 92, 88], color: '#22c55e' },
+            { name: '物联网（本平台）', data: [94, 96, 90, 98, 96, 92, 88], color: '#22c55e' },
             { name: '行业均值', data: [76, 88, 72, 70, 64, 68, 62], color: '#94a3b8' }
         ]
     });
@@ -4494,7 +4494,7 @@ function drawDataEx() {
             { l: '数据质量' }, { l: '资产入表' }, { l: '数据交易' }
         ];
         const brands = [
-            { name: '极星(本平台)', v: [98, 96, 92, 94, 100, 88], c: '#0d9488' },
+            { name: '物联网(本平台)', v: [98, 96, 92, 94, 100, 88], c: '#0d9488' },
             { name: '雅迪冠航', v: [62, 48, 36, 58, 22, 16], c: '#dc2626' },
             { name: '台铃云骑', v: [54, 42, 32, 50, 18, 12], c: '#2563eb' },
             { name: '9号 Segway', v: [68, 56, 48, 62, 32, 24], c: '#7c3aed' },
@@ -4605,7 +4605,7 @@ function drawDataEx() {
     (function () {
         const box = el('dataUserView'); if (!box) return;
         const roles = [
-            { t: '车厂研发', a: '极星工程师', n: '826 人', kpi: '查询次数 4,820/日', detail: '电池衰减 · 用户行为 · 智驾画像', c: '#0d9488', icon: '🔬' },
+            { t: '车厂研发', a: '物联网工程师', n: '826 人', kpi: '查询次数 4,820/日', detail: '电池衰减 · 用户行为 · 智驾画像', c: '#0d9488', icon: '🔬' },
             { t: '经销商', a: '区域经理', n: '1,820 家', kpi: '看板打开 28.6 万/月', detail: '区域销量 · 竞品对比 · 库存周转', c: '#2563eb', icon: '🏪' },
             { t: '骑手/车主', a: 'C 端用户', n: '486 万人', kpi: '推送触达 1.2 亿/月', detail: '保养提醒 · 附近换电 · 个性推荐', c: '#7c3aed', icon: '🚴' },
             { t: '政府/监管', a: '交管局/统计局', n: '386 个', kpi: '数据上报 8,260 次/月', detail: '绿色出行 · 碳排放 · 行业指数', c: '#f59e0b', icon: '🏛️' }
@@ -4755,7 +4755,7 @@ function drawChargeEx() {
             { l: '协议' }, { l: '微电网' }, { l: 'V2G' }, { l: '用户NPS' }
         ];
         const brands = [
-            { name: '极星(本平台)', v: [96, 94, 88, 96, 92, 86, 92], c: '#0d9488' },
+            { name: '物联网(本平台)', v: [96, 94, 88, 96, 92, 86, 92], c: '#0d9488' },
             { name: '雅迪冠航', v: [82, 88, 32, 56, 38, 26, 78], c: '#dc2626' },
             { name: '台铃云骑', v: [70, 76, 28, 52, 32, 22, 72], c: '#2563eb' },
             { name: '9号 Segway', v: [62, 64, 22, 48, 28, 18, 86], c: '#7c3aed' },
@@ -5034,7 +5034,7 @@ function drawSdvEx() {
             { l: 'AUTOSAR' }, { l: '安全合规' }, { l: '开发者' }, { l: '订阅ARR' }
         ];
         const brands = [
-            { name: '极星(本平台)', v: [96, 92, 99, 96, 88, 86, 90], c: '#8b5cf6' },
+            { name: '物联网(本平台)', v: [96, 92, 99, 96, 88, 86, 90], c: '#8b5cf6' },
             { name: '雅迪冠航', v: [52, 38, 92, 48, 62, 22, 28], c: '#dc2626' },
             { name: '台铃云骑', v: [48, 32, 88, 44, 58, 18, 22], c: '#2563eb' },
             { name: '9号 Segway', v: [64, 56, 94, 60, 72, 36, 42], c: '#7c3aed' },
@@ -5252,12 +5252,12 @@ function initHuman() {
         + '<div style="font-size:11px;color:#c4b5fd">行业第一 · 数字人工坊</div>'
         + '<div style="font-size:11px;line-height:1.7;margin-top:4px">36 款形象（雅迪 8 / 台铃 6 / 9号 4 / 小牛 5）· 6 款 IP 联名（萌经济 + 国潮）· 雅迪冠航仅 1 形象</div></div>';
     el('humanIpCollab').innerHTML = [
-        { n: '极星 × 洛天依', d: '二次元虚拟偶像 · A 站独家 · 12-25 岁用户转化 +42%', c: '#22c55e' },
-        { n: '极星 × 萌芽熊', d: '萌系 IP · 女性车主偏好 TOP1 · 联名款溢价 ¥186', c: '#0ea5e9' },
-        { n: '极星 × 颐和园', d: '国潮 IP · 30+ 车主复购率 +28% · 文旅跨界', c: '#8b5cf6' },
-        { n: '极星 × 故宫文创', d: '国风古韵 · 商务精英首选 · 12 款限定皮肤', c: '#f59e0b' },
-        { n: '极星 × 变形金刚', d: '潮酷机甲 · 男性车主 86.4% 喜爱 · ¥1,860 万授权/季', c: '#dc2626' },
-        { n: '极星 × 迪士尼', d: '全球 IP · 海外车主覆盖 · 12 国同步上线', c: '#06b6d4' }
+        { n: '物联网 × 洛天依', d: '二次元虚拟偶像 · A 站独家 · 12-25 岁用户转化 +42%', c: '#22c55e' },
+        { n: '物联网 × 萌芽熊', d: '萌系 IP · 女性车主偏好 TOP1 · 联名款溢价 ¥186', c: '#0ea5e9' },
+        { n: '物联网 × 颐和园', d: '国潮 IP · 30+ 车主复购率 +28% · 文旅跨界', c: '#8b5cf6' },
+        { n: '物联网 × 故宫文创', d: '国风古韵 · 商务精英首选 · 12 款限定皮肤', c: '#f59e0b' },
+        { n: '物联网 × 变形金刚', d: '潮酷机甲 · 男性车主 86.4% 喜爱 · ¥1,860 万授权/季', c: '#dc2626' },
+        { n: '物联网 × 迪士尼', d: '全球 IP · 海外车主覆盖 · 12 国同步上线', c: '#06b6d4' }
     ].map(r => '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #f1f5f9">'
         + '<div style="width:8px;height:8px;border-radius:50%;background:' + r.c + '"></div>'
         + '<div style="flex:1"><div style="font-size:12.5px;font-weight:700;color:#0f172a">' + r.n + '</div><div style="font-size:10.5px;color:#64748b">' + r.d + '</div></div></div>').join('');
@@ -5297,7 +5297,7 @@ function initHuman() {
         + '</div>';
     el('humanGoodsTop').innerHTML = [
         { n: '① V3 Pro 冠航版（2026 新款）', d: '¥4,999 · 续航 80km', v: '¥86 万/日', c: '#22c55e' },
-        { n: '② 极星超充 7kW 家用桩', d: '¥2,860 · 7kW 智能', v: '¥68 万/日', c: '#0ea5e9' },
+        { n: '② 物联网超充 7kW 家用桩', d: '¥2,860 · 7kW 智能', v: '¥68 万/日', c: '#0ea5e9' },
         { n: '③ 4G 智能头盔', d: '¥586 · 行车记录+导航', v: '¥52 万/日', c: '#8b5cf6' },
         { n: '④ 智能座垫加热套件', d: '¥286 · 冬季必备', v: '¥46 万/日', c: '#f59e0b' },
         { n: '⑤ 头盔蓝牙耳机', d: '¥186 · 骑行通话', v: '¥38 万/日', c: '#dc2626' },
@@ -6240,7 +6240,7 @@ function initSystem() {
 function drawSplitModel() {
     barV('splitModelChart', {
         labels: ['切分准确率', '召回率', 'F1 Score', '误切分率', '对标+pp'],
-        series: [{ name: '极星（本平台）', data: [98.7, 97.4, 98.0, 1.2, 3.5], color: 'linear-gradient(180deg,#0d9488,#0891b2)' }],
+        series: [{ name: '物联网（本平台）', data: [98.7, 97.4, 98.0, 1.2, 3.5], color: 'linear-gradient(180deg,#0d9488,#0891b2)' }],
         yFmt: v => v + '%', h: 180
     });
 }
@@ -6366,11 +6366,11 @@ function drawAccident3D() {
     s += '<line x1="0" y1="150" x2="' + W + '" y2="150" stroke="#fbbf24" stroke-width="2" stroke-dasharray="14 10"/>';
     s += '<rect x="240" y="120" width="60" height="60" fill="#94a3b8" opacity="0.4"/>';
     s += '<text x="270" y="156" font-size="9" fill="#fff" text-anchor="middle">路口</text>';
-    /* 极星车辆（受害者） */
+    /* 物联网车辆（受害者） */
     s += '<g transform="translate(220,140) rotate(32)">' +
          '<rect x="-12" y="-22" width="24" height="44" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>' +
          '<circle cx="-7" cy="-14" r="2" fill="#fff"/><circle cx="7" cy="-14" r="2" fill="#fff"/>' +
-         '<text x="0" y="34" font-size="9" fill="#1e3a8a" text-anchor="middle" font-weight="700">极星 V3</text>' +
+         '<text x="0" y="34" font-size="9" fill="#1e3a8a" text-anchor="middle" font-weight="700">物联网 V3</text>' +
          '</g>';
     /* 对方车辆 */
     s += '<g transform="translate(290,150) rotate(0)">' +
@@ -6750,10 +6750,10 @@ function drawShareFence() {
     const box = el('shareFenceChart'); if (!box) return;
     const W = 540, H = 240;
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:8px">';
-    /* 中心：极星平台 */
+    /* 中心：物联网平台 */
     s += '<circle cx="' + W / 2 + '" cy="' + H / 2 + '" r="48" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-width="2"/>';
     s += '<circle cx="' + W / 2 + '" cy="' + H / 2 + '" r="32" fill="#2563eb" fill-opacity="0.3"/>';
-    s += '<text x="' + W / 2 + '" y="' + (H / 2 - 4) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">极星</text>';
+    s += '<text x="' + W / 2 + '" y="' + (H / 2 - 4) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">物联网</text>';
     s += '<text x="' + W / 2 + '" y="' + (H / 2 + 12) + '" text-anchor="middle" font-size="10" fill="#1e3a8a">开放平台</text>';
     /* 友商 */
     const brands = [
@@ -6856,7 +6856,7 @@ function drawFenceValue() {
 function drawBenchmark() {
     renderTable('benchmarkTable', [
         { h: '能力维度', k: 'n' },
-        { h: '极星（本平台）', f: r => '<b style="color:#16a34a">' + r.us + '</b>' },
+        { h: '物联网（本平台）', f: r => '<b style="color:#16a34a">' + r.us + '</b>' },
         { h: '雅迪', k: 'yd' },
         { h: '台铃', k: 'tl' },
         { h: '9号', k: 'j9' },
@@ -6941,7 +6941,7 @@ function drawLogistics() {
 /* vc2 · 批次质量分布 */
 function drawBatchQuality() {
     hbars('batchQualityChart', [
-        { label: '极星（本平台）', value: 99.6, text: '99.6% 合格率', color: 'linear-gradient(90deg,#16a34a,#22c55e)' },
+        { label: '物联网（本平台）', value: 99.6, text: '99.6% 合格率', color: 'linear-gradient(90deg,#16a34a,#22c55e)' },
         { label: '雅迪冠能系列', value: 97.2, text: '97.2% 合格率' },
         { label: '台铃超能系列', value: 96.4, text: '96.4% 合格率' },
         { label: '9号机械师', value: 95.8, text: '95.8% 合格率' },
@@ -7011,7 +7011,7 @@ function drawBatteryDecay() {
         min: 70, max: 100,
         series: [
             { name: '行业均值', data: [100, 96, 92, 88, 84, 78, 72, 66], color: '#94a3b8', dash: true },
-            { name: '极星磷酸铁锂', data: [100, 98, 96, 94, 92, 88, 84, 80], color: '#16a34a' },
+            { name: '物联网磷酸铁锂', data: [100, 98, 96, 94, 92, 88, 84, 80], color: '#16a34a' },
             { name: '本车预测', data: [100, 99.6, 99.2, 98.4, 97.6, 95.8, 93.2, 90.4], color: '#2563eb', area: true }
         ]
     });
@@ -7596,11 +7596,11 @@ function drawFleet() {
 /* mc7 · 车辆类型分布 */
 function drawVehTypeDist() {
     hbars('vehTypeDistChart', [
-        { label: '极星 V3 Pro 冠航版', value: 32, text: '32% 占比', color: 'linear-gradient(90deg,#2563eb,#3b82f6)' },
-        { label: '极星 M2 都市版', value: 26, text: '26% 占比' },
-        { label: '极星 S1 新国标电自', value: 18, text: '18% 占比' },
-        { label: '极星 T9 电摩', value: 12, text: '12% 占比' },
-        { label: '极星 C1 折叠锂电', value: 8, text: '8% 占比' },
+        { label: '物联网 V3 Pro 冠航版', value: 32, text: '32% 占比', color: 'linear-gradient(90deg,#2563eb,#3b82f6)' },
+        { label: '物联网 M2 都市版', value: 26, text: '26% 占比' },
+        { label: '物联网 S1 新国标电自', value: 18, text: '18% 占比' },
+        { label: '物联网 T9 电摩', value: 12, text: '12% 占比' },
+        { label: '物联网 C1 折叠锂电', value: 8, text: '8% 占比' },
         { label: '其他车型', value: 4, text: '4% 占比' }
     ]);
 }

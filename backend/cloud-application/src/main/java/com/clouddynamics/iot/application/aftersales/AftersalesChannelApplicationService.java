@@ -61,7 +61,7 @@ public class AftersalesChannelApplicationService {
         String targetStoreId = (storeId != null && !storeId.isBlank()) ? storeId
                 : (vehicle.storeId() != null ? vehicle.storeId() : "store_xz");
         String storeName = aftersalesRepository.findStoreById(targetStoreId)
-                .map(AftersalesRepository.ServiceStore::name).orElse("极星·莘庄旗舰店");
+                .map(AftersalesRepository.ServiceStore::name).orElse("物联网·莘庄旗舰店");
 
         ServiceTicket ticket = ServiceTicket.create(type, vehicle.vehicleId(), vehicle.sn(),
                 vehicle.ownerRiderId(), description, targetStoreId, storeName, null, principal.principalId());

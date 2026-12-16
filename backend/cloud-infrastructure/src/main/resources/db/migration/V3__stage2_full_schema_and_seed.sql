@@ -144,7 +144,7 @@ INSERT INTO marketing_campaign (campaign_id, title, channel, period, target_audi
 ('cmp_003', '冬季暖手把 SDV 订阅首月 ¥9.9', '车机弹窗 + APP', '11-01 ~ 02-28', 'V3 Pro / T9 硬件预埋车型', 6840, 2140, 'PREHEAT');
 
 INSERT INTO mall_product (product_id, title, points_cost, category, stock, badge) VALUES
-('mp_001', '极星智能蓝牙骑行头盔（哑光黑）', 2999, '安全装备', 86, '爆款'),
+('mp_001', '物联网智能蓝牙骑行头盔（哑光黑）', 2999, '安全装备', 86, '爆款'),
 ('mp_002', '电池以旧换新抵扣券 ¥200',       1200, '能源权益', 500, '超值'),
 ('mp_003', '双人加厚反光雨衣（IPX7级）',     899,  '骑行配件', 210, '热兑'),
 ('mp_004', '授权门店半年保养券 ×2 次',       1500, '维保服务', 320, '推荐');
@@ -156,7 +156,7 @@ INSERT INTO digital_key (key_id, vehicle_id, vehicle_sn, owner_rider_id, grantee
 INSERT INTO sdv_feature (feature_code, name, category, ecu_domain, monthly_price, description, active_subscribers, enabled) VALUES
 ('SDV_HEATED_GRIP', '冬季暖手把加热',       '舒适座舱', 'BODY_ECU',  9.9,  '3 档恒温加热，低温自动预热，随开随停', 48620, TRUE),
 ('SDV_SPORT_SOUND', '超跑声浪运动音效',     '个性交互', 'AUDIO_ECU', 6.9,  '随拧把开度实时合成电机运动声浪',       31240, TRUE),
-('SDV_L2_ADAS',     '极星智驾 L2+ 辅助包',  '主动安全', 'ADAS_ECU',  29.9, '毫米波雷达 BSD 盲区预警 + AEB 急刹提醒', 64180, TRUE),
+('SDV_L2_ADAS',     '物联网智驾 L2+ 辅助包',  '主动安全', 'ADAS_ECU',  29.9, '毫米波雷达 BSD 盲区预警 + AEB 急刹提醒', 64180, TRUE),
 ('SDV_BAAS_RENT',   'BaaS 电池租约月卡',    '能源服务', 'BMS_ECU',   69.0, '每月 30 次不限站点极速换电 + V2G 分成', 92400, TRUE),
 ('SDV_MAAS_PLUS',   'MaaS 出行调度 Plus',   '智慧出行', 'CLOUD_AI',  19.0, 'AI 6 段多模式出行链 + 顺风优先撮合',   28450, TRUE),
 ('SDV_CARBON_PLUS', '碳账户自动交易 Plus',  '绿色金融', 'CLOUD_ESG', 9.0,  'CCER 碳价高点自动挂单结算 + 收益加成',  19620, TRUE);
@@ -197,10 +197,10 @@ INSERT INTO paas_open_app (app_id, app_name, partner_type, app_key, app_secret, 
 
 -- Innovation Hub Module Items (all 13 innovation + AI modules backed by PostgreSQL)
 INSERT INTO innovation_module_item (item_id, module_key, payload_json) VALUES
-('ai_001', 'ai', '{"vehicleId":"veh_007","vehicleSn":"YD2026051773398","riskItem":"控制器过流保护 (P19)","confidence":96.4,"daysToFailure":3,"recommendedStore":"极星·杨浦服务点","status":"PENDING_DISPATCH"}'),
-('ai_002', 'ai', '{"vehicleId":"veh_006","vehicleSn":"YD2026073012883","riskItem":"BMS 单体压差与高温衰减","confidence":94.8,"daysToFailure":5,"recommendedStore":"极星·深圳南山旗舰店","status":"PENDING_DISPATCH"}'),
-('ai_003', 'ai', '{"vehicleId":"veh_004","vehicleSn":"YD2026080099314","riskItem":"电池 SOH 跌破 70% 退役临界","confidence":92.1,"daysToFailure":7,"recommendedStore":"极星·成都高新标准店","status":"DISPATCHED"}'),
-('ai_004', 'ai', '{"vehicleId":"veh_001","vehicleSn":"YD2026080012345","riskItem":"前刹车片磨损预警（剩余 18%）","confidence":88.5,"daysToFailure":12,"recommendedStore":"极星·莘庄旗舰店","status":"PENDING_DISPATCH"}'),
+('ai_001', 'ai', '{"vehicleId":"veh_007","vehicleSn":"YD2026051773398","riskItem":"控制器过流保护 (P19)","confidence":96.4,"daysToFailure":3,"recommendedStore":"物联网·杨浦服务点","status":"PENDING_DISPATCH"}'),
+('ai_002', 'ai', '{"vehicleId":"veh_006","vehicleSn":"YD2026073012883","riskItem":"BMS 单体压差与高温衰减","confidence":94.8,"daysToFailure":5,"recommendedStore":"物联网·深圳南山旗舰店","status":"PENDING_DISPATCH"}'),
+('ai_003', 'ai', '{"vehicleId":"veh_004","vehicleSn":"YD2026080099314","riskItem":"电池 SOH 跌破 70% 退役临界","confidence":92.1,"daysToFailure":7,"recommendedStore":"物联网·成都高新标准店","status":"DISPATCHED"}'),
+('ai_004', 'ai', '{"vehicleId":"veh_001","vehicleSn":"YD2026080012345","riskItem":"前刹车片磨损预警（剩余 18%）","confidence":88.5,"daysToFailure":12,"recommendedStore":"物联网·莘庄旗舰店","status":"PENDING_DISPATCH"}'),
 
 ('twin_001', 'twin', '{"vehicleSn":"YD2026080012345","ecuCount":14,"healthIndex":98.2,"soh":99.6,"motorTempC":41.2,"ctrlVoltageV":49.8,"digitalThreadStage":"运营维保阶段","syncLatencyMs":18}'),
 ('twin_002', 'twin', '{"vehicleSn":"YD2026073012883","ecuCount":14,"healthIndex":74.5,"soh":88.2,"motorTempC":56.4,"ctrlVoltageV":48.1,"digitalThreadStage":"售后维修阶段","syncLatencyMs":22}'),
@@ -222,8 +222,8 @@ INSERT INTO innovation_module_item (item_id, module_key, payload_json) VALUES
 ('edge_002', 'edge', '{"nodeId":"EDGE-SZ-02","region":"华南·深圳 MEC","gpuUtil":74,"qps":39200,"modelVersion":"CloudPHM-v3.2","latencyMs":16,"status":"HEALTHY"}'),
 ('edge_003', 'edge', '{"nodeId":"EDGE-CD-03","region":"西南·成都 MEC","gpuUtil":51,"qps":24600,"modelVersion":"CloudPHM-v3.1","latencyMs":19,"status":"GRAY_UPDATING"}'),
 
-('factory_001', 'factory', '{"lineCode":"WX-LINE-02","factory":"无锡智能超级工厂 2 号线","model":"极星 V3 Pro","dailyOutput":1860,"yieldRate":99.82,"agvOnline":42,"energyKwhPerUnit":11.4,"status":"RUNNING"}'),
-('factory_002', 'factory', '{"lineCode":"WX-LINE-04","factory":"无锡智能超级工厂 4 号线","model":"极星 S1 电自","dailyOutput":2420,"yieldRate":99.91,"agvOnline":38,"energyKwhPerUnit":8.9,"status":"RUNNING"}'),
+('factory_001', 'factory', '{"lineCode":"WX-LINE-02","factory":"无锡智能超级工厂 2 号线","model":"物联网 V3 Pro","dailyOutput":1860,"yieldRate":99.82,"agvOnline":42,"energyKwhPerUnit":11.4,"status":"RUNNING"}'),
+('factory_002', 'factory', '{"lineCode":"WX-LINE-04","factory":"无锡智能超级工厂 4 号线","model":"物联网 S1 电自","dailyOutput":2420,"yieldRate":99.91,"agvOnline":38,"energyKwhPerUnit":8.9,"status":"RUNNING"}'),
 ('factory_003', 'factory', '{"lineCode":"TH-RAYONG-01","factory":"泰国罗勇府海外工厂","model":"Cloud V3 Global","dailyOutput":620,"yieldRate":99.64,"agvOnline":18,"energyKwhPerUnit":12.1,"status":"RUNNING"}'),
 
 ('data_001', 'data', '{"tableName":"dwd_vehicle_telemetry_1s","domain":"车联网时序域","dailyRows":"8.6亿/日","qualityScore":99.96,"freshness":"实时 <500ms","owner":"数据工程组"}'),
@@ -235,7 +235,7 @@ INSERT INTO innovation_module_item (item_id, module_key, payload_json) VALUES
 ('charge_003', 'charge', '{"pileCode":"CHG-CD-GX-03","site":"成都高新共享私桩群","protocol":"OCPP 2.0.1","powerKw":3.5,"v2gEnabled":false,"solarPct":22,"status":"IDLE"}'),
 
 ('human_001', 'human', '{"agentId":"DH-XIAOXING","name":"小星 · 7×24 全渠道售后客服","scene":"APP 客服 + 400 语音","sessionsToday":18420,"resolveRate":92.4,"liveStatus":"ONLINE"}'),
-('human_002', 'human', '{"agentId":"DH-LIVE-01","name":"极星超能主播 · 抖音 1 号间","scene":"7×24 无人直播带货","sessionsToday":86400,"gmvTodayCny":428600,"liveStatus":"LIVE"}'),
+('human_002', 'human', '{"agentId":"DH-LIVE-01","name":"物联网超能主播 · 抖音 1 号间","scene":"7×24 无人直播带货","sessionsToday":86400,"gmvTodayCny":428600,"liveStatus":"LIVE"}'),
 ('human_003', 'human', '{"agentId":"DH-STORE-03","name":"旗舰店 AR 展厅导购员","scene":"线下 4S 门店大屏","sessionsToday":3120,"resolveRate":95.1,"liveStatus":"ONLINE"}'),
 
 ('compliance_001', 'compliance', '{"standard":"PIPL 个保法 + 等保 2.0 三级","scope":"车主位置轨迹与手机号加密","evidenceHash":"0x9f86d081884c7d659a2feaa0c55ad015","auditStatus":"COMPLIANT","lastVerified":"2026-12-15"}'),

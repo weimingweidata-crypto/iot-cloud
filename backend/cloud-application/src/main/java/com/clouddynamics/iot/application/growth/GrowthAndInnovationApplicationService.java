@@ -262,7 +262,7 @@ public class GrowthAndInnovationApplicationService {
                     : "您当前暂无绑定车辆，可在绑定页扫码激活爱车。";
             suggestedAction = "NAV_SERVICE";
         } else if (q.contains("维修") || q.contains("保养") || q.contains("故障") || q.contains("刹车")) {
-            answer = "已为您读取整车电控体检数据：系统健康分 98 分。如发现异响或需首保，已为您匹配最近的「极星·莘庄旗舰店」，点击下方按钮可一键提交报修/保养工单。";
+            answer = "已为您读取整车电控体检数据：系统健康分 98 分。如发现异响或需首保，已为您匹配最近的「物联网·莘庄旗舰店」，点击下方按钮可一键提交报修/保养工单。";
             suggestedAction = "NAV_SERVICE";
         } else if (q.contains("升级") || q.contains("OTA")) {
             answer = "检测到仪表/T-Box 新版本固件可用！请确保车辆处于静止状态且电量 ≥30%，前往「车辆体检与 OTA」即可一键安全升级。";
@@ -328,7 +328,7 @@ public class GrowthAndInnovationApplicationService {
         ServiceTicket ticket = ServiceTicket.create(
                 ServiceTicket.Type.MAINTENANCE, vehicleId, vehicleSn, v != null ? v.ownerRiderId() : null,
                 "[AI 预测性维护预派] " + riskItem, v != null ? v.storeId() : "store_xz",
-                String.valueOf(target.getOrDefault("recommendedStore", "极星·莘庄旗舰店")),
+                String.valueOf(target.getOrDefault("recommendedStore", "物联网·莘庄旗舰店")),
                 null, admin.principalId()
         );
         aftersalesRepo.saveTicket(ticket);

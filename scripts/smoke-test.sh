@@ -27,7 +27,7 @@ NEW_SN="YD2026SMK${RAND_SUFFIX}"
 NEW_VIN="LVE8A2SMK${RAND_SUFFIX}99"
 NEW_VEH_ID=$(curl -sf -X POST "${API}/api/v1/admin/vehicles" \
   -H "Authorization: Bearer ${ADMIN_TOKEN}" -H "Content-Type: application/json" \
-  -d "{\"sn\":\"${NEW_SN}\",\"vin\":\"${NEW_VIN}\",\"modelCode\":\"V3PRO\",\"modelName\":\"极星 V3 Pro 冠航版\",\"color\":\"星空灰\",\"batterySn\":\"BT${RAND_SUFFIX}\",\"storeId\":\"store_xz\",\"tboxImei\":\"86412305${RAND_SUFFIX}\"}" \
+  -d "{\"sn\":\"${NEW_SN}\",\"vin\":\"${NEW_VIN}\",\"modelCode\":\"V3PRO\",\"modelName\":\"物联网 V3 Pro 冠航版\",\"color\":\"星空灰\",\"batterySn\":\"BT${RAND_SUFFIX}\",\"storeId\":\"store_xz\",\"tboxImei\":\"86412305${RAND_SUFFIX}\"}" \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['vehicleId'])")
 
 RIDER_TOKEN=$(curl -sf -X POST "${API}/api/v1/app/auth/login" \

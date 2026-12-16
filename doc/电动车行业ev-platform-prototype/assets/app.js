@@ -92,7 +92,7 @@ function scrLogin() {
         '<div style="padding:60px 30px 0;color:#fff">' +
         '<div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#1d4ed8,#00b07b);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 12px 30px rgba(0,176,123,.35)">' +
         '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>' +
-        '<div style="font-size:24px;font-weight:700">极星智行</div>' +
+        '<div style="font-size:24px;font-weight:700">物联网智行</div>' +
         '<div style="font-size:13px;color:#9db4c8;margin-top:8px">让每一次骑行更智能、更安心</div>' +
         '<div style="margin-top:52px">' +
         '<div style="display:flex;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;gap:10px">' +
@@ -124,7 +124,7 @@ function scrBind() {
         '<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px"><span style="width:20px;height:20px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700">1</span><div><b style="font-size:13px;color:var(--ink)">扫码识别车辆</b><div style="font-size:11px;color:var(--faint);margin-top:2px">自动读取 SN 与 T-Box 绑定关系</div></div></div>' +
         '<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px"><span style="width:20px;height:20px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700">2</span><div><b style="font-size:13px;color:var(--ink)">验证购车凭证</b><div style="font-size:11px;color:var(--faint);margin-top:2px">电子发票 / 门店交付码，激活整车 3 年质保</div></div></div>' +
         '<div style="display:flex;gap:10px;align-items:flex-start"><span style="width:20px;height:20px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700">3</span><div><b style="font-size:13px;color:var(--ink)">开启智能服务</b><div style="font-size:11px;color:var(--faint);margin-top:2px">绑定完成即送 30 天骑行意外险</div></div></div></div>' +
-        '<div class="a-btn" onclick="pToast(\'识别成功：极星 V3 Pro 冠航版\');setTimeout(function(){gotoScr(\'home\',true)},800)">模拟扫码成功</div>' +
+        '<div class="a-btn" onclick="pToast(\'识别成功：物联网 V3 Pro 冠航版\');setTimeout(function(){gotoScr(\'home\',true)},800)">模拟扫码成功</div>' +
         '<div style="height:30px"></div></div>';
 }
 
@@ -138,7 +138,7 @@ function scrHome() {
         '<div style="width:34px;height:34px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 1px 4px rgba(15,23,42,.05)" onclick="gotoScr(\'message\',true)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#ef4444;border:1.5px solid #fff"></span></div></div></div>' +
         /* Hero 车辆状态（创新 #1 软硬解耦 + #3 BaaS 状态条） */
         '<div class="hero">' +
-        '<div class="vh"><div><div class="nm">极星 V3 Pro 冠航版</div><div class="st"><span style="width:7px;height:7px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 0 3px rgba(79,214,165,.2)"></span>已上锁 · 哨兵守护中</div></div>' +
+        '<div class="vh"><div><div class="nm">物联网 V3 Pro 冠航版</div><div class="st"><span style="width:7px;height:7px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 0 3px rgba(79,214,165,.2)"></span>已上锁 · 哨兵守护中</div></div>' +
         '<div style="font-size:10px;color:#7dd8b5;border:1px solid rgba(79,214,165,.4);padding:3px 9px;border-radius:999px;cursor:pointer" onclick="gotoScr(\'health\')">车况 98 分</div></div>' +
         '<div class="bat">' +
         '<div class="battery-ring" style="background:conic-gradient(#00c48c 0 76%, rgba(255,255,255,.1) 76% 100%)"><div class="in"><b>76</b><span>%</span></div></div>' +
@@ -178,7 +178,7 @@ function scrHome() {
         '<div style="background:linear-gradient(135deg,#0a1f3a,#0d5b46);border:1px solid #10b981;border-radius:12px;padding:11px 12px;cursor:pointer;position:relative;overflow:hidden" onclick="gotoScr(\'battery\')">' +
         '<div style="position:absolute;top:-15px;right:-15px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
         '<div style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin-bottom:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4fd6a5" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div>' +
-        '<div style="font-size:12.5px;font-weight:700;color:#fff">极星能源中心</div>' +
+        '<div style="font-size:12.5px;font-weight:700;color:#fff">物联网能源中心</div>' +
         '<div style="font-size:10.5px;color:#7dd8b5;margin-top:3px;line-height:1.5">本月综合能源价值 <b>¥1,286</b></div></div></div>' +
         /* 创新 #5 换电网络缩略 → 升级为 AI 智慧出行调度入口 */
         '<div style="background:linear-gradient(135deg,#0c1f3a,#1e3a8a 55%,#0d5b46);border:1px solid rgba(79,214,165,.3);border-radius:12px;padding:11px 13px;margin-bottom:8px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(15,23,42,.05);cursor:pointer;position:relative;overflow:hidden" onclick="gotoScr(\'plan\')">' +
@@ -261,7 +261,7 @@ function qBtn(bg, fg, icon, label, fn) {
 let vehLocked = true;
 function scrControl() {
     return '<div class="scr dark-scr">' + sbar(true) + navbar('车辆控制', true) +
-        '<div style="text-align:center;margin-top:6px"><div style="font-size:12px;color:#7d94aa">极星 V3 Pro 冠航版 · SN 0012</div>' +
+        '<div style="text-align:center;margin-top:6px"><div style="font-size:12px;color:#7d94aa">物联网 V3 Pro 冠航版 · SN 0012</div>' +
         '<div style="font-size:11px;color:#4fd6a5;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5"></span>蓝牙已连接 · 信号良好</div></div>' +
         '<div class="big-lock" onclick="toggleLock()">' +
         '<svg id="lockIcon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">' + (vehLocked ? '<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>' : '<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 7.9-.8"/>') + '</svg>' +
@@ -404,7 +404,7 @@ function scrService() {
         '</div>' +
         '<div class="sec-h"><b>附近推荐</b><span>查看全部 ›</span></div>' +
         '<div class="a-card" style="padding:12px"><div class="a-row"><div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#dcfce7,#d1fae5);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M4 10 6 4h12l2 6M4 10h16v3H4zM6 13v7h12v-7"/><circle cx="8.5" cy="18" r="1.2"/><circle cx="15.5" cy="18" r="1.2"/></svg></div>' +
-        '<div style="flex:1"><b style="font-size:13.5px;color:var(--ink)">极星 · 莘庄旗舰店</b><div style="font-size:11px;color:var(--faint);margin-top:3px">销售 · 维修 · 换电 · 距离 1.2km</div>' +
+        '<div style="flex:1"><b style="font-size:13.5px;color:var(--ink)">物联网 · 莘庄旗舰店</b><div style="font-size:11px;color:var(--faint);margin-top:3px">销售 · 维修 · 换电 · 距离 1.2km</div>' +
         '<div style="display:flex;gap:6px;margin-top:6px"><span style="font-size:10px;color:#d97706;background:#fef3c7;padding:2px 7px;border-radius:999px">评分 4.9</span><span style="font-size:10px;color:#2563eb;background:#eef4ff;padding:2px 7px;border-radius:999px">今日可约</span></div></div>' +
         '<span style="font-size:11.5px;color:var(--brand-d);font-weight:600;cursor:pointer" onclick="pToast(\'已预约周日上午保养\')">预约</span></div></div>' +
         '<div class="a-card" style="padding:12px"><div class="a-row"><div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#dbeafe,#e0f2fe);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v4M12 4v4M16 4v4M7 12h10M7 16h10"/></svg><span style="position:absolute;bottom:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid #fff"></span></div>' +
@@ -568,7 +568,7 @@ function scrAssistant() {
         '<div style="width:28px;height:28px;border-radius:9px;background:#0f766e;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3 2 20h20zM12 9v5M12 17.5h.01"/></svg></div>' +
         '<div style="flex:1;background:#fff7e8;border:1px solid #ffe3b3;border-radius:4px 12px 12px 12px;padding:10px 12px">' +
         '<div style="font-size:11px;color:#b45309;font-weight:700">车辆主动上报</div>' +
-        '<div style="font-size:12px;color:#8a5a10;line-height:1.7;margin-top:3px">检测到左前刹车片磨损临界（置信度 88%），建议接机途中顺路至「极星·徐汇标准店」检测，已为您预留 17:30 快检位。</div>' +
+        '<div style="font-size:12px;color:#8a5a10;line-height:1.7;margin-top:3px">检测到左前刹车片磨损临界（置信度 88%），建议接机途中顺路至「物联网·徐汇标准店」检测，已为您预留 17:30 快检位。</div>' +
         '<div style="margin-top:7px;font-size:11px;color:#0369a1;font-weight:600;cursor:pointer" onclick="pToast(\'已接受预留：17:30 徐汇店快检（约 20 分钟）\')">接受预留 ›</div></div></div>' +
         '</div>' +
         /* 快捷提问 */
@@ -628,7 +628,7 @@ function scrPlan() {
         '<div style="position:absolute;left:-5px;top:42px;width:8px;height:8px;border-radius:50%;background:#38bdf8"></div>' +
         '<div style="position:absolute;left:-5px;top:80px;width:8px;height:8px;border-radius:50%;background:#fbbf24"></div>' +
         '<div style="position:absolute;left:-5px;top:118px;width:8px;height:8px;border-radius:50%;background:#a78bfa"></div>' +
-        '<div style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:6px"><b style="font-size:11.5px">15:00 出发 · 极星 V3 智驾</b><span style="font-size:9px;background:rgba(79,214,165,.2);color:#4fd6a5;padding:1px 6px;border-radius:999px">S1</span></div><div style="font-size:10px;color:#7d94aa;margin-top:1px">莘庄 → 中环高架 · 35km · 50min</div></div>' +
+        '<div style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:6px"><b style="font-size:11.5px">15:00 出发 · 物联网 V3 智驾</b><span style="font-size:9px;background:rgba(79,214,165,.2);color:#4fd6a5;padding:1px 6px;border-radius:999px">S1</span></div><div style="font-size:10px;color:#7d94aa;margin-top:1px">莘庄 → 中环高架 · 35km · 50min</div></div>' +
         '<div style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:6px"><b style="font-size:11.5px">15:50 中环换电点</b><span style="font-size:9px;background:rgba(56,189,248,.2);color:#38bdf8;padding:1px 6px;border-radius:999px">S2</span></div><div style="font-size:10px;color:#7d94aa;margin-top:1px">30 秒极速换电 · 排队 0 人</div></div>' +
         '<div style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:6px"><b style="font-size:11.5px">15:51 接驳地铁 2 号线</b><span style="font-size:9px;background:rgba(251,191,36,.2);color:#fbbf24;padding:1px 6px;border-radius:999px">S3</span></div><div style="font-size:10px;color:#7d94aa;margin-top:1px">龙阳路 → 浦东机场 · 8 站 · 28min</div></div>' +
         '<div><div style="display:flex;align-items:center;gap:6px"><b style="font-size:11.5px">16:20 到达 T2</b><span style="font-size:9px;background:rgba(167,139,250,.2);color:#a78bfa;padding:1px 6px;border-radius:999px">S4</span></div><div style="font-size:10px;color:#7d94aa;margin-top:1px">接机人位置已同步至机场 P4</div></div>' +
@@ -736,7 +736,7 @@ function scrSubscribe() {
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#1e2a45,#0f172a);border-radius:16px;padding:14px 16px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.32),transparent 70%)"></div>' +
         '<div style="font-size:11.5px;color:#7d94aa">您的爱车支持升级</div>' +
-        '<div style="font-size:18px;font-weight:800;margin-top:4px">极星 V3 Pro · 冠航版</div>' +
+        '<div style="font-size:18px;font-weight:800;margin-top:4px">物联网 V3 Pro · 冠航版</div>' +
         '<div style="display:flex;gap:8px;margin-top:10px">' +
         '<div style="background:rgba(255,255,255,.08);border-radius:9px;padding:8px 10px;flex:1"><div style="font-size:9.5px;color:#7d94aa">已开通</div><div style="font-size:14px;font-weight:800;margin-top:2px">3 项</div></div>' +
         '<div style="background:rgba(255,255,255,.08);border-radius:9px;padding:8px 10px;flex:1"><div style="font-size:9.5px;color:#7d94aa">可升级</div><div style="font-size:14px;font-weight:800;margin-top:2px;color:#fbbf24">12 项</div></div>' +
@@ -800,9 +800,9 @@ function scrSubscribe() {
         '<div style="height:30px"></div></div>';
 }
 
-/* ---------------- S16 极星能源中心（BaaS 工业级） ---------------- */
+/* ---------------- S16 物联网能源中心（BaaS 工业级） ---------------- */
 function scrBattery() {
-    return '<div class="scr">' + sbar() + navbar('极星能源中心', true) +
+    return '<div class="scr">' + sbar() + navbar('物联网能源中心', true) +
         /* === 工业级顶部：能源金融驾驶舱 === */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a,#0d5b46);border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
@@ -860,7 +860,7 @@ function scrBattery() {
         '<div style="flex:1;background:rgba(255,255,255,.06);border-radius:9px;padding:9px 8px"><div style="font-size:9px;color:#7d94aa">已认购</div><div style="font-size:14px;font-weight:800;color:#a78bfa;margin-top:2px">68%</div></div>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:8px;margin-top:10px">' +
-        '<div style="flex:1;font-size:10.5px;color:#94a3b8;line-height:1.6">电池退役后，残值经 AI 评估后由极星回购并进入梯次利用，资产方可锁定保底收益</div>' +
+        '<div style="flex:1;font-size:10.5px;color:#94a3b8;line-height:1.6">电池退役后，残值经 AI 评估后由物联网回购并进入梯次利用，资产方可锁定保底收益</div>' +
         '</div>' +
         '<div style="display:flex;gap:7px;margin-top:10px">' +
         '<div style="flex:1;text-align:center;padding:9px 0;border-radius:10px;background:rgba(255,255,255,.08);font-size:11.5px;color:#cbd5e1;font-weight:600;cursor:pointer" onclick="pToast(\'已查看：电池资产白皮书 + 链上存证报告\')">查看白皮书</div>' +
@@ -917,8 +917,8 @@ function scrBattery() {
         '<div style="position:absolute;left:-5px;top:46px;width:8px;height:8px;border-radius:50%;background:#0ea5e9"></div>' +
         '<div style="position:absolute;left:-5px;top:84px;width:8px;height:8px;border-radius:50%;background:#8b5cf6"></div>' +
         '<div style="position:absolute;left:-5px;top:122px;width:8px;height:8px;border-radius:50%;background:#f59e0b"></div>' +
-        '<div style="margin-bottom:14px"><b style="font-size:12.5px;color:#065f46">① 服役期</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">2024.06 - 2028.06（预计）· 极星 V3 Pro 主力电池</div></div>' +
-        '<div style="margin-bottom:14px"><b style="font-size:12.5px;color:#0369a1">② 一次退役</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">SOH 衰减至 80% 时极星按 ¥1,200 强制回购</div></div>' +
+        '<div style="margin-bottom:14px"><b style="font-size:12.5px;color:#065f46">① 服役期</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">2024.06 - 2028.06（预计）· 物联网 V3 Pro 主力电池</div></div>' +
+        '<div style="margin-bottom:14px"><b style="font-size:12.5px;color:#0369a1">② 一次退役</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">SOH 衰减至 80% 时物联网按 ¥1,200 强制回购</div></div>' +
         '<div style="margin-bottom:14px"><b style="font-size:12.5px;color:#6d28d9">③ 梯次利用</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">进入储能电站 / 通信基站备电 / 路灯储能（已签约 4 场景）</div></div>' +
         '<div><b style="font-size:12.5px;color:#92400e">④ 资源回收</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">正极材料由邦普循环提取，碳足迹闭环可追溯</div></div>' +
         '</div></div>' +
@@ -1130,7 +1130,7 @@ function scrDev() {
         '<div style="margin:0 12px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 14px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px"><b style="font-size:13.5px">核心 API 列表</b><span class="badge" style="background:#ecfeff;color:#06b6d4;font-size:9.5px">v3.2 · 2026-08</span></div>' +
         [
-            { n: '极星电池状态 API', d: '实时查询车辆电池状态 · SOH/SOC/温度', cnt: '8,420 万', c: '#22c55e' },
+            { n: '物联网电池状态 API', d: '实时查询车辆电池状态 · SOH/SOC/温度', cnt: '8,420 万', c: '#22c55e' },
             { n: '车辆位置 API', d: '高精度定位 · 围栏报警', cnt: '6,240 万', c: '#0ea5e9' },
             { n: '骑行数据 API', d: '里程/能耗/驾驶行为', cnt: '4,860 万', c: '#8b5cf6' },
             { n: '碳账户 API', d: 'CCER/CEA 碳交易接口', cnt: '2,180 万', c: '#f59e0b' },
@@ -1147,7 +1147,7 @@ function scrDev() {
         card('📘 API 文档', 'OpenAPI 3.0 + SDK', '200+ 原子化 API', '#0ea5e9', "toast('已打开 API 文档中心：物联网行业 OpenAPI 3.0')") +
         card('🧪 在线调试', 'Postman + SDK', '一键调用', '#22c55e', "toast('已打开 API 调试台：内置 200+ API + 自动生成代码')") +
         card('💰 收益结算', 'T+1 自动到账', '¥486,420', '#8b5cf6', "toast('本年累计收益 ¥486,420 · 已结算 ¥432,860')") +
-        card('🏆 开发者社区', '论坛 + 直播 + 比赛', '8.6 万开发者', '#f59e0b', "toast('已跳转极星开发者社区：8.6 万开发者 / 286 场直播')") +
+        card('🏆 开发者社区', '论坛 + 直播 + 比赛', '8.6 万开发者', '#f59e0b', "toast('已跳转物联网开发者社区：8.6 万开发者 / 286 场直播')") +
         '</div>' +
         /* 应用上架 */
         '<div style="margin:0 12px 10px;background:linear-gradient(135deg,#0a1f3a,#0c4a6e);border-radius:14px;padding:14px;color:#fff">' +
@@ -1422,7 +1422,7 @@ function scrHelmet() {
         '</div>' +
         /* 商城 */
         '<div style="margin:8px 12px;background:linear-gradient(135deg,#7c2d12,#dc2626);border-radius:14px;padding:14px;color:#fff">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">🛒 极星头盔商城</b><span style="font-size:10.5px;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:999px">8 款 · ¥386 起</span></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">🛒 物联网头盔商城</b><span style="font-size:10.5px;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:999px">8 款 · ¥386 起</span></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">' +
         [
             { n: 'H1 Lite', p: '¥386' },
@@ -1567,7 +1567,7 @@ function scrCustom() {
         '<div style="margin:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
         '<div style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border-radius:12px;padding:12px 13px;text-align:center" onclick="pToast(\'已锁定配置：¥3,860 溢价 · 18 天交付\')">' +
         '<b style="font-size:13px">立即下单</b><div style="font-size:9.5px;opacity:.85;margin-top:2px">¥3,860 溢价</div></div>' +
-        '<div style="background:#fff;border:1px solid #7c3aed;color:#7c3aed;border-radius:12px;padding:12px 13px;text-align:center" onclick="pToast(\'已分享至极星社区：等待 28 票支持\')">' +
+        '<div style="background:#fff;border:1px solid #7c3aed;color:#7c3aed;border-radius:12px;padding:12px 13px;text-align:center" onclick="pToast(\'已分享至物联网社区：等待 28 票支持\')">' +
         '<b style="font-size:13px">社区众筹</b><div style="font-size:9.5px;opacity:.7;margin-top:2px">28 票支持</div></div>' +
         '</div>' +
         '<div style="height:30px"></div></div>';
@@ -1586,7 +1586,7 @@ function scrFamily() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#f472b6;box-shadow:0 0 6px #f472b6"></span>' +
-        '<span style="font-size:10.5px;color:#fbcfe8;letter-spacing:1px">极星家庭 · 已绑定 4 位成员</span>' +
+        '<span style="font-size:10.5px;color:#fbcfe8;letter-spacing:1px">物联网家庭 · 已绑定 4 位成员</span>' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:28px;letter-spacing:-.5px">王小宝一家</b><span style="font-size:11px;color:#fbcfe8">· 共享 1 辆车</span></div>' +
         /* 4 位家庭成员 */
@@ -1654,7 +1654,7 @@ function scrCommunity() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(8,145,178,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee"></span>' +
-        '<span style="font-size:10.5px;color:#a5f3fc;letter-spacing:1px">极星骑行圈 · 累计 4,286 km</span>' +
+        '<span style="font-size:10.5px;color:#a5f3fc;letter-spacing:1px">物联网骑行圈 · 累计 4,286 km</span>' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">L8</b><span style="font-size:11px;color:#a5f3fc">骑行家 · 上海 TOP 1.2%</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">' +
@@ -1780,7 +1780,7 @@ function scrAcademy() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 6px #fbbf24"></span>' +
-        '<span style="font-size:10.5px;color:#fde68a;letter-spacing:1px">极星车主学院 · L4 黄金骑士</span>' +
+        '<span style="font-size:10.5px;color:#fde68a;letter-spacing:1px">物联网车主学院 · L4 黄金骑士</span>' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">L4</b><span style="font-size:11px;color:#fde68a">黄金骑士 · TOP 1.8%</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">' +
@@ -1825,7 +1825,7 @@ function scrAcademy() {
         '</div></div>' +
         /* 学院权益 */
         '<div style="margin:8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px">' +
-        card('🎪 线下沙龙', '4 大区 · 月 8 场', '免费', '#22c55e', "toast('已预约：8/26 上海极星中心 · 越野驾驶课')") +
+        card('🎪 线下沙龙', '4 大区 · 月 8 场', '免费', '#22c55e', "toast('已预约：8/26 上海物联网中心 · 越野驾驶课')") +
         card('🏆 认证证书', '区块链存证', '12 张', '#fbbf24', "toast('已生成 L4 黄金骑士 NFT 证书：蚂蚁链')") +
         card('🎁 学院商城', '勋章换购', '5,860 分', '#8b5cf6', "toast('学院商城：5,860 积分可换 86 件好礼')") +
         card('👨‍🏫 大师讲堂', '8 位行业专家', '直播', '#dc2626', "toast('大师讲堂：8/22 19:30 特斯拉前总工分享')") +
@@ -2127,7 +2127,7 @@ function scrAIHelper() {
         '</div></div>' +
         '<div style="background:#f8fafc;border-radius:11px;padding:10px 12px">' +
         '<div style="display:flex;align-items:center;gap:8px"><b style="font-size:12.5px;color:var(--ink)">已预约保养 · 周日 10:00</b><span style="font-size:9.5px;background:#0ea5e9;color:#fff;padding:1px 6px;border-radius:999px">已确认</span></div>' +
-        '<div style="font-size:10.5px;color:var(--faint);margin-top:4px">极星 · 莘庄旗舰店 · 2000km 二保</div></div></div>' +
+        '<div style="font-size:10.5px;color:var(--faint);margin-top:4px">物联网 · 莘庄旗舰店 · 2000km 二保</div></div></div>' +
         /* 常见问题 */
         '<div style="margin:0 12px 10px"><div class="sec-h" style="margin:0 0 8px"><b>💬 常见问题</b><span>1.2 万条知识</span></div>' +
         [
@@ -2204,7 +2204,7 @@ function scrCreditWallet() {
         '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:11px 12px;display:flex;align-items:center;gap:10px">' +
         '<div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>' +
         '<div style="flex:1"><b style="font-size:12.5px;color:var(--ink)">💰 信用借款</b><div style="font-size:10.5px;color:var(--faint);margin-top:2px">随借随还 · 日息 0.02% · 30 秒到账</div></div>' +
-        '<div style="font-size:11px;color:#d97706;font-weight:700;cursor:pointer" onclick="pToast(\'已开通：极星信用钱包（持牌金融机构）\')">立即开通</div></div></div>' +
+        '<div style="font-size:11px;color:#d97706;font-weight:700;cursor:pointer" onclick="pToast(\'已开通：物联网信用钱包（持牌金融机构）\')">立即开通</div></div></div>' +
         /* 信用权益 */
         '<div style="margin:0 12px 10px;background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fbbf24;border-radius:13px;padding:12px">' +
         '<div style="display:flex;align-items:center;gap:7px;margin-bottom:9px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg><b style="font-size:13px;color:#92400e">🎁 信用权益 · 4 大特权</b></div>' +
@@ -2283,7 +2283,7 @@ function scrDelivery() {
     return '<div class="scr">' + sbar() + navbar('交付中心', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="font-size:10.5px;letter-spacing:1px;opacity:.9">🎉 您的爱车已到达</div>' +
-        '<div style="font-size:18px;font-weight:800;margin-top:3px">极星 · 莘庄交付中心</div>' +
+        '<div style="font-size:18px;font-weight:800;margin-top:3px">物联网 · 莘庄交付中心</div>' +
         '<div style="font-size:11.5px;margin-top:4px;opacity:.9">预约 08-22 10:00 · 预计 90 分钟</div></div>' +
         '<div style="margin:0 12px 12px;background:#fff;border-radius:16px;padding:13px;box-shadow:0 1px 4px rgba(15,23,42,.05)">' +
         '<div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:9px">📋 5 步交付流程</div>' +
@@ -2394,7 +2394,7 @@ function scrCharge() {
         '<div style="position:absolute;top:6px;right:6px;background:rgba(34,197,94,.2);border:1px solid #22c55e;border-radius:6px;padding:3px 7px;font-size:9.5px;color:#86efac">6 站空闲</div></div>' +
         '<div style="margin:0 12px 10px">' +
         [
-            { n: '极星 · 莘庄旗舰店（光储充换）', d: '1.2km · 4 超充+8 慢充+12 换电', p: '0.82元/kWh', l: '12/24', c: '#22c55e' },
+            { n: '物联网 · 莘庄旗舰店（光储充换）', d: '1.2km · 4 超充+8 慢充+12 换电', p: '0.82元/kWh', l: '12/24', c: '#22c55e' },
             { n: '特来电 · 莘庄商务区', d: '680m · 6 快充（120kW）', p: '1.18元/kWh', l: '2/6', c: '#0ea5e9' },
             { n: '星星充电 · 地铁站', d: '1.5km · 8 慢充+4 快充', p: '0.96元/kWh', l: '6/12', c: '#fbbf24' },
             { n: '国家电网 · 龙阳路', d: '2.4km · 4 超充（250kW）', p: '1.45元/kWh', l: '1/4', c: '#dc2626' }
@@ -2509,14 +2509,14 @@ function scrGlobal() {
         '<div style="height:30px"></div></div>';
 }
 
-/* ---------------- S36 极星智驾 L2+（智驾订阅 · 对标华为 ADS） ----------------
+/* ---------------- S36 物联网智驾 L2+（智驾订阅 · 对标华为 ADS） ----------------
  * 行业对标: 华为 ADS 2.0 · 特斯拉 Autopilot · 小鹏 XNGP
  * 行业标准: ISO 21448 SOTIF · GB/T 39901 · AUTOSAR Adaptive
  * 创新点: 5 毫米波 + 1 视觉 + 1 激光融合 · 厘米级 UWB 定位
  * ROI: 智驾订阅 +¥99/月 · 事故率 ↓86% · 智驾选装率 +42%
  */
 function scrAdas() {
-    return '<div class="scr">' + sbar() + navbar('极星智驾 L2+', true) +
+    return '<div class="scr">' + sbar() + navbar('物联网智驾 L2+', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#06b6d4 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.4),transparent 70%)"></div>' +
         '<div style="font-size:10.5px;letter-spacing:1px;color:#67e8f9">CLOUD PILOT · 智驾 L2+</div>' +
@@ -2793,7 +2793,7 @@ function scrHud() {
         '<div style="font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:7px">📺 已连接设备</div>' +
         [
             { n: '5 寸车载屏', b: '78%' },
-            { n: '智能头盔 (极星 H1)', b: '62%' }
+            { n: '智能头盔 (物联网 H1)', b: '62%' }
         ].map(d =>
             '<div style="display:flex;align-items:center;gap:9px;padding:5px 0">' +
             '<div style="width:8px;height:8px;border-radius:50%;background:#16a34a"></div>' +
@@ -2844,7 +2844,7 @@ function scrNvh() {
         '<div style="margin:0 12px 12px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;border-radius:13px;padding:12px">' +
         '<div style="font-size:12.5px;font-weight:700;color:#0c4a6e;margin-bottom:9px">📊 行业静音对比</div>' +
         [
-            { n: '极星 V3 Pro', v: 58, c: '#22c55e', on: true },
+            { n: '物联网 V3 Pro', v: 58, c: '#22c55e', on: true },
             { n: '9号 机械师', v: 62, c: '#0ea5e9' },
             { n: '雅迪 静音王', v: 67, c: '#3b82f6' },
             { n: '艾玛 静音', v: 70, c: '#a78bfa' },
@@ -3007,11 +3007,11 @@ function scrLca() {
         ).join('') + '</div>' +
         /* 对比 */
         '<div style="margin:0 12px 12px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-radius:13px;padding:12px">' +
-        '<div style="font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">🌍 油车 vs 极星 LCA 对比</div>' +
+        '<div style="font-size:12.5px;font-weight:700;color:#14532d;margin-bottom:8px">🌍 油车 vs 物联网 LCA 对比</div>' +
         [
             { n: '传统油车 (同级别)', v: '+850', c: '#dc2626' },
             { n: '普通电车 (同行)', v: '+120', c: '#f59e0b' },
-            { n: '极星 V3 Pro (含绿电)', v: '-186', c: '#10b981' }
+            { n: '物联网 V3 Pro (含绿电)', v: '-186', c: '#10b981' }
         ].map(m =>
             '<div style="display:flex;align-items:center;gap:9px;padding:4px 0">' +
             '<div style="flex:1;font-size:11.5px;color:#0f172a">' + m.n + '</div>' +
@@ -3099,13 +3099,13 @@ const SCREENS = [
     { id: 'riding', cap: '骑行数据', sub: '今日里程 · 周统计 · 行程', tab: true, fn: scrRiding },
     { id: 'report', cap: '骑行周报', sub: '里程趋势 · 减排 · 轨迹回放', tab: false, fn: scrReport },
     /* === 智能进阶：智驾 / 孪生 / OTA === */
-    { id: 'adas', cap: '极星智驾 L2+', sub: 'ACC/LCC/AEB/APA · 智驾订阅', tab: false, fn: scrAdas },
+    { id: 'adas', cap: '物联网智驾 L2+', sub: 'ACC/LCC/AEB/APA · 智驾订阅', tab: false, fn: scrAdas },
     { id: 'twin', cap: '数字孪生', sub: '整车 E/E 架构 · 远程诊断', tab: false, fn: scrTwin },
     { id: 'ota', cap: '整车 OTA 中心', sub: 'FOTA/SOTA · 差分包 · 远程诊断', tab: false, fn: scrOta },
     { id: 'health', cap: '车辆体检', sub: '23 项自检 · OTA 更新', tab: false, fn: scrHealth },
     { id: 'security', cap: '安全防盗', sub: '哨兵模式 · 围栏 · 灵敏度', tab: false, fn: scrSecurity },
     /* === 能源生态：能源 / 充电 / 碳 === */
-    { id: 'battery', cap: '极星能源中心', sub: '电池资产 · V2G · 梯次利用', tab: false, fn: scrBattery },
+    { id: 'battery', cap: '物联网能源中心', sub: '电池资产 · V2G · 梯次利用', tab: false, fn: scrBattery },
     { id: 'charge', cap: '充电网络地图', sub: '1.2 万站点 · OCPP 2.0.1', tab: false, fn: scrCharge },
     { id: 'carbon', cap: '碳账户', sub: 'CCER · 9 大碳市场 · ESG', tab: false, fn: scrCarbon },
     /* === 服务 / 消息 / 助手 === */
@@ -3214,8 +3214,8 @@ function renderGallery() {
     const flowGroups = [
         { tag: '🚪 01 · 入门旅程', desc: '登录 → 实名认证 → 交付中心 → 绑定车辆', ids: ['login', 'kyc', 'delivery', 'bind'] },
         { tag: '🛵 02 · 日常出行', desc: '首页车况 → 控车 → 数字钥匙 → AR 寻车 → 骑行数据 → 骑行周报', ids: ['home', 'control', 'keyshare', 'find', 'riding', 'report'] },
-        { tag: '🤖 03 · 智能进阶', desc: '极星智驾 L2+ → 数字孪生 → 整车 OTA → 车辆体检 → 安全防盗', ids: ['adas', 'twin', 'ota', 'health', 'security'] },
-        { tag: '⚡ 04 · 能源生态', desc: '极星能源中心 → 充电网络地图 → 碳账户', ids: ['battery', 'charge', 'carbon'] },
+        { tag: '🤖 03 · 智能进阶', desc: '物联网智驾 L2+ → 数字孪生 → 整车 OTA → 车辆体检 → 安全防盗', ids: ['adas', 'twin', 'ota', 'health', 'security'] },
+        { tag: '⚡ 04 · 能源生态', desc: '物联网能源中心 → 充电网络地图 → 碳账户', ids: ['battery', 'charge', 'carbon'] },
         { tag: '🛠 05 · 服务调度', desc: '服务 → AI 出行助理 → AI 智慧出行调度 → 消息告警', ids: ['service', 'assistant', 'plan', 'message'] },
         { tag: '👤 06 · 会员钱包', desc: '我的 → 积分商城 → 功能订阅 → UBI 智驾保', ids: ['me', 'mall', 'subscribe', 'insurance'] },
         { tag: '🌐 07 · 价值跃迁', desc: '工厂直播 → 开发者中心 → 数据隐私中心 → 海外版', ids: ['factory', 'dev', 'privacy', 'global'] },
@@ -3240,16 +3240,16 @@ function renderGallery() {
         ota:         { icon: '⬇️', name: '下载 V3.2.1 升级包', desc: '夜间自动安装·580MB', c1: '#1e3a8a', c2: '#0ea5e9' },
         health:      { icon: '🩺', name: '电池健康深度检测', desc: '5 分钟生成报告', c1: '#7c2d12', c2: '#dc2626' },
         security:    { icon: '🚨', name: '设置电子围栏', desc: '离开 200m 立即报警', c1: '#7c2d12', c2: '#dc2626' },
-        battery:     { icon: '🔋', name: '极星能源一键换电', desc: '30 秒满电·¥3.8/次', c1: '#0a1f3a', c2: '#16a34a' },
+        battery:     { icon: '🔋', name: '物联网能源一键换电', desc: '30 秒满电·¥3.8/次', c1: '#0a1f3a', c2: '#16a34a' },
         charge:      { icon: '🔌', name: '扫码即充免密', desc: '0 元押金·先充后付', c1: '#1e3a8a', c2: '#0ea5e9' },
         carbon:      { icon: '🌱', name: '碳积分兑换话费', desc: '100 分 = 1 元', c1: '#064e3b', c2: '#10b981' },
         service:     { icon: '🔧', name: '一键报修', desc: '5 分钟内接单', c1: '#0a1f3a', c2: '#0ea5e9' },
         assistant:   { icon: '🤖', name: 'AI 语音出行助理', desc: '「帮我找附近充电桩」', c1: '#0a1f3a', c2: '#a78bfa' },
         plan:        { icon: '🗺', name: 'AI 智慧出行调度', desc: '5 场景智能匹配', c1: '#0a1f3a', c2: '#3b82f6' },
         message:     { icon: '🔔', name: '智能告警中心', desc: '异常 5s 推送', c1: '#7c2d12', c2: '#dc2626' },
-        me:          { icon: '👑', name: '开通极星 VIP', desc: '¥199/年·6 大权益', c1: '#0a1f3a', c2: '#f59e0b' },
+        me:          { icon: '👑', name: '开通物联网 VIP', desc: '¥199/年·6 大权益', c1: '#0a1f3a', c2: '#f59e0b' },
         mall:        { icon: '🛍', name: '积分商城秒杀', desc: '今晚 20:00 开抢', c1: '#7c2d12', c2: '#f59e0b' },
-        subscribe:   { icon: '⭐', name: '极星智驾订阅', desc: '¥199/月·送 3 个月', c1: '#0a1f3a', c2: '#3b82f6' },
+        subscribe:   { icon: '⭐', name: '物联网智驾订阅', desc: '¥199/月·送 3 个月', c1: '#0a1f3a', c2: '#3b82f6' },
         insurance:   { icon: '🛡', name: 'UBI 智驾保', desc: '安全驾驶省 30%', c1: '#0a1f3a', c2: '#16a34a' },
         factory:     { icon: '📹', name: '工厂 7×24 直播', desc: '实时查看产线', c1: '#0a1f3a', c2: '#dc2626' },
         dev:         { icon: '🛠', name: 'OpenAPI 接入', desc: '200+ 原子 API', c1: '#0a1f3a', c2: '#0ea5e9' },
@@ -3264,7 +3264,7 @@ function renderGallery() {
         academy:     { icon: '🎓', name: '车主学院课程', desc: '128 节·5 大模块', c1: '#0a1f3a', c2: '#f59e0b' },
         scenes:      { icon: '🌅', name: '智能场景编排', desc: '200+ 原子能力', c1: '#0a1f3a', c2: '#0ea5e9' },
         familyPro:   { icon: '👨‍👩‍👧‍👦', name: '家庭账号 Pro', desc: '12 人·智能权限', c1: '#1e3a8a', c2: '#ec4899' },
-        academyPro:  { icon: '🎖', name: '极星认证车主', desc: '解锁大师课程', c1: '#7c2d12', c2: '#f59e0b' },
+        academyPro:  { icon: '🎖', name: '物联网认证车主', desc: '解锁大师课程', c1: '#7c2d12', c2: '#f59e0b' },
         aihelp:      { icon: '🤖', name: 'AI 智享客服', desc: '24h 真人+数字人', c1: '#0a1f3a', c2: '#7c3aed' },
         credit:      { icon: '💰', name: '信用钱包借款', desc: '免息 30 天·秒到账', c1: '#0a1f3a', c2: '#10b981' },
         diag:        { icon: '🩺', name: '一键整车 AI 体检', desc: 'CAN 总线·4S 直连·预测 92%', c1: '#0a1f3a', c2: '#3b82f6' },

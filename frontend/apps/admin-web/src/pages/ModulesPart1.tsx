@@ -165,7 +165,7 @@ export function VehicleView({
   const [form, setForm] = useState({
     sn: `YD202608${Math.floor(100000 + Math.random() * 899999)}`,
     vin: `LVE8A2C30K${Math.floor(1000000 + Math.random() * 8999999)}`,
-    modelCode: 'V3PRO', modelName: '极星 V3 Pro 冠航版', color: '星空灰',
+    modelCode: 'V3PRO', modelName: '物联网 V3 Pro 冠航版', color: '星空灰',
     factoryBatch: '2026-08-W3', batterySn: `BT2608A${Math.floor(10000 + Math.random() * 89999)}`,
     storeId: 'store_xz', tboxImei: `8641230567${Math.floor(10000 + Math.random() * 89999)}`,
   });
@@ -369,7 +369,7 @@ export function VehicleView({
                 <div className="form-row">
                   <label>车型</label>
                   <select className="sel" value={form.modelName} onChange={(e) => setForm({ ...form, modelName: e.target.value, modelCode: e.target.value.includes('V3') ? 'V3PRO' : e.target.value.includes('S1') ? 'S1' : 'M2' })}>
-                    <option>极星 V3 Pro 冠航版</option><option>极星 S1 新国标电自</option><option>极星 M2 都市版</option><option>极星 T9 电摩</option>
+                    <option>物联网 V3 Pro 冠航版</option><option>物联网 S1 新国标电自</option><option>物联网 M2 都市版</option><option>物联网 T9 电摩</option>
                   </select>
                 </div>
                 <div className="form-row"><label>颜色</label><input className="ipt" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} required /></div>

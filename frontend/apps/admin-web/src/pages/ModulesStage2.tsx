@@ -243,7 +243,7 @@ export function AiEngineView({ refreshTick, notify, onNavigate }: { refreshTick:
 export function PaasView({ refreshTick, notify }: { refreshTick: number; notify: (m: string, e?: boolean) => void }) {
   const [apps, setApps] = useState<{ appId: string; appName: string; partnerType: string; appKey: string; appSecret: string; webhookUrl: string; dailyQuota: number; todayCalls: number; active: boolean }[]>([]);
   const [showAdd, setShowAdd] = useState(false);
-  const [form, setForm] = useState({ appName: '极星同城配送车队接口', partnerType: 'FLEET_API', webhookUrl: 'https://partner.example.com/webhook', dailyQuota: 200000 });
+  const [form, setForm] = useState({ appName: '物联网同城配送车队接口', partnerType: 'FLEET_API', webhookUrl: 'https://partner.example.com/webhook', dailyQuota: 200000 });
 
   const load = () => adminApi.get<typeof apps>('/api/v1/admin/paas/apps').then(setApps).catch(() => {});
   useEffect(() => { load(); }, [refreshTick]);

@@ -57,7 +57,7 @@
 
 ### 3. C 端车主 App（50 屏全景 · 桌面真机实操 & 手机全屏原生）
 
-| 极星智行 App · 沉浸式真机交互视口（真库控车） | 极星智行 App · 移动端 390×844 原生全屏适配 |
+| 物联网智行 App · 沉浸式真机交互视口（真库控车） | 物联网智行 App · 移动端 390×844 原生全屏适配 |
 | :---: | :---: |
 | ![C 端车主 App 桌面真机](docs/screenshots/rider-app-home.png) | <img src="docs/screenshots/rider-app-mobile.png" width="260" alt="C 端车主 App 手机全屏" /> |
 

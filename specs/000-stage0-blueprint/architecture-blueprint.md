@@ -220,7 +220,7 @@ flowchart TB
 | **数据库与迁移** | **PostgreSQL 16 + Flyway + Spring Data JDBC / MyBatis-Plus（仅限 Infrastructure 层）** | PostgreSQL 单库同时满足事务强一致（ACID）、JSONB（灵活扩展硬件/体检/审计快照）、几何/空间查询与轻量时序索引，且具备顶级开源口碑；Flyway 管理版本化迁移与 Seed 初始化数据。 |
 | **缓存与异步总线** | **Redis 7 + 数据库 Outbox 表（阶段 1）→ Kafka + TDengine（阶段 2/3 演进开关）** | 阶段 1 用 Redis 承接车辆实时影子缓存、分布式锁与幂等键去重，Outbox 表保障领域事件可靠发布；保持端口抽象，阶段 2 可插拔切换 Kafka/TDengine。 |
 | **设备接入协议** | **MQTT（EMQX / Mosquitto 可选容器）+ HTTP Telemetry 模拟器接口** | 通过 `DeviceGatewayPort` 防腐层统一接入；阶段 1 内置可视化「设备模拟器」支持一键推送真实遥测、轨迹与故障事件，确保无物理硬件也能 100% 实测端到端闭环。 |
-| **Web 管理后台** | **React 19 + TypeScript + Vite + Tailwind CSS + Recharts/ECharts + Leaflet（离线瓦片/矢量兜底）** | 深度复刻原型深蓝科技/极星绿工业视觉风格与 1440px 响应式多级菜单布局；强类型 OpenAPI/TypeScript 共享契约。 |
+| **Web 管理后台** | **React 19 + TypeScript + Vite + Tailwind CSS + Recharts/ECharts + Leaflet（离线瓦片/矢量兜底）** | 深度复刻原型深蓝科技/物联网绿工业视觉风格与 1440px 响应式多级菜单布局；强类型 OpenAPI/TypeScript 共享契约。 |
 | **C 端用户 App** | **React 19 + TypeScript + Vite（移动优先 PWA，375×812 视口 + 桌面端手机模拟框切换）** | 与 Web 端同构于 `pnpm workspace`，共享 `packages/shared-api` 契约与校验逻辑；阶段 1 即可在真实浏览器中与 Web 端同屏双向联调。*(备选方案见第 5 节确认项)* |
 | **容器化与工程质量** | **Docker Compose 一键启动 + JUnit 5 + ArchUnit + Testcontainers + Vitest + ESLint/Checkstyle** | 保证从阶段 1 起即具备「3 分钟一键拉起 + 全自动测试验证」的开源项目质感。 |
 
