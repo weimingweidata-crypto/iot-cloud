@@ -53,16 +53,16 @@
 
 star 转化发生在用户点进仓库的 8 秒内，先把这些做完再发任何帖子：
 
-- [ ] **GitHub Topics**（Settings → General → Topics，最多 20 个）：
-  `iot` `iot-platform` `smart-mobility` `electric-vehicle` `electric-scooter` `connected-vehicles` `vehicle-telemetry` `hexagonal-architecture` `ddd` `domain-driven-design` `spring-boot` `spring-boot-3` `java` `java-21` `react` `react-19` `typescript` `spec-driven-development` `open-source`
+- [x] **GitHub Topics**（Settings → General → Topics，已配置 20 个）：
+  `iot` `iot-platform` `smart-mobility` `electric-vehicle` `electric-scooter` `ev-platform` `connected-vehicles` `vehicle-telemetry` `hexagonal-architecture` `ddd` `domain-driven-design` `spring-boot` `spring-boot-3` `java` `java-21` `react` `react-19` `typescript` `spec-driven-development` `open-source`
 - [ ] **Social Preview 图**（Settings → General → Social preview）：1300×650，用运营驾驶舱大屏截图 + 项目名 + 一句话定位。GitHub 上任何链接分享都带这张卡
 - [ ] **README 顶部加 30 秒 Demo GIF**：动图比静态截图 star 转化率高得多（可用 macOS `Kap` 或 `asciinema` 录 docker-compose 起服务 → 登录 → 大屏数据流动 → 远程控车的过程）
-- [ ] **README 顶部语言切换行**：`简体中文 | [English](README_EN.md)`，中英文 README 互相链接
-- [ ] **README 顶部加 Star 引导**（放 badges 下方一行）：
+- [x] **README 顶部语言切换行**：`简体中文 | [English](README_EN.md)`，中英文 README 互相链接
+- [x] **README 顶部加 Star 引导**（放 badges 下方一行）：
   > 如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下，这是持续更新的动力！
-- [ ] **开启 Discussions**（Settings → General → Features）：给潜在贡献者一个比 issue 更轻的入口，开 #showcase、#ideas、#help 三个分类
-- [ ] **打 `good first issue` 标签**：开 3~5 个入门任务（文档润色、补充单测、增加 API 文档等），这是贡献者最常过滤的标签
-- [ ] **发一个 Release**（v0.1.0）：带 CHANGELOG，README 加 Release badge；有 release 的仓库看起来"活着"
+- [x] **开启 Discussions**（Settings → General → Features）：已开启，建议维护 #showcase、#ideas、#help 分类
+- [x] **打 `good first issue` 标签**：已创建 3 个入门任务（`#1` OpenAPI 注解、`#2` `polar-domain` 单测补充、`#3` 英文版部署指南与 FAQ）
+- [x] **发一个 Release**（`v1.0.0`）：带 CHANGELOG，README 已加 Release badge；有 release 的仓库看起来"活着"
 - [ ] **Gitee 镜像**（可选但强烈建议，国内可见性翻倍）：Gitee 导入 → 开源 → 提交"推荐项目"审核
 - [ ] **确认 CI 绿灯**：首页的 CI badge 必须是 passing，红着 CI 没人会 star
 

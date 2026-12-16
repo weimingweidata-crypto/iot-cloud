@@ -4,6 +4,8 @@
 
 **Industrial-Grade Electric Two-Wheeler IoT Cloud Platform (27-Module Admin Web + 50-Screen Rider App)**
 
+[![Release](https://img.shields.io/github/v/release/weimingweidata-crypto/iot-cloud?color=2563eb)](https://github.com/weimingweidata-crypto/iot-cloud/releases/tag/v1.0.0)
+[![Stars](https://img.shields.io/github/stars/weimingweidata-crypto/iot-cloud?style=social)](https://github.com/weimingweidata-crypto/iot-cloud/stargazers)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-21_LTS-orange.svg)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.5-6DB33F.svg)](https://spring.io/projects/spring-boot)
@@ -11,9 +13,11 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Hexagonal_DDD-8B5CF6.svg)](docs/PLUGIN_SPI_GUIDE.md)
 [![Spec-Driven](https://img.shields.io/badge/Methodology-GitHub_Spec_Kit-111827.svg)](.specify/memory/constitution.md)
 
-[简体中文](README.md) · [English](README_EN.md) · [Deployment Guide](docs/DEPLOYMENT.md) · [Plugin SPI Guide](docs/PLUGIN_SPI_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · [English](README_EN.md) · [Deployment Guide](docs/DEPLOYMENT.md) · [Plugin SPI Guide](docs/PLUGIN_SPI_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/weimingweidata-crypto/iot-cloud/discussions)
 
 </div>
+
+> If you find this project helpful, please consider giving it a ⭐ [Star](https://github.com/weimingweidata-crypto/iot-cloud) to support continued development!
 
 ---
 

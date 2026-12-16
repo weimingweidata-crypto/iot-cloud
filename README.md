@@ -4,6 +4,8 @@
 
 **工业级两轮电动车智能网联云平台（Web 运营管理平台 27 菜单 + C 端车主 App 50 屏全景闭环）**
 
+[![Release](https://img.shields.io/github/v/release/weimingweidata-crypto/iot-cloud?color=2563eb)](https://github.com/weimingweidata-crypto/iot-cloud/releases/tag/v1.0.0)
+[![Stars](https://img.shields.io/github/stars/weimingweidata-crypto/iot-cloud?style=social)](https://github.com/weimingweidata-crypto/iot-cloud/stargazers)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-21_LTS-orange.svg)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.5-6DB33F.svg)](https://spring.io/projects/spring-boot)
@@ -11,9 +13,11 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Hexagonal_DDD-8B5CF6.svg)](docs/PLUGIN_SPI_GUIDE.md)
 [![Spec-Driven](https://img.shields.io/badge/Methodology-GitHub_Spec_Kit-111827.svg)](.specify/memory/constitution.md)
 
-[简体中文](README.md) · [English](README_EN.md) · [部署指南](docs/DEPLOYMENT.md) · [插件 SPI 扩展指南](docs/PLUGIN_SPI_GUIDE.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[简体中文](README.md) · [English](README_EN.md) · [部署指南](docs/DEPLOYMENT.md) · [插件 SPI 扩展指南](docs/PLUGIN_SPI_GUIDE.md) · [贡献指南](CONTRIBUTING.md) · [更新日志](CHANGELOG.md) · [社区讨论](https://github.com/weimingweidata-crypto/iot-cloud/discussions)
 
 </div>
+
+> 如果这个项目对你有帮助，欢迎点一个 ⭐ [Star](https://github.com/weimingweidata-crypto/iot-cloud) 支持一下，这是持续更新的动力！
 
 ---
 
