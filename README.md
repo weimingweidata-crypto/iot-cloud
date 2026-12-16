@@ -1,6 +1,6 @@
 <div align="center">
 
-# 物联网行业 · PolarDynamics EV Smart IoT Cloud Platform
+# 物联网 · PolarDynamics EV Smart IoT Cloud Platform
 
 **工业级两轮电动车智能网联云平台（Web 运营管理平台 27 菜单 + C 端车主 App 50 屏全景闭环）**
 
@@ -23,7 +23,7 @@
 
 ## ✨ 项目简介
 
-**PolarDynamics（物联网行业）IoT Cloud** 是一套面向两轮电动车全生命周期管理的开源工业级智能网联平台，基于 **六边形架构（Hexagonal Architecture）+ DDD 领域驱动设计 + GitHub Spec Kit 规约驱动开发** 构建。
+**PolarDynamics（物联网）IoT Cloud** 是一套面向两轮电动车全生命周期管理的开源工业级智能网联平台，基于 **六边形架构（Hexagonal Architecture）+ DDD 领域驱动设计 + GitHub Spec Kit 规约驱动开发** 构建。
 
 平台完整打通 **车端 T-Box 遥测接入 → 云端领域事件与风控规则引擎 → Web B 端 8 大组 27 菜单（含全量右侧子 Tab 闭环） → C 端车主 App 10 大旅程 50 屏交互 → PostgreSQL / Flyway 真库持久化** 全链路，支持 3 分钟本地一键启动体验与生产级容器化部署。
 

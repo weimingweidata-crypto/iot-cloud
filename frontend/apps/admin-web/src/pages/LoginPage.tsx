@@ -49,7 +49,7 @@ export function LoginPage({ onLogin }: { onLogin: (s: AdminSession) => void }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div className="brand-logo" style={{ width: 44, height: 44, fontSize: 18 }}>⚡</div>
           <div>
-            <h1 style={{ fontSize: 20, color: '#0f172a' }}>物联网行业 PolarDynamics</h1>
+            <h1 style={{ fontSize: 20, color: '#0f172a' }}>物联网 PolarDynamics</h1>
             <div style={{ fontSize: 12, color: '#64748b' }}>电动车智能网联云平台 · 管理后台（27 全模块）</div>
           </div>
         </div>

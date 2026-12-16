@@ -205,7 +205,7 @@ export default function App() {
             </svg>
           </div>
           <div>
-            <b>物联网行业 PolarDynamics</b>
+            <b>物联网 PolarDynamics</b>
             <span>智能网联云平台 · 管理端</span>
           </div>
         </div>
