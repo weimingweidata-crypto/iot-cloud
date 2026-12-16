@@ -55,22 +55,22 @@ star 转化发生在用户点进仓库的 8 秒内，先把这些做完再发任
 
 - [x] **GitHub Topics**（Settings → General → Topics，已配置 20 个）：
   `iot` `iot-platform` `smart-mobility` `electric-vehicle` `electric-scooter` `ev-platform` `connected-vehicles` `vehicle-telemetry` `hexagonal-architecture` `ddd` `domain-driven-design` `spring-boot` `spring-boot-3` `java` `java-21` `react` `react-19` `typescript` `spec-driven-development` `open-source`
-- [ ] **Social Preview 图**（Settings → General → Social preview）：1300×650，用运营驾驶舱大屏截图 + 项目名 + 一句话定位。GitHub 上任何链接分享都带这张卡
-- [ ] **README 顶部加 30 秒 Demo GIF**：动图比静态截图 star 转化率高得多（可用 macOS `Kap` 或 `asciinema` 录 docker-compose 起服务 → 登录 → 大屏数据流动 → 远程控车的过程）
+- [x] **Social Preview 图已生成**：[`docs/screenshots/social-preview.png`](screenshots/social-preview.png)（1300×650），在 GitHub `Settings → General → Social preview` 直接上传即可
+- [x] **README 顶部已嵌入 Demo GIF**：[`docs/screenshots/demo.gif`](screenshots/demo.gif)（960×600 覆盖 P0 驾驶舱 / 实时监控 / AI 智能引擎 / 数字孪生 / C 端 App 5 大实景轮播，已挂在中英文 README 顶部）
 - [x] **README 顶部语言切换行**：`简体中文 | [English](README_EN.md)`，中英文 README 互相链接
 - [x] **README 顶部加 Star 引导**（放 badges 下方一行）：
   > 如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下，这是持续更新的动力！
 - [x] **开启 Discussions**（Settings → General → Features）：已开启，建议维护 #showcase、#ideas、#help 分类
 - [x] **打 `good first issue` 标签**：已创建 3 个入门任务（`#1` OpenAPI 注解、`#2` `polar-domain` 单测补充、`#3` 英文版部署指南与 FAQ）
 - [x] **发一个 Release**（`v1.0.0`）：带 CHANGELOG，README 已加 Release badge；有 release 的仓库看起来"活着"
-- [ ] **Gitee 镜像**（可选但强烈建议，国内可见性翻倍）：Gitee 导入 → 开源 → 提交"推荐项目"审核
+- [x] **Gitee 自动镜像工作流已就绪**：[`.github/workflows/sync-gitee.yml`](../.github/workflows/sync-gitee.yml)（在 Gitee 导入 `https://github.com/weimingweidata-crypto/iot-cloud` 后，在 GitHub Secrets 配置 `GITEE_REPO_URL` 与 `GITEE_PRIVATE_KEY` 即可实现每次 `push` 自动双平台同步）
 - [ ] **确认 CI 绿灯**：首页的 CI badge 必须是 passing，红着 CI 没人会 star
 
 ---
 
 ## 四、各平台发布文案模板
 
-> 使用方式：把 `｛repo｝` 替换为仓库地址，按平台微调语气。**同一个平台不要重复发**。
+> 使用方式：把 `https://github.com/weimingweidata-crypto/iot-cloud` 替换为仓库地址，按平台微调语气。**同一个平台不要重复发**。
 
 ### 4.1 掘金（首发主阵地，技术深度向）
 
@@ -111,7 +111,7 @@ git clone ... && cd deploy && docker compose up -d
 结尾：
 项目完全开源（Apache 2.0），中英双语文档齐全。
 如果你也在学 DDD / 六边形架构 / 车联网，欢迎来看源码提 issue：
-｛repo｝
+https://github.com/weimingweidata-crypto/iot-cloud
 
 觉得有帮助的话，点个 ⭐ 是对我最大的鼓励 🙏
 ```
@@ -130,7 +130,7 @@ React 19 + TS 前端 monorepo，docker-compose 一键起。
 做这个项目主要是想找一个比电商 demo 更真实的 DDD 落地场景，
 限界上下文、端口适配器、领域事件这些概念都有了具体去处。
 
-欢迎围观 / 拍砖：｛repo｝
+欢迎围观 / 拍砖：https://github.com/weimingweidata-crypto/iot-cloud
 ```
 
 > V2EX 注意：发在 `/share/create`，语气务必克制，社区反感营销腔；不要同一天发多板块。
@@ -191,7 +191,7 @@ rules, swap-cabinet battery management.
 - Apache 2.0, bilingual docs (中文/English)
 
 Looking for feedback on the DDD modeling more than anything:
-｛repo｝
+https://github.com/weimingweidata-crypto/iot-cloud
 ```
 
 > Reddit 规则：r/java 需要 90% 非自我推广参与度，先在版里活跃一两周再发；r/InternetOfThings 对项目展示相对友好，先读版规。**同一个文案不要发多个 subreddit**，每个版改写。
@@ -217,7 +217,7 @@ Looking for feedback on the DDD modeling more than anything:
 🏗 六边形架构 + DDD 完整落地
 
 docker-compose 一键起，中英双语文档。
-求 star ⭐ 求转发 🙏 ｛repo｝
+求 star ⭐ 求转发 🙏 https://github.com/weimingweidata-crypto/iot-cloud
 ```
 
 ---
@@ -254,3 +254,24 @@ docker-compose 一键起，中英双语文档。
 ---
 
 *最后更新：2026-12-16*
+
+---
+
+## 七、Gitee 镜像 3 步快速开启指南
+
+1. 登录 [Gitee](https://gitee.com) → 右上角 **「+」→「从 GitHub/GitLab 导入仓库」** → 填入 `https://github.com/weimingweidata-crypto/iot-cloud.git` → 选择开源（Apache-2.0）。
+2. 在 Gitee 仓库 **管理 → 部署公钥管理** 添加一组专用于自动同步的 SSH 公钥；同时在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中新增两条 Secret：
+   - `GITEE_REPO_URL`：`git@gitee.com:<你的Gitee用户名>/iot-cloud.git`
+   - `GITEE_PRIVATE_KEY`：对应的 SSH 私钥内容
+3. 之后每次向 GitHub `main` 分支推送代码或打 `v*` Tag，[`.github/workflows/sync-gitee.yml`](../.github/workflows/sync-gitee.yml) 会自动完成强制镜像同步；也可在 GitHub Actions 页面点击 **Run workflow** 手动触发一次，并在 Gitee 提交「推荐开源项目」审核。
+
+---
+
+## 八、Launch 执行追踪单（从 D0 掘金首发开始勾选）
+
+- [ ] **D0 上午（09:30–11:00）**：发布 **掘金长文**（直接使用第 4.1 节模板，配图 `docs/screenshots/demo.gif` + `admin-dashboard.png` + `admin-ai-engine.png`）
+- [ ] **D0 晚间（20:30–22:00）**：发布 **V2EX `/share/create`**（使用第 4.2 节克制版文案）+ 转发微信群/朋友圈（第 4.8 节）
+- [ ] **D1 晚间（21:30–23:30，美东上午）**：发布 **Hacker News Show HN**（第 4.4 节标题 + 发布后 1 分钟内自己发首评）
+- [ ] **D2**：发布 **Reddit `r/InternetOfThings`**（第 4.5 节），并保持 24 小时内逐条回复评论
+- [ ] **D3–D5**：在 **知乎** 挑选 2–3 个高关注 DDD / 六边形架构 / Java 开源项目问题做干货长回答并自然引流（第 4.3 节）
+- [ ] **D7**：发布 **dev.to** 英文架构长文 + 完成 **Gitee 镜像** 与 **OSCHINA 开源推荐** 投稿（第 4.6–4.7 节）

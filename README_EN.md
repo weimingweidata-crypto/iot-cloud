@@ -19,6 +19,10 @@
 
 > If you find this project helpful, please consider giving it a ⭐ [Star](https://github.com/weimingweidata-crypto/iot-cloud) to support continued development!
 
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="PolarDynamics IoT Cloud Product Tour" width="900" />
+</p>
+
 ---
 
 ## ✨ Overview

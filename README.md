@@ -19,6 +19,10 @@
 
 > 如果这个项目对你有帮助，欢迎点一个 ⭐ [Star](https://github.com/weimingweidata-crypto/iot-cloud) 支持一下，这是持续更新的动力！
 
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="PolarDynamics IoT Cloud 全景演示" width="900" />
+</p>
+
 ---
 
 ## ✨ 项目简介
