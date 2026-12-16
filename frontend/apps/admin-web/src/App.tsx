@@ -205,7 +205,7 @@ export default function App() {
             </svg>
           </div>
           <div>
-            <b>极星动力 PolarDynamics</b>
+            <b>物联网行业 PolarDynamics</b>
             <span>智能网联云平台 · 管理端</span>
           </div>
         </div>
@@ -282,7 +282,7 @@ export default function App() {
               zIndex: 10,
             }}
           >
-            正在加载极星动力 27 模块工业级控制台...
+            正在加载物联网行业 27 模块工业级控制台...
           </div>
         )}
       </div>

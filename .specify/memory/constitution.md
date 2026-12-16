@@ -1,6 +1,6 @@
-# PolarDynamics (极星动力) IoT Cloud Constitution
+# PolarDynamics (物联网行业) IoT Cloud Constitution
 
-> 本宪章为 `iot-cloud`（极星动力电动车智能网联云平台）的最高工程治理准则，深度融合 `doc/DDD_软件开发与AI编码规范.md` 与 Spec-Driven Development（GitHub Spec Kit）方法论。所有规格说明、架构设计、代码生成与 PR 评审均 MUST 严格遵守本宪章。
+> 本宪章为 `iot-cloud`（物联网行业电动车智能网联云平台）的最高工程治理准则，深度融合 `doc/DDD_软件开发与AI编码规范.md` 与 Spec-Driven Development（GitHub Spec Kit）方法论。所有规格说明、架构设计、代码生成与 PR 评审均 MUST 严格遵守本宪章。
 
 ## Core Principles
 

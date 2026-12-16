@@ -1,5 +1,5 @@
 /* =========================================================
- * 极星动力 PolarDynamics 智能网联云平台（管理端）交互脚本
+ * 物联网行业 PolarDynamics 智能网联云平台（管理端）交互脚本
  * 纯原生 JS，无外部依赖
  * ========================================================= */
 'use strict';
@@ -491,7 +491,7 @@ function initDashboard() {
             title: '头部 5 家 8 维度对标（满分 100）',
             axes: ['产品矩阵', '智能化', '能源运营', '海外布局', '渠道密度', '品牌溢价', '服务网络', '生态闭环'],
             series: [
-                { name: '极星动力', data: [98, 96, 94, 92, 96, 88, 94, 96], color: '#22c55e' },
+                { name: '物联网行业', data: [98, 96, 94, 92, 96, 88, 94, 96], color: '#22c55e' },
                 { name: '雅迪冠航', data: [88, 62, 58, 56, 92, 78, 86, 64], color: '#94a3b8' },
                 { name: '台铃云骑', data: [82, 58, 62, 52, 86, 70, 78, 60], color: '#f59e0b' },
                 { name: '9号 Segway', data: [72, 76, 48, 82, 64, 86, 60, 72], color: '#06b6d4' },
@@ -500,7 +500,7 @@ function initDashboard() {
         }) + '</div>'
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '5/8', d: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '5/8', d: '🥇 行业第一', c: '#22c55e' },
             { n: '雅迪冠航', v: '1/8', d: '🥈 渠道密度', c: '#94a3b8' },
             { n: '台铃云骑', v: '0/8', d: '🥉 渠道', c: '#94a3b8' },
             { n: '9号 Segway', v: '1/8', d: '海外', c: '#94a3b8' },
@@ -1178,7 +1178,7 @@ function initTicket() {
 /* ---------------- P11 经销商与门店 ---------------- */
 function initDealer() {
     el('dealerTree').innerHTML = [
-        ['极星动力（总部）', 'lv1'], ['华东大区', 'lv2'], ['沪联经贸（省代）', 'lv3 on'], ['浙江宏图（省代）', 'lv3'],
+        ['物联网行业（总部）', 'lv1'], ['华东大区', 'lv2'], ['沪联经贸（省代）', 'lv3 on'], ['浙江宏图（省代）', 'lv3'],
         ['华南大区', 'lv2'], ['粤通车业（省代）', 'lv3'], ['西南大区', 'lv2'], ['蓉程商贸（省代）', 'lv3'],
         ['华北运营中心', 'lv2']
     ].map(n => '<div class="tn ' + n[1] + '" onclick="toast(\'已切换渠道节点：' + n[0] + '\')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>' + n[0] + '</div>').join('');
@@ -3317,7 +3317,7 @@ function initPaas() {
         })
         + '</div>'
         + '<div style="margin-top:8px;padding:7px 10px;background:linear-gradient(135deg,#0a1f3a,#5b21b6);border-radius:8px;color:#fff;font-size:10.5px;line-height:1.7">'
-        + '💡 <b>对标：</b>阿里云开放平台 6.8 万开发者 · 华为云 4.2 万 · AWS 中国 3.6 万 · 极星动力 <b>1.28 万</b>（行业第 4）'
+        + '💡 <b>对标：</b>阿里云开放平台 6.8 万开发者 · 华为云 4.2 万 · AWS 中国 3.6 万 · 物联网行业 <b>1.28 万</b>（行业第 4）'
         + '</div>';
 
     /* ===== 工业级扩展 2：API 集市 · Top10 热门接口 ===== */
@@ -3369,7 +3369,7 @@ function initPaas() {
         + '<div style="flex:1"><div style="font-size:12.5px;font-weight:700;color:#0f172a">' + r.n + '</div><div style="font-size:10px;color:#64748b">' + r.cat + ' · ' + r.api + ' API · ' + r.qps + ' QPS</div></div>'
         + '<div style="text-align:right"><div style="font-size:13px;font-weight:800;color:' + r.c + '">' + r.a + '</div><div style="font-size:9px;color:' + r.c + '">' + r.st + '</div></div></div>').join('')
         + '<div style="margin-top:9px;padding:8px 11px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;font-size:10.5px;color:#14532d;line-height:1.7">'
-        + '🏆 <b>头部企业接入：</b>对标 华为云欧拉生态 · 阿里云 IoT · 极星动力接入深度行业第一 · 8 大整车厂合计年付 <b>¥2,860 万</b>'
+        + '🏆 <b>头部企业接入：</b>对标 华为云欧拉生态 · 阿里云 IoT · 物联网行业接入深度行业第一 · 8 大整车厂合计年付 <b>¥2,860 万</b>'
         + '</div>';
 
     /* ===== 工业级扩展 5：多租户隔离 ===== */
@@ -3395,7 +3395,7 @@ function initPaas() {
         + '<div style="padding:9px;background:#f8fafc;border-radius:7px"><div style="font-size:9.5px;color:#64748b">生态 ARR</div><div style="font-size:18px;font-weight:800;color:#16a34a">¥3,840 万</div><div style="font-size:9px;color:#94a3b8">128 伙伴</div></div>'
         + '</div>'
         + '<div style="margin-top:8px;padding:7px 10px;background:#f8fafc;border-radius:7px;font-size:10px;color:#475569;line-height:1.7">'
-        + '💡 <b>对标：</b>苹果 App Store 抽成 30% · Google Play 30% · 极星动力 8%~15% · 高分成吸引生态'
+        + '💡 <b>对标：</b>苹果 App Store 抽成 30% · Google Play 30% · 物联网行业 8%~15% · 高分成吸引生态'
         + '</div>';
 
     /* ===== 工业级扩展 7：沙箱环境 ===== */
@@ -5000,7 +5000,7 @@ function initSdv() {
         + '<div style="background:linear-gradient(135deg,#0a1f3a,#0d5b46);color:#fff;border-radius:10px;padding:12px"><div style="font-size:10.5px;color:#7d94aa">软件毛利</div><div style="font-size:22px;font-weight:800;color:#4fd6a5;margin-top:4px">38%</div><div style="font-size:10px;color:#94a3b8;margin-top:3px">vs 整车 6%</div></div>'
         + '</div>'
         + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px;font-size:11px;color:#475569;line-height:1.7">'
-        + '💡 <b>头部对标：</b>特斯拉 2024 软件服务收入 ¥280 亿 · 极星动力 3 年目标 ¥38 亿 · 8 项核心专利 · 软硬解耦让硬件一次投资复购 N 次 · 软件毛利 38% 是整车 6% 的 6.3 倍'
+        + '💡 <b>头部对标：</b>特斯拉 2024 软件服务收入 ¥280 亿 · 物联网行业 3 年目标 ¥38 亿 · 8 项核心专利 · 软硬解耦让硬件一次投资复购 N 次 · 软件毛利 38% 是整车 6% 的 6.3 倍'
         + '</div>';
     renderTable('sdvSkuTable', [
         { h: '原子服务', k: 'n' }, { h: '订阅价', k: 'p' },
@@ -5242,7 +5242,7 @@ function initHuman() {
         + '💡 <b>用户视角：</b>小王（上海 V3 Pro 车主）上传 1 张自拍照 → AI 3.6 秒生成"小王分身数字人" → 可设置声线为本人/偶像/AI 卡通 → 车机秒变"专属智能体" · 雅迪/台铃仅 1 个官方形象'
         + '</div>';
     el('humanBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px">'
-        + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:#0f172a">极星动力</div><div style="font-size:18px;font-weight:800;color:#22c55e;margin-top:3px">36 款</div><div style="font-size:10px;color:#22c55e;font-weight:700">🥇 行业第一</div></div>'
+        + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:#0f172a">物联网行业</div><div style="font-size:18px;font-weight:800;color:#22c55e;margin-top:3px">36 款</div><div style="font-size:10px;color:#22c55e;font-weight:700">🥇 行业第一</div></div>'
         + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:#0f172a">雅迪冠航</div><div style="font-size:18px;font-weight:800;color:#64748b;margin-top:3px">8 款</div><div style="font-size:10px;color:#94a3b8">单一形象</div></div>'
         + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:#0f172a">台铃云骑</div><div style="font-size:18px;font-weight:800;color:#64748b;margin-top:3px">6 款</div><div style="font-size:10px;color:#94a3b8">+ 2 IP</div></div>'
         + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:#0f172a">9号 Segway</div><div style="font-size:18px;font-weight:800;color:#64748b;margin-top:3px">4 款</div><div style="font-size:10px;color:#94a3b8">类动漫风</div></div>'
@@ -5338,7 +5338,7 @@ function initHuman() {
         + '</div>';
     el('humanLiveBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '¥2,800 万/月', r: '+186%', c: '#22c55e', t: '🥇 行业第一' },
+            { n: '物联网行业', v: '¥2,800 万/月', r: '+186%', c: '#22c55e', t: '🥇 行业第一' },
             { n: '雅迪冠航', v: '¥186 万/月', r: '+12%', c: '#64748b', t: '🥈 单一账号' },
             { n: '台铃云骑', v: '¥128 万/月', r: '+8%', c: '#64748b', t: '🥉 1 平台 4h' },
             { n: '9号 Segway', v: '¥96 万/月', r: '+4%', c: '#64748b', t: '海外 60%' },
@@ -5410,7 +5410,7 @@ function initHuman() {
         + '</div>';
     el('humanCsBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px;font-size:10.5px">'
         + [
-            { n: '极星动力', c: '6 渠道', a: '28 意图', d: '首问解决 86%', w: '#22c55e' },
+            { n: '物联网行业', c: '6 渠道', a: '28 意图', d: '首问解决 86%', w: '#22c55e' },
             { n: '雅迪冠航', c: '1 渠道', a: '12 意图', d: '首问解决 52%', w: '#94a3b8' },
             { n: '台铃云骑', c: '2 渠道', a: '10 意图', d: '首问解决 56%', w: '#94a3b8' },
             { n: '9号 Segway', c: '1 渠道', a: '8 意图', d: '首问解决 48%', w: '#94a3b8' },
@@ -5471,7 +5471,7 @@ function initHuman() {
         + '</div>';
     el('humanStoreBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '6,340', t: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '6,340', t: '🥇 行业第一', c: '#22c55e' },
             { n: '雅迪冠航', v: '4,200', t: '🥈', c: '#94a3b8' },
             { n: '台铃云骑', v: '3,600', t: '🥉', c: '#94a3b8' },
             { n: '9号 Segway', v: '1,860', t: '高端店', c: '#94a3b8' },
@@ -5544,7 +5544,7 @@ function initHuman() {
         + '</div>';
     el('humanCarBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '10 动作', d: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '10 动作', d: '🥇 行业第一', c: '#22c55e' },
             { n: '雅迪冠航', v: '5 动作', d: '导航/音乐/电话/天气/查车', c: '#94a3b8' },
             { n: '台铃超能', v: '4 动作', d: '导航/音乐/电话/天气', c: '#94a3b8' },
             { n: '9号 Segway', v: '3 动作', d: '导航/音乐/锁车', c: '#94a3b8' },
@@ -5647,7 +5647,7 @@ function initCompliance() {
         title: '合规自评 6 维度',
         axes: ['数据治理', '隐私保护', '安全运营', '风险管控', '应急响应', '法规跟踪'],
         series: [
-            { name: '极星动力', data: [98, 96, 94, 92, 96, 98], color: '#22c55e' },
+            { name: '物联网行业', data: [98, 96, 94, 92, 96, 98], color: '#22c55e' },
             { name: '雅迪冠航', data: [62, 58, 60, 56, 60, 64], color: '#94a3b8' },
             { name: '台铃云骑', data: [58, 54, 56, 52, 58, 60], color: '#f59e0b' },
             { name: '9号 Segway', data: [72, 68, 70, 66, 70, 74], color: '#06b6d4' },
@@ -5656,7 +5656,7 @@ function initCompliance() {
     });
     el('compBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '9/9', d: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '9/9', d: '🥇 行业第一', c: '#22c55e' },
             { n: '比亚迪', v: '7/9', d: '🥈', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '7/9', d: '🥉', c: '#8b5cf6' },
             { n: '雅迪冠航', v: '4/9', d: '基础合规', c: '#94a3b8' },
@@ -5703,7 +5703,7 @@ function initCompliance() {
     });
     el('compChainBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '42.86 亿', d: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '42.86 亿', d: '🥇 行业第一', c: '#22c55e' },
             { n: '比亚迪', v: '12.4 亿', d: '🥈', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '8.6 亿', d: '🥉', c: '#8b5cf6' },
             { n: '雅迪冠航', v: '1.2 亿', d: '基础', c: '#94a3b8' },
@@ -5747,7 +5747,7 @@ function initCompliance() {
         + '</div>';
     el('compFlBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '6 模型', d: '🥇 AUC 0.86', c: '#22c55e' },
+            { n: '物联网行业', v: '6 模型', d: '🥇 AUC 0.86', c: '#22c55e' },
             { n: '蚂蚁摩斯', v: '12 模型', d: '基础设施', c: '#0ea5e9' },
             { n: '微众 WeDPR', v: '8 模型', d: '金融', c: '#8b5cf6' },
             { n: '阿里 DataTrust', v: '10 模型', d: '电商', c: '#f59e0b' },
@@ -5772,7 +5772,7 @@ function initCompliance() {
         + '<span style="font-size:12.5px;font-weight:800;color:' + r.c + '">' + r.p + '</span></div>').join('');
     el('compDsBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px;font-size:10.5px">'
         + [
-            { n: '极星动力', v: '8 类', a: '¥2.4 亿', c: '#22c55e' },
+            { n: '物联网行业', v: '8 类', a: '¥2.4 亿', c: '#22c55e' },
             { n: '蚂蚁摩斯', v: '12 类', a: '¥4.6 亿', c: '#0ea5e9' },
             { n: '微众 WeDPR', v: '10 类', a: '¥3.2 亿', c: '#8b5cf6' },
             { n: '阿里 DataTrust', v: '15 类', a: '¥6.8 亿', c: '#f59e0b' },
@@ -5798,7 +5798,7 @@ function initCompliance() {
 
     /* =================== ⑤ 隐私计算节点 =================== */
     el('compNodes').innerHTML = [
-        { n: '极星动力主域', t: '原始数据', c: '#22c55e', p: '486 万车主', s: '数据源' },
+        { n: '物联网行业主域', t: '原始数据', c: '#22c55e', p: '486 万车主', s: '数据源' },
         { n: '国网电力', t: 'V2G 数据', c: '#0ea5e9', p: '32 万节点', s: 'MPC 节点' },
         { n: '人保财险', t: 'UBI 联合建模', c: '#8b5cf6', p: '180 万保单', s: '联邦学习' },
         { n: '上海数据交易所', t: '数据交易', c: '#f59e0b', p: '¥4.8 亿', s: '数据交付' },
@@ -5829,7 +5829,7 @@ function initCompliance() {
         + '<div style="flex:1"><div style="font-size:12.5px;font-weight:700;color:#0f172a">' + r.n + '</div><div style="font-size:10.5px;color:#64748b">' + r.d + '</div></div></div>').join('');
     el('compNodeBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;font-size:10.5px">'
         + [
-            { n: '极星动力', v: '8 节点', a: 'SM2/SM3/SM4/SM9', c: '#22c55e' },
+            { n: '物联网行业', v: '8 节点', a: 'SM2/SM3/SM4/SM9', c: '#22c55e' },
             { n: '蚂蚁摩斯', v: '20 节点', a: 'MPSIaaS 头部', c: '#0ea5e9' },
             { n: '微众 WeDPR', v: '12 节点', a: '金融场景', c: '#8b5cf6' },
             { n: '阿里 DataTrust', v: '16 节点', a: '电商场景', c: '#f59e0b' },
@@ -5852,7 +5852,7 @@ function initCompliance() {
         + '</div>';
     el('compLawBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '86 国', d: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '86 国', d: '🥇 行业第一', c: '#22c55e' },
             { n: '比亚迪', v: '62 国', d: '🥈', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '8 国', d: '🥉', c: '#8b5cf6' },
             { n: '雅迪冠航', v: '12 国', d: '基础', c: '#94a3b8' },
@@ -5917,7 +5917,7 @@ function initGlobal() {
         + '</div>';
     el('globalGeoBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '186 万', d: '🥇 增速第一 +186%', c: '#22c55e' },
+            { n: '物联网行业', v: '186 万', d: '🥇 增速第一 +186%', c: '#22c55e' },
             { n: '比亚迪', v: '41.7 万', d: '🥈 Atto 3 + DOLPHIN', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '4.8 万', d: '🥉 欧洲 NIO House', c: '#8b5cf6' },
             { n: '雅迪 EU', v: '8.6 万', d: '基础海外', c: '#94a3b8' },
@@ -5974,7 +5974,7 @@ function initGlobal() {
         + '<div style="flex:1"><div style="font-size:12.5px;font-weight:700;color:#0f172a">' + r.n + ' · <span style="font-size:10.5px;color:' + r.c + '">' + r.s + '</span></div><div style="font-size:10.5px;color:#64748b">' + r.d + '</div></div></div>').join('');
     el('globalLandBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px;font-size:10.5px">'
         + [
-            { n: '极星动力', v: '8 国', a: '本地化 86%', c: '#22c55e' },
+            { n: '物联网行业', v: '8 国', a: '本地化 86%', c: '#22c55e' },
             { n: '比亚迪', v: '12 国', a: '本地化 78%', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '5 国', a: '本地化 92%', c: '#8b5cf6' },
             { n: '9号 Segway', v: '6 国', a: '本地化 64%', c: '#06b6d4' },
@@ -6001,7 +6001,7 @@ function initGlobal() {
     });
     el('globalLocalBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '38 语', d: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '38 语', d: '🥇 行业第一', c: '#22c55e' },
             { n: '比亚迪', v: '32 语', d: '🥈', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '24 语', d: '🥉', c: '#8b5cf6' },
             { n: '9号 Segway', v: '20 语', d: '海外', c: '#06b6d4' },
@@ -6043,7 +6043,7 @@ function initGlobal() {
     });
     el('globalWhBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
         + [
-            { n: '极星动力', v: '8 仓', d: '🥇 78,000 ㎡', c: '#22c55e' },
+            { n: '物联网行业', v: '8 仓', d: '🥇 78,000 ㎡', c: '#22c55e' },
             { n: '比亚迪', v: '12 仓', d: '🥈 186,000 ㎡', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '6 仓', d: '🥉 欧洲为主', c: '#8b5cf6' },
             { n: '9号 Segway', v: '4 仓', d: '海外仓', c: '#06b6d4' },
@@ -6082,7 +6082,7 @@ function initGlobal() {
         + '<div style="flex:1"><div style="font-size:12px;font-weight:700;color:#0f172a">' + r.n + '</div><div style="font-size:10px;color:#64748b">' + r.d + '</div></div></div>').join('');
     el('globalCertBenchmark').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;font-size:10.5px">'
         + [
-            { n: '极星动力', v: '86 国', a: '🥇 行业第一', c: '#22c55e' },
+            { n: '物联网行业', v: '86 国', a: '🥇 行业第一', c: '#22c55e' },
             { n: '比亚迪', v: '62 国', a: '🥈', c: '#0ea5e9' },
             { n: '蔚来 NIO', v: '8 国', a: '🥉', c: '#8b5cf6' },
             { n: '9号 Segway', v: '42 国', a: '欧美', c: '#06b6d4' },
@@ -6174,7 +6174,7 @@ function initGlobal() {
         + '<div style="font-size:13px;font-weight:700;margin-top:4px">UN R155 网络安全 · UN R156 OTA · GSR 2022 通用安全 · CE-RED · FCC Part 15 · UN R100 电气安全 · IEC 62133 电池 · EU 电池护照 2027</div>'
         + '</div>'
         + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px;font-size:11px;color:#475569;line-height:1.7">'
-        + '💡 <b>头部对标：</b>比亚迪 2024 海外销量 41.7 万 · 极星动力 3 年目标 80 万 · 雅加达/罗勇府工厂直接对标 BYD 东南亚布局 · 鹿特丹海外仓对标蔚来欧洲 NIO House · 欧盟 EU 电池护照 2027 强制 · 我们已提前 2 年完成适配'
+        + '💡 <b>头部对标：</b>比亚迪 2024 海外销量 41.7 万 · 物联网行业 3 年目标 80 万 · 雅加达/罗勇府工厂直接对标 BYD 东南亚布局 · 鹿特丹海外仓对标蔚来欧洲 NIO House · 欧盟 EU 电池护照 2027 强制 · 我们已提前 2 年完成适配'
         + '</div>';
 }
 
@@ -6199,10 +6199,10 @@ function initSystem() {
         { h: '最近登录', k: 't' }, { h: 'MFA', f: r => badge(r.mfa ? '已开启' : '未开启', r.mfa ? 'b-green' : 'b-gray') },
         { h: '状态', f: r => badge(r.on ? '正常' : '已锁定', r.on ? 'b-green' : 'b-danger') }
     ], [
-        { n: '王工', a: 'wang.g', r: '平台管理员', o: '极星动力·平台部', t: '今日 09:12 · 上海', mfa: true, on: true },
-        { n: '张敏', a: 'zhang.m', r: '客服坐席', o: '极星动力·客服中心', t: '今日 08:55 · 上海', mfa: true, on: true },
-        { n: '李强', a: 'li.q', r: '客服坐席', o: '极星动力·客服中心', t: '今日 09:02 · 成都', mfa: true, on: true },
-        { n: '赵工', a: 'zhao.o', r: '运营经理', o: '极星动力·运营部', t: '昨日 18:44 · 无锡', mfa: true, on: true },
+        { n: '王工', a: 'wang.g', r: '平台管理员', o: '物联网行业·平台部', t: '今日 09:12 · 上海', mfa: true, on: true },
+        { n: '张敏', a: 'zhang.m', r: '客服坐席', o: '物联网行业·客服中心', t: '今日 08:55 · 上海', mfa: true, on: true },
+        { n: '李强', a: 'li.q', r: '客服坐席', o: '物联网行业·客服中心', t: '今日 09:02 · 成都', mfa: true, on: true },
+        { n: '赵工', a: 'zhao.o', r: '运营经理', o: '物联网行业·运营部', t: '昨日 18:44 · 无锡', mfa: true, on: true },
         { n: '钱工', a: 'qian.fw', r: '售后工程师', o: '沪联经贸·杨浦店', t: '今日 08:30 · 上海', mfa: false, on: true },
         { n: '孙磊', a: 'sun.l', r: '售后工程师', o: '粤通车业·福田店', t: '2026-08-11 · 深圳', mfa: false, on: false }
     ]);

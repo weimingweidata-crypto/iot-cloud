@@ -1,5 +1,5 @@
 /* =========================================================
- * 极星动力 PolarDynamics 用户端 APP 原型脚本
+ * 物联网行业 PolarDynamics 用户端 APP 原型脚本
  * ========================================================= */
 'use strict';
 
@@ -1104,7 +1104,7 @@ function scrFactory() {
 
 /* ---------------- S21 开发者中心（PaaS C 端入口） ----------------
  * 行业对标: 微信小程序开发者中心 / 特斯拉 API 文档 / 苹果开发者中心
- * 创新点: 极星动力 PaaS 平台 C 端 SDK + 文档 + 控制台一体化
+ * 创新点: 物联网行业 PaaS 平台 C 端 SDK + 文档 + 控制台一体化
  * ROI: 开发者增长 +186% · 单 API 客户 ARR ¥50 万/年
  */
 function scrDev() {
@@ -1144,7 +1144,7 @@ function scrDev() {
         '</div></div>' +
         /* 开发者工具 */
         '<div style="margin:0 12px 10px;display:grid;grid-template-columns:1fr 1fr;gap:9px">' +
-        card('📘 API 文档', 'OpenAPI 3.0 + SDK', '200+ 原子化 API', '#0ea5e9', "toast('已打开 API 文档中心：极星动力 OpenAPI 3.0')") +
+        card('📘 API 文档', 'OpenAPI 3.0 + SDK', '200+ 原子化 API', '#0ea5e9', "toast('已打开 API 文档中心：物联网行业 OpenAPI 3.0')") +
         card('🧪 在线调试', 'Postman + SDK', '一键调用', '#22c55e', "toast('已打开 API 调试台：内置 200+ API + 自动生成代码')") +
         card('💰 收益结算', 'T+1 自动到账', '¥486,420', '#8b5cf6', "toast('本年累计收益 ¥486,420 · 已结算 ¥432,860')") +
         card('🏆 开发者社区', '论坛 + 直播 + 比赛', '8.6 万开发者', '#f59e0b', "toast('已跳转极星开发者社区：8.6 万开发者 / 286 场直播')") +

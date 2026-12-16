@@ -3,7 +3,7 @@
 -- BCrypt hash generated with cost 10 for "Polar@2026" will be verified/bootstrapped cleanly via PasswordSeed or standard BCrypt.
 
 INSERT INTO sys_org (org_id, parent_org_id, name, level, region) VALUES
-('org_hq', NULL, '极星动力（总部）', 'HQ', '全国'),
+('org_hq', NULL, '物联网行业（总部）', 'HQ', '全国'),
 ('org_east', 'org_hq', '华东大区', 'REGION', '华东'),
 ('org_sh', 'org_east', '沪联经贸（省代）', 'DEALER', '上海'),
 ('org_zj', 'org_east', '浙江宏图（省代）', 'DEALER', '浙江'),
