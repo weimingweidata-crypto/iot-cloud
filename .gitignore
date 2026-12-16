@@ -125,6 +125,9 @@ temp/
 test-results/
 playwright-report/
 screenshots/
+# 文档截图目录需要提交（README 产品预览图），不能被上面的规则忽略
+!docs/screenshots/
+!docs/screenshots/**
 *.pid
 *.seed
 
