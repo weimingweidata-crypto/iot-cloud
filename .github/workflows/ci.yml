@@ -1,4 +1,4 @@
-name: PolarDynamics IoT Cloud CI
+name: CloudDynamics IoT Cloud CI
 
 on:
   push:

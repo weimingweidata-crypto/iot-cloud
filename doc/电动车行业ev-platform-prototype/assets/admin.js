@@ -1,5 +1,5 @@
 /* =========================================================
- * 物联网行业 PolarDynamics 智能网联云平台（管理端）交互脚本
+ * 物联网行业 CloudDynamics 智能网联云平台（管理端）交互脚本
  * 纯原生 JS，无外部依赖
  * ========================================================= */
 'use strict';
@@ -2174,7 +2174,7 @@ function initTwin() {
         svg += '<line x1="161" y1="280" x2="195" y2="334" stroke="#06b6d4" stroke-width="1.2" stroke-dasharray="2,3" opacity=".7"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.0s" repeatCount="indefinite"/></line>';
         svg += '<line x1="428" y1="304" x2="450" y2="290" stroke="#facc15" stroke-width="1.2" stroke-dasharray="2,3" opacity=".7"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.0s" repeatCount="indefinite"/></line>';
         // 顶部图例
-        svg += '<text x="20" y="30" font-size="13" fill="#e2e8f0" font-weight="700">POLAR E/E 数字孪生 · GB/T 32960.3-2016 · AUTOSAR 4.4 · ISO 26262 ASIL-D</text>';
+        svg += '<text x="20" y="30" font-size="13" fill="#e2e8f0" font-weight="700">CLOUD E/E 数字孪生 · GB/T 32960.3-2016 · AUTOSAR 4.4 · ISO 26262 ASIL-D</text>';
         svg += '<text x="20" y="50" font-size="10.5" fill="#94a3b8">8 域控制器 · 28 路传感器 · CAN-FD 500 kbps · 100BASE-T1 以太网 · 端到端时延 8.6ms · 4G/5G + 北斗三号双模</text>';
         // 角标 实时数据点
         [['VCU', 380, 280, '#22c55e'], ['BMS', 270, 342, '#fbbf24'], ['MCU', 535, 342, '#a78bfa'], ['TCU', 175, 312, '#f472b6'], ['LSM', 143, 262, '#06b6d4'], ['OBC', 330, 372, '#84cc16'], ['BCM', 428, 282, '#facc15'], ['ABS', 398, 387, '#fb923c']].forEach(p => {
@@ -2634,7 +2634,7 @@ function initTwin() {
     /* ============ Sub4 深度扩展 3：头部企业对标（雅迪/艾玛/9号/台铃） ============ */
     if (el('twinBenchmark')) {
         el('twinBenchmark').innerHTML = '<div style="display:flex;flex-direction:column;gap:5px">'
-            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 极星（POLAR）</b><div style="font-size:9.5px;color:#16a34a">8 域孪生 + 28 传感器 + 数字主线</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">486 万辆</b><div style="font-size:9px;color:#64748b">486,210 在线</div></div></div>'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 极星（CLOUD）</b><div style="font-size:9.5px;color:#16a34a">8 域孪生 + 28 传感器 + 数字主线</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">486 万辆</b><div style="font-size:9px;color:#64748b">486,210 在线</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">雅迪 Yadea</b><div style="font-size:9px;color:#94a3b8">智行系统 4.0 · 5 域 · GPS 追踪</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">5,200 万辆</span><div style="font-size:9px;color:#94a3b8">5 域 / 16 传感器</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">艾玛 Aima</b><div style="font-size:9px;color:#94a3b8">AM智联 3.0 · 4 域 · 蓝牙锁车</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">3,800 万辆</span><div style="font-size:9px;color:#94a3b8">4 域 / 12 传感器</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">9号 Ninebot</b><div style="font-size:9px;color:#94a3b8">Segway Pilot · 6 域 · OTA 灰度</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">820 万辆</span><div style="font-size:9px;color:#94a3b8">6 域 / 20 传感器</div></div></div>'
@@ -2982,7 +2982,7 @@ function initV2x() {
     /* ============ 深度扩展 1：雅迪/艾玛/9号/台铃 车路协同对标 ============ */
     if (el('v2xEvBenchmark')) {
         el('v2xEvBenchmark').innerHTML = '<div style="display:flex;flex-direction:column;gap:5px">'
-            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 极星 POLAR</b><div style="font-size:9.5px;color:#16a34a">6 大场景全覆盖 · 128 城市 · 5G+PC5</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">4,820 RSU</b><div style="font-size:9px;color:#64748b">486 万 OBU</div></div></div>'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:linear-gradient(90deg,#dcfce7,#f0fdf4);border-radius:7px;border-left:3px solid #22c55e"><div><b style="font-size:11.5px;color:#0f172a">🏆 极星 CLOUD</b><div style="font-size:9.5px;color:#16a34a">6 大场景全覆盖 · 128 城市 · 5G+PC5</div></div><div style="text-align:right"><b style="font-size:12px;color:#16a34a">4,820 RSU</b><div style="font-size:9px;color:#64748b">486 万 OBU</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">雅迪 Yadea</b><div style="font-size:9px;color:#94a3b8">智行 4.0 · 仅 2 场景 (FCW/BSW)</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">860 RSU</span><div style="font-size:9px;color:#94a3b8">5,200 万车</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">艾玛 Aima</b><div style="font-size:9px;color:#94a3b8">AM智联 3.0 · 仅 FCW</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">420 RSU</span><div style="font-size:9px;color:#94a3b8">3,800 万车</div></div></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f8fafc;border-radius:7px;border-left:3px solid #94a3b8"><div><b style="font-size:11.5px;color:#475569">9号 Ninebot</b><div style="font-size:9px;color:#94a3b8">Segway Pilot · 4 场景</div></div><div style="text-align:right"><span style="font-size:11px;color:#64748b">186 RSU</span><div style="font-size:9px;color:#94a3b8">820 万车</div></div></div>'
@@ -3789,7 +3789,7 @@ function initEdge() {
             svg += '<rect x="' + c.x + '" y="' + (c.y - 12) + '" width="60" height="16" rx="3" fill="url(#carG)" opacity=".9"/><text x="' + (c.x + 30) + '" y="' + c.y + '" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="700">' + c.l + '</text>';
         });
         // 顶部信息
-        svg += '<text x="20" y="22" font-size="13" fill="#e2e8f0" font-weight="700">POLAR 边缘云 · 5G+MEC · 8 区域 · 128 节点</text>';
+        svg += '<text x="20" y="22" font-size="13" fill="#e2e8f0" font-weight="700">CLOUD 边缘云 · 5G+MEC · 8 区域 · 128 节点</text>';
         // 底部图例
         svg += '<rect x="20" y="360" width="14" height="14" fill="url(#cloudG)"/><text x="40" y="371" font-size="10" fill="#cbd5e1">中心云</text>';
         svg += '<circle cx="100" cy="367" r="6" fill="url(#edgeG)"/><text x="115" y="371" font-size="10" fill="#cbd5e1">边缘节点</text>';
@@ -4092,10 +4092,10 @@ function initEdge() {
         { h: '维度' }, { h: '极星（本平台）' }, { h: 'AWS Greengrass' }, { h: 'Azure IoT Edge' }, { h: '阿里云 LinkEdge' }
     ], [
         ['边缘节点规模', '<b style="color:#22c55e">128 自建</b>', '依托 EC2 全球 26 区', '依托 Azure 60+ 区', '依托阿里云 28 区域'],
-        ['AI 推理框架', '<b>自研 POLAR-Edge + TensorRT</b>', 'SageMaker Edge', 'Azure ML Edge', 'LinkEdge + PAI Edge'],
+        ['AI 推理框架', '<b>自研 CLOUD-Edge + TensorRT</b>', 'SageMaker Edge', 'Azure ML Edge', 'LinkEdge + PAI Edge'],
         ['5G 集成', '<b style="color:#22c55e">原生 5G+MEC 切片</b>', 'AWS Wavelength', 'Azure Edge Zones', '阿里 5G 专网'],
         ['OTA 能力', '<b>四域差分升级</b>', 'FreeRTOS OTA', 'Azure DPS', 'AliOS Things OTA'],
-        ['车端协议', '<b>极星自研 POLAR-V</b>', 'MQTT/HTTPS', 'MQTT/AMQP', 'MQTT/CoAP'],
+        ['车端协议', '<b>极星自研 CLOUD-V</b>', 'MQTT/HTTPS', 'MQTT/AMQP', 'MQTT/CoAP'],
         ['安全合规', '<b>国密 SM2/SM4 + 等保 2.0</b>', 'FIPS 140-2', 'ISO 27001', '等保 2.0 三级'],
         ['综合评分', '<b style="color:#16a34a;font-size:14px">94.6</b>', '82.4', '84.8', '83.6']
     ]);
@@ -5109,12 +5109,12 @@ function drawSdvEx() {
         html += '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px">';
         html += '<div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:6px">🔥 热门 SDK 下载 TOP 6（近 30 日）</div>';
         const sdks = [
-            { n: 'polar-ecu-java', d: 'ECU 远程诊断 SDK', c: '12,860' },
-            { n: 'polar-fleet-py', d: '车队调度 Python SDK', c: '9,820' },
-            { n: 'polar-voice-js', d: '语音交互 JS SDK', c: '8,640' },
-            { n: 'polar-battery-c', d: '电池 BMS 嵌入式 C', c: '6,820' },
-            { n: 'polar-map-go', d: '高精地图 Go SDK', c: '4,260' },
-            { n: 'polar-pay-php', d: '订阅支付 PHP SDK', c: '3,860' }
+            { n: 'cloud-ecu-java', d: 'ECU 远程诊断 SDK', c: '12,860' },
+            { n: 'cloud-fleet-py', d: '车队调度 Python SDK', c: '9,820' },
+            { n: 'cloud-voice-js', d: '语音交互 JS SDK', c: '8,640' },
+            { n: 'cloud-battery-c', d: '电池 BMS 嵌入式 C', c: '6,820' },
+            { n: 'cloud-map-go', d: '高精地图 Go SDK', c: '4,260' },
+            { n: 'cloud-pay-php', d: '订阅支付 PHP SDK', c: '3,860' }
         ];
         sdks.forEach((s, i) => {
             html += '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #f1f5f9">';
@@ -5517,7 +5517,7 @@ function initHuman() {
     el('humanCarEdge').innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'
         + [
             { n: '在线推理 P99', v: '420 ms', d: '10 个动作连续执行', c: '#22c55e' },
-            { n: '在线准确率', v: '92.6%', d: 'PolarLLM-13B', c: '#0ea5e9' },
+            { n: '在线准确率', v: '92.6%', d: 'CloudLLM-13B', c: '#0ea5e9' },
             { n: '离线推理 P99', v: '680 ms', d: '端侧 NPU 4 TOPS', c: '#f59e0b' },
             { n: '离线准确率', v: '85.4%', d: '离线包 38MB', c: '#a78bfa' }
         ].map(r => '<div style="background:linear-gradient(135deg,#0a1f3a,' + r.c + '40);color:#fff;border-radius:9px;padding:10px;text-align:center"><div style="font-size:10px;color:#7d94aa">' + r.n + '</div><div style="font-size:18px;font-weight:800;color:' + r.c + ';margin-top:3px">' + r.v + '</div><div style="font-size:9.5px;color:#94a3b8;margin-top:2px">' + r.d + '</div></div>').join('')
@@ -5555,7 +5555,7 @@ function initHuman() {
         { n: '① ASR 语音识别', d: 'Whisper-large-v3 · 中文 WER 2.8% · 8k 远场', c: '#22c55e' },
         { n: '② TTS 语音合成', d: 'VITS-2 · 28 声线 · MOS 4.6（行业最高）', c: '#0ea5e9' },
         { n: '③ 3D 数字人', d: 'UE5 MetaHuman · 4K 实时渲染 · 80ms 延迟', c: '#8b5cf6' },
-        { n: '④ LLM 大模型', d: '自研 PolarLLM-13B · 8 行业微调 LoRA', c: '#f59e0b' },
+        { n: '④ LLM 大模型', d: '自研 CloudLLM-13B · 8 行业微调 LoRA', c: '#f59e0b' },
         { n: '⑤ 实时渲染', d: 'WebRTC + GPU 编码 · 720P/30fps · P99 80ms', c: '#dc2626' },
         { n: '⑥ 知识图谱', d: '车辆/电池/政策/服务 4 域 280 万实体', c: '#06b6d4' }
     ].map(r => '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #f1f5f9">'

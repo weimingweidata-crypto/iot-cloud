@@ -1,9 +1,9 @@
 {
-  "name": "polar-iot-cloud-frontend",
+  "name": "cloud-iot-cloud-frontend",
   "private": true,
   "scripts": {
-    "dev:admin": "pnpm --filter @polar/admin-web dev",
-    "dev:app": "pnpm --filter @polar/rider-app dev",
+    "dev:admin": "pnpm --filter @cloud/admin-web dev",
+    "dev:app": "pnpm --filter @cloud/rider-app dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck"
   }

@@ -5,7 +5,7 @@ ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 RUN corepack enable && corepack prepare pnpm@10 --activate
 WORKDIR /app
 COPY frontend/ .
-RUN pnpm install --no-frozen-lockfile && pnpm --filter "@polar/${APP_NAME}" build
+RUN pnpm install --no-frozen-lockfile && pnpm --filter "@cloud/${APP_NAME}" build
 
 FROM nginx:1.27-alpine
 ARG APP_NAME=admin-web

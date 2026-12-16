@@ -1,4 +1,4 @@
-# Feature Specification: Stage 1 (0 → 1) PolarDynamics P0 MVP Closed Loop
+# Feature Specification: Stage 1 (0 → 1) CloudDynamics P0 MVP Closed Loop
 
 **Feature ID**: `001-stage1-p0-mvp`  
 **Status**: Approved  
@@ -49,7 +49,7 @@
 - Triggering upgrade validates `OtaEligibilitySpec` (`signed && soc >= 30 && vehicleIdle && baselineMatch`); failures record structured attribution reasons (`OTA_SOC_BELOW_THRESHOLD`, `OTA_VEHICLE_NOT_IDLE`, etc.).
 
 ## 2. Success Criteria (DoD)
-1. Pure `polar-domain` module compiles with zero Spring/ORM/Web dependencies (enforced by ArchUnit).
+1. Pure `cloud-domain` module compiles with zero Spring/ORM/Web dependencies (enforced by ArchUnit).
 2. Pure domain unit tests pass covering all aggregate invariants, state machines, and extension strategies.
 3. PostgreSQL Flyway migrations + mathematically consistent seed data boot cleanly.
 4. Full-stack `admin-web` (11 P0 modules) + `rider-app` (11 P0 screens) + `IoT Simulator` run against real backend APIs and pass automated E2E smoke + live browser verification.

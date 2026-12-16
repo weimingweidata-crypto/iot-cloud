@@ -61,7 +61,7 @@ star 转化发生在用户点进仓库的 8 秒内，先把这些做完再发任
 - [x] **README 顶部加 Star 引导**（放 badges 下方一行）：
   > 如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持一下，这是持续更新的动力！
 - [x] **开启 Discussions**（Settings → General → Features）：已开启，建议维护 #showcase、#ideas、#help 分类
-- [x] **打 `good first issue` 标签**：已创建 3 个入门任务（`#1` OpenAPI 注解、`#2` `polar-domain` 单测补充、`#3` 英文版部署指南与 FAQ）
+- [x] **打 `good first issue` 标签**：已创建 3 个入门任务（`#1` OpenAPI 注解、`#2` `cloud-domain` 单测补充、`#3` 英文版部署指南与 FAQ）
 - [x] **发一个 Release**（`v1.0.0`）：带 CHANGELOG，README 已加 Release badge；有 release 的仓库看起来"活着"
 - [x] **Gitee 自动镜像工作流已就绪**：[`.github/workflows/sync-gitee.yml`](../.github/workflows/sync-gitee.yml)（在 Gitee 导入 `https://github.com/weimingweidata-crypto/iot-cloud` 后，在 GitHub Secrets 配置 `GITEE_REPO_URL` 与 `GITEE_PRIVATE_KEY` 即可实现每次 `push` 自动双平台同步）
 - [ ] **确认 CI 绿灯**：首页的 CI badge 必须是 passing，红着 CI 没人会 star

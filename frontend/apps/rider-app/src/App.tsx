@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { VehicleItem } from '@polar/shared-api';
+import type { VehicleItem } from '@cloud/shared-api';
 import { riderApi } from './api';
 
 interface RiderProfile {
@@ -37,17 +37,17 @@ const JOURNEY_GROUPS: Array<{ id: string; label: string; ids: string[] }> = [
 
 declare global {
   interface Window {
-    __polarAppScreens?: ScreenMeta[];
-    __polarAppBoot?: (opts?: { initialScreen?: string; locked?: boolean; live?: Record<string, unknown> }) => void;
-    __polarAppUpdateLive?: (patch?: Record<string, unknown>, locked?: boolean) => void;
-    __polarAppGoto?: (id: string, isTab?: boolean, replace?: boolean) => void;
-    __polarAppGoBack?: () => void;
+    __cloudAppScreens?: ScreenMeta[];
+    __cloudAppBoot?: (opts?: { initialScreen?: string; locked?: boolean; live?: Record<string, unknown> }) => void;
+    __cloudAppUpdateLive?: (patch?: Record<string, unknown>, locked?: boolean) => void;
+    __cloudAppGoto?: (id: string, isTab?: boolean, replace?: boolean) => void;
+    __cloudAppGoBack?: () => void;
   }
 }
 
 let appEngineScriptPromise: Promise<void> | null = null;
 function loadAppEngineScript(): Promise<void> {
-  if (window.__polarAppBoot) return Promise.resolve();
+  if (window.__cloudAppBoot) return Promise.resolve();
   if (!appEngineScriptPromise) {
     appEngineScriptPromise = new Promise<void>((resolve, reject) => {
       const script = document.createElement('script');
@@ -99,19 +99,19 @@ export default function App() {
           profile: RiderProfile;
         }>('/api/v1/app/auth/login', { phone: '13800136211', smsCode: '8866' });
         riderApi.setToken(loginRes.accessToken, loginRes.refreshToken ?? null);
-        localStorage.setItem('polar_rider_profile', JSON.stringify(loginRes.profile));
+        localStorage.setItem('cloud_rider_profile', JSON.stringify(loginRes.profile));
       }
       const [p, vList] = await Promise.all([
         riderApi.get<RiderProfile>('/api/v1/app/profile'),
         riderApi.get<VehicleItem[]>('/api/v1/app/vehicles'),
       ]);
       setProfile(p);
-      localStorage.setItem('polar_rider_profile', JSON.stringify(p));
+      localStorage.setItem('cloud_rider_profile', JSON.stringify(p));
       const v0 = vList.find((v) => v.connectionStatus === 'ONLINE') ?? vList[0] ?? null;
       setActiveVehicle(v0);
       setCloudOnline(true);
 
-      window.__polarAppUpdateLive?.(
+      window.__cloudAppUpdateLive?.(
         {
           nickname: p.nickname,
           points: p.pointsBalance,
@@ -189,10 +189,10 @@ export default function App() {
         profile: RiderProfile;
       }>('/api/v1/app/auth/login', { phone, smsCode });
       riderApi.setToken(loginRes.accessToken, loginRes.refreshToken ?? null);
-      localStorage.setItem('polar_rider_profile', JSON.stringify(loginRes.profile));
+      localStorage.setItem('cloud_rider_profile', JSON.stringify(loginRes.profile));
       setProfile(loginRes.profile);
       await syncCloudState(true);
-      window.__polarAppGoto?.('home', true);
+      window.__cloudAppGoto?.('home', true);
       showPhoneToast(`✓ 欢迎回来，${loginRes.profile.nickname}`);
     } catch (err) {
       showPhoneToast(`登录失败：${(err as Error).message}`, true);
@@ -250,16 +250,16 @@ export default function App() {
       }
     };
 
-    window.addEventListener('polar:app:toast', onToast);
-    window.addEventListener('polar:app:screen', onScreen);
-    window.addEventListener('polar:app:action', onAction);
+    window.addEventListener('cloud:app:toast', onToast);
+    window.addEventListener('cloud:app:screen', onScreen);
+    window.addEventListener('cloud:app:action', onAction);
 
     (async () => {
       try {
         await loadAppEngineScript();
         if (cancelled) return;
-        setScreens(window.__polarAppScreens || []);
-        window.__polarAppBoot?.({ initialScreen: 'home' });
+        setScreens(window.__cloudAppScreens || []);
+        window.__cloudAppBoot?.({ initialScreen: 'home' });
         void syncCloudState(true);
       } catch (err) {
         if (!cancelled) {
@@ -270,9 +270,9 @@ export default function App() {
 
     return () => {
       cancelled = true;
-      window.removeEventListener('polar:app:toast', onToast);
-      window.removeEventListener('polar:app:screen', onScreen);
-      window.removeEventListener('polar:app:action', onAction);
+      window.removeEventListener('cloud:app:toast', onToast);
+      window.removeEventListener('cloud:app:screen', onScreen);
+      window.removeEventListener('cloud:app:action', onAction);
     };
   }, []);
 
@@ -293,7 +293,7 @@ export default function App() {
   const jumpToScreen = (id: string) => {
     setShowLauncher(false);
     setLauncherQuery('');
-    window.__polarAppGoto?.(id);
+    window.__cloudAppGoto?.(id);
   };
 
   return (

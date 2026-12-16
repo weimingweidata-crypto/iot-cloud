@@ -11,19 +11,19 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.polardynamics.iot</groupId>
-    <artifactId>polar-iot-cloud-parent</artifactId>
+    <groupId>com.clouddynamics.iot</groupId>
+    <artifactId>cloud-iot-cloud-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>PolarDynamics IoT Cloud Backend</name>
+    <name>CloudDynamics IoT Cloud Backend</name>
 
     <modules>
-        <module>polar-common</module>
-        <module>polar-domain</module>
-        <module>polar-application</module>
-        <module>polar-infrastructure</module>
-        <module>polar-interfaces</module>
-        <module>polar-bootstrap</module>
+        <module>cloud-common</module>
+        <module>cloud-domain</module>
+        <module>cloud-application</module>
+        <module>cloud-infrastructure</module>
+        <module>cloud-interfaces</module>
+        <module>cloud-bootstrap</module>
     </modules>
 
     <properties>
@@ -37,28 +37,28 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.polardynamics.iot</groupId>
-                <artifactId>polar-common</artifactId>
+                <groupId>com.clouddynamics.iot</groupId>
+                <artifactId>cloud-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.polardynamics.iot</groupId>
-                <artifactId>polar-domain</artifactId>
+                <groupId>com.clouddynamics.iot</groupId>
+                <artifactId>cloud-domain</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.polardynamics.iot</groupId>
-                <artifactId>polar-application</artifactId>
+                <groupId>com.clouddynamics.iot</groupId>
+                <artifactId>cloud-application</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.polardynamics.iot</groupId>
-                <artifactId>polar-infrastructure</artifactId>
+                <groupId>com.clouddynamics.iot</groupId>
+                <artifactId>cloud-infrastructure</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.polardynamics.iot</groupId>
-                <artifactId>polar-interfaces</artifactId>
+                <groupId>com.clouddynamics.iot</groupId>
+                <artifactId>cloud-interfaces</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

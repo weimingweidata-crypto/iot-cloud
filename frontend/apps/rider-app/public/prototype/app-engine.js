@@ -1,10 +1,10 @@
 /* =========================================================
- * 物联网行业 PolarDynamics 用户端 APP 原型脚本
+ * 物联网行业 CloudDynamics 用户端 APP 原型脚本
  * ========================================================= */
 'use strict';
 
 function el(id) { return document.getElementById(id); }
-var __polarLive = {
+var __cloudLive = {
     nickname: "峰行天下",
     sn: "YD2026080012345",
     modelName: "极星 V3 Pro 冠航版",
@@ -14,11 +14,11 @@ var __polarLive = {
     points: 4230,
     unread: 3
 };
-function __polarTriggerAction(kind, payload) {
-    window.dispatchEvent(new CustomEvent("polar:app:action", { detail: { kind: kind, payload: payload } }));
+function __cloudTriggerAction(kind, payload) {
+    window.dispatchEvent(new CustomEvent("cloud:app:action", { detail: { kind: kind, payload: payload } }));
 }
 function pToast(msg) {
-    window.dispatchEvent(new CustomEvent("polar:app:toast", { detail: msg }));
+    window.dispatchEvent(new CustomEvent("cloud:app:toast", { detail: msg }));
 }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
@@ -89,7 +89,7 @@ function navbar(title, showBack) {
     return '<div style="height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:' + bg + ';backdrop-filter:blur(10px);border-bottom:1px solid ' + bd + ';position:sticky;top:0;z-index:12">' +
         (allowBack ? '<div onclick="goBack()" title="返回" style="font-size:24px;color:' + fg + ';cursor:pointer;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px">‹</div>' : '<div style="width:34px"></div>') +
         '<div style="font-size:16px;font-weight:700;color:' + fg + ';flex:1;text-align:center">' + title + '</div>' +
-        '<div onclick="__polarTriggerAction(\'OPEN_LAUNCHER\')" title="全部 50 项功能" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;color:' + (dark ? '#94a3b8' : '#475569') + ';cursor:pointer;border-radius:10px">⋯</div></div>';
+        '<div onclick="__cloudTriggerAction(\'OPEN_LAUNCHER\')" title="全部 50 项功能" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;color:' + (dark ? '#94a3b8' : '#475569') + ';cursor:pointer;border-radius:10px">⋯</div></div>';
 }
 function tabbar(active) {
     var items = [
@@ -99,7 +99,7 @@ function tabbar(active) {
         { id: 'service', cap: '服务', icon: '🛠' },
         { id: 'me', cap: '我的', icon: '👤' }
     ];
-    return '<div class="polar-sticky-tabbar" style="position:sticky;bottom:0;left:0;right:0;height:64px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid #e2e8f0;display:flex;align-items:flex-start;padding-top:7px;z-index:20;margin-top:8px">' +
+    return '<div class="cloud-sticky-tabbar" style="position:sticky;bottom:0;left:0;right:0;height:64px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid #e2e8f0;display:flex;align-items:flex-start;padding-top:7px;z-index:20;margin-top:8px">' +
         items.map(function (it) {
             var on = it.id === active;
             return '<div onclick="gotoScr(\'' + it.id + '\',true)" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer"><div style="font-size:20px">' + it.icon + '</div><div style="font-size:9.5px;font-weight:' + (on ? '700' : '500') + ';color:' + (on ? '#2563eb' : '#94a3b8') + '">' + it.cap + '</div></div>';
@@ -116,11 +116,11 @@ function scrLogin() {
         '<div style="font-size:13px;color:#9db4c8;margin-top:8px">让每一次骑行更智能、更安心</div>' +
         '<div style="margin-top:52px">' +
         '<div style="display:flex;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;gap:10px">' +
-        '<span style="font-size:14px;color:#cfe0ee">+86</span><input placeholder="请输入手机号" style="flex:1;background:none;border:none;outline:none;color:#fff;font-size:15px" id="polarLoginPhone" value="13800136211"></div>' +
+        '<span style="font-size:14px;color:#cfe0ee">+86</span><input placeholder="请输入手机号" style="flex:1;background:none;border:none;outline:none;color:#fff;font-size:15px" id="cloudLoginPhone" value="13800136211"></div>' +
         '<div style="display:flex;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;gap:10px;margin-top:14px">' +
-        '<input placeholder="短信验证码" style="flex:1;background:none;border:none;outline:none;color:#fff;font-size:15px" id="polarLoginCode" value="8866">' +
+        '<input placeholder="短信验证码" style="flex:1;background:none;border:none;outline:none;color:#fff;font-size:15px" id="cloudLoginCode" value="8866">' +
         '<span style="font-size:12px;color:#4fd6a5;border-left:1px solid rgba(255,255,255,.2);padding-left:12px">重新获取 58s</span></div>' +
-        '<div class="a-btn" style="margin-top:26px" onclick="__polarTriggerAction(\'LOGIN\',{phone:el(\'polarLoginPhone\')?el(\'polarLoginPhone\').value:\'13800136211\',code:el(\'polarLoginCode\')?el(\'polarLoginCode\').value:\'8866\'})">登 录 / 注 册</div>' +
+        '<div class="a-btn" style="margin-top:26px" onclick="__cloudTriggerAction(\'LOGIN\',{phone:el(\'cloudLoginPhone\')?el(\'cloudLoginPhone\').value:\'13800136211\',code:el(\'cloudLoginCode\')?el(\'cloudLoginCode\').value:\'8866\'})">登 录 / 注 册</div>' +
         '<div style="display:flex;gap:34px;justify-content:center;margin-top:34px">' +
         '<div style="text-align:center"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfe0ee" stroke-width="1.8"><path d="M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0M12 4c4 0 7 2 8 4-1 2-4 4-8 4s-7-2-8-4c1-2 4-4 8-4"/></svg></div><span style="font-size:10.5px;color:#9db4c8;display:block;margin-top:6px">Apple 登录</span></div>' +
         '<div style="text-align:center"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfe0ee" stroke-width="1.8"><path d="M12 3v18M8 7c0-2 8-2 8 0s-8 2-8 4 8 2 8 4-8 2-8 0"/></svg></div><span style="font-size:10.5px;color:#9db4c8;display:block;margin-top:6px">微信登录</span></div></div>' +
@@ -153,16 +153,16 @@ function scrHome() {
     return '<div class="scr">' + sbar() +
         /* 顶栏 */
         '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px">' +
-        '<div><div style="font-size:17px;font-weight:700;color:var(--ink)">早上好，' + esc(__polarLive.nickname) + '</div><div style="font-size:11.5px;color:var(--faint);margin-top:2px">上海 · 多云 26℃ · 适宜骑行</div></div>' +
-        '<div style="display:flex;gap:8px;align-items:center"><div title="全部 50 项功能" style="height:34px;padding:0 10px;border-radius:11px;background:#0c1626;color:#7dd8b5;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.15)" onclick="__polarTriggerAction(\'OPEN_LAUNCHER\')">⊞ 全部</div><div style="width:34px;height:34px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.05)" onclick="gotoScr(\'security\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.9"><path d="M12 3 5 6v5c0 5 3.5 8 7 10 3.5-2 7-5 7-10V6zM9.5 12l2 2 3.5-4"/></svg></div>' +
+        '<div><div style="font-size:17px;font-weight:700;color:var(--ink)">早上好，' + esc(__cloudLive.nickname) + '</div><div style="font-size:11.5px;color:var(--faint);margin-top:2px">上海 · 多云 26℃ · 适宜骑行</div></div>' +
+        '<div style="display:flex;gap:8px;align-items:center"><div title="全部 50 项功能" style="height:34px;padding:0 10px;border-radius:11px;background:#0c1626;color:#7dd8b5;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.15)" onclick="__cloudTriggerAction(\'OPEN_LAUNCHER\')">⊞ 全部</div><div style="width:34px;height:34px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.05)" onclick="gotoScr(\'security\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.9"><path d="M12 3 5 6v5c0 5 3.5 8 7 10 3.5-2 7-5 7-10V6zM9.5 12l2 2 3.5-4"/></svg></div>' +
         '<div style="width:34px;height:34px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 1px 4px rgba(15,23,42,.05)" onclick="gotoScr(\'message\',true)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#ef4444;border:1.5px solid #fff"></span></div></div></div>' +
         /* Hero 车辆状态（创新 #1 软硬解耦 + #3 BaaS 状态条） */
         '<div class="hero">' +
         '<div class="vh"><div><div class="nm">极星 V3 Pro 冠航版</div><div class="st"><span style="width:7px;height:7px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 0 3px rgba(79,214,165,.2)"></span>' + (vehLocked ? '已上锁 · 哨兵守护中' : '已解锁 · 准备骑行') + '</div></div>' +
         '<div style="font-size:10px;color:#7dd8b5;border:1px solid rgba(79,214,165,.4);padding:3px 9px;border-radius:999px;cursor:pointer" onclick="gotoScr(\'health\')">车况 98 分</div></div>' +
         '<div class="bat">' +
-        '<div class="battery-ring" style="background:conic-gradient(#00c48c 0 ' + __polarLive.soc + '%, rgba(255,255,255,.1) ' + __polarLive.soc + '% 100%)"><div class="in"><b>' + __polarLive.soc + '</b><span>%</span></div></div>' +
-        '<div class="km"><div><b>' + __polarLive.rangeKm + ' km</b><span>预计可续航</span></div><div style="margin-top:10px"><b>12.4 km</b><span>今日已骑行</span></div></div>' +
+        '<div class="battery-ring" style="background:conic-gradient(#00c48c 0 ' + __cloudLive.soc + '%, rgba(255,255,255,.1) ' + __cloudLive.soc + '% 100%)"><div class="in"><b>' + __cloudLive.soc + '</b><span>%</span></div></div>' +
+        '<div class="km"><div><b>' + __cloudLive.rangeKm + ' km</b><span>预计可续航</span></div><div style="margin-top:10px"><b>12.4 km</b><span>今日已骑行</span></div></div>' +
         '<div style="margin-left:auto;text-align:right"><div style="font-size:10.5px;color:#8aa0b8">上次充电</div><div style="font-size:12.5px;font-weight:600;margin-top:2px">昨天 22:40</div>' +
         '<div style="font-size:10.5px;color:#8aa0b8;margin-top:10px">充电方式</div><div style="font-size:12.5px;font-weight:600;margin-top:2px">家用慢充</div></div></div>' +
         '<div class="loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4fd6a5" stroke-width="2"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>上海市闵行区 · 莘庄商务区地下车库 B2 · 定位更新于 3 分钟前<span style="margin-left:auto;color:#7dd8b5;font-size:11px;cursor:pointer" onclick="gotoScr(\'report\')">寻车 →</span></div>' +
@@ -173,10 +173,10 @@ function scrHome() {
         '<span style="font-size:10px;color:#10b981;font-weight:700">详情 ›</span></div></div>' +
         /* 快捷控制 */
         '<div class="quick">' +
-        qBtn('#e6f7f1', '#00a870', '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', '解锁', "vehLocked=false;renderScreen('home');__polarTriggerAction('CMD','UNLOCK')") +
-        qBtn('#eef4ff', '#2563eb', '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.9-.8"/>', '上锁', "vehLocked=true;renderScreen('home');__polarTriggerAction('CMD','LOCK')") +
-        qBtn('#fff7e8', '#d97706', '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.6 5.4a9 9 0 0 1 0 13.2"/>', '寻车鸣笛', "__polarTriggerAction('CMD','HONK_FIND')") +
-        qBtn('#f3f0ff', '#7c3aed', '<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M3 12h18"/>', '座桶', "__polarTriggerAction('CMD','OPEN_SEAT')") +
+        qBtn('#e6f7f1', '#00a870', '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', '解锁', "vehLocked=false;renderScreen('home');__cloudTriggerAction('CMD','UNLOCK')") +
+        qBtn('#eef4ff', '#2563eb', '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.9-.8"/>', '上锁', "vehLocked=true;renderScreen('home');__cloudTriggerAction('CMD','LOCK')") +
+        qBtn('#fff7e8', '#d97706', '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.6 5.4a9 9 0 0 1 0 13.2"/>', '寻车鸣笛', "__cloudTriggerAction('CMD','HONK_FIND')") +
+        qBtn('#f3f0ff', '#7c3aed', '<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M3 12h18"/>', '座桶', "__cloudTriggerAction('CMD','OPEN_SEAT')") +
         '</div>' +
         /* ===== 六大创新升级为 11 大新基建 · 创新中心（差异化深化） ===== */
         '<div style="margin:4px 12px 12px">' +
@@ -296,7 +296,7 @@ function scrControl() {
         '<div class="ctrl-grid">' +
         ctrlI('#f59e0b', '<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M3 12h18"/>', '开座桶', "pToast('座桶已开启 · 10 秒后自动上锁')") +
         ctrlI('#38bdf8', '<path d="M12 3v2M4.9 5.9l1.4 1.4M3 12h2M19 12h2M17.7 7.3l1.4-1.4M8 13a4 4 0 0 1 8 0l1.8 4H6.2z"/>', '大灯', "pToast('大灯已开启 · 自动模式')") +
-        ctrlI('#4fd6a5', '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/>', '鸣笛寻车', "__polarTriggerAction('CMD','HONK_FIND')") +
+        ctrlI('#4fd6a5', '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/>', '鸣笛寻车', "__cloudTriggerAction('CMD','HONK_FIND')") +
         ctrlI('#a78bfa', '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1"/>', '感应解锁', "pToast('Pegasus 感应解锁：靠近 1.5m 自动解锁已开启')") +
         ctrlI('#f472b6', '<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M17 8h5M17 11.5h5"/>', '分享钥匙', "gotoScr('keyshare')") +
         ctrlI('#94a3b8', '<path d="M12 3 5 6v5c0 5 3.5 8 7 10 3.5-2 7-5 7-10V6zM9.5 12l2 2 3.5-4"/>', '防盗设置', "gotoScr('security')") +
@@ -305,7 +305,7 @@ function scrControl() {
         /* ===== 工业级：能源 + MaaS 双入口（首页差异化功能） ===== */
         '<div style="margin:18px 12px 0;background:linear-gradient(135deg,#0a1f3a,#0d5b46);border-radius:14px;padding:13px 14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-15px;right:-15px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
-        '<div style="display:flex;align-items:center;gap:5px;margin-bottom:6px"><span style="width:5px;height:5px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 4px #4fd6a5"></span><span style="font-size:10px;color:#7dd8b5;letter-spacing:1px">POLAR · 工业级双引擎</span></div>' +
+        '<div style="display:flex;align-items:center;gap:5px;margin-bottom:6px"><span style="width:5px;height:5px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 4px #4fd6a5"></span><span style="font-size:10px;color:#7dd8b5;letter-spacing:1px">CLOUD · 工业级双引擎</span></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
         '<div style="background:rgba(79,214,165,.12);border:1px solid rgba(79,214,165,.3);border-radius:9px;padding:8px 9px" onclick="pToast(\'V2G 远程调度：晚 18:00-22:00 自动放电，单次收益 ¥0.6\')">' +
         '<div style="display:flex;align-items:center;gap:4px;margin-bottom:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4fd6a5" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><b style="font-size:11px;color:#4fd6a5">V2G 远程放电</b></div>' +
@@ -327,7 +327,7 @@ function ctrlI(color, icon, label, fn) {
 }
 function toggleLock() {
     vehLocked = !vehLocked;
-    __polarTriggerAction('CMD', vehLocked ? 'LOCK' : 'UNLOCK');
+    __cloudTriggerAction('CMD', vehLocked ? 'LOCK' : 'UNLOCK');
     pToast(vehLocked ? '车辆已上锁 · 哨兵模式开启' : '车辆已解锁 · 请安全骑行');
     gotoScr('control', false, true);
 }
@@ -416,7 +416,7 @@ function scrService() {
         '<div class="svc-grid">' +
         svc('#e6f7f1', '#00a870', '<path d="M4 10 6 4h12l2 6M4 10h16v3H4zM6 13v7h12v-7"/>', '附近门店', "pToast('附近 5 家门店 · 最近 1.2km')") +
         svc('#eef4ff', '#2563eb', '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/>', '换电柜', "pToast('附近 3 台换电柜 · 满电电池 17 块')") +
-        svc('#fff7e8', '#d97706', '<path d="M14.5 6.5a4.5 4.5 0 0 0-6 5.6L3 17.6 6.4 21l5.5-5.5a4.5 4.5 0 0 0 5.6-6L14 13l-3-3z"/>', '一键报修', "__polarTriggerAction('OPEN_REPAIR')") +
+        svc('#fff7e8', '#d97706', '<path d="M14.5 6.5a4.5 4.5 0 0 0-6 5.6L3 17.6 6.4 21l5.5-5.5a4.5 4.5 0 0 0 5.6-6L14 13l-3-3z"/>', '一键报修', "__cloudTriggerAction('OPEN_REPAIR')") +
         svc('#f3f0ff', '#7c3aed', '<path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5M12 11a1 1 0 0 1 1 1M5 12a7 7 0 0 1 7-7"/>', '预约保养', "pToast('预约保养：选择门店与时间')") +
         svc('#fee2e2', '#dc2626', '<path d="M12 3 5 6v5c0 5 3.5 8 7 10 3.5-2 7-5 7-10V6zM12 9v4M12 16h.01"/>', '道路救援', "pToast('道路救援 400-880-1234 · 免费拖至最近门店')") +
         svc('#e0f2fe', '#0284c7', '<path d="M8.5 14.5A5 5 0 0 1 8.5 4h7l-2 2 2 2h-7a3 3 0 0 0 0 6zM3 9v3a5 5 0 0 0 5 5h2l2-2"/>', '以旧换新', "pToast('旧车估价最高抵 1200 元')") +
@@ -451,7 +451,7 @@ function scrMe() {
         /* ===== 工业级：我的资产 + 碳账户 + 订阅（首页差异化功能） ===== */
         '<div style="margin:12px 12px 0;background:linear-gradient(135deg,#0a1f3a,#0d5b46);border-radius:14px;padding:13px 14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-18px;right:-18px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
-        '<div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><span style="width:5px;height:5px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 4px #4fd6a5"></span><span style="font-size:10px;color:#7dd8b5;letter-spacing:1px">POLAR · 我的工业级资产</span><span style="margin-left:auto;font-size:9.5px;background:rgba(79,214,165,.18);color:#4fd6a5;padding:2px 7px;border-radius:999px">3 项服务</span></div>' +
+        '<div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><span style="width:5px;height:5px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 4px #4fd6a5"></span><span style="font-size:10px;color:#7dd8b5;letter-spacing:1px">CLOUD · 我的工业级资产</span><span style="margin-left:auto;font-size:9.5px;background:rgba(79,214,165,.18);color:#4fd6a5;padding:2px 7px;border-radius:999px">3 项服务</span></div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:24px;letter-spacing:-.3px">¥<span style="font-size:28px">16,425</span></b><span style="font-size:10.5px;color:#7dd8b5">综合资产价值</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px">' +
         '<div style="background:rgba(255,255,255,.06);border:1px solid rgba(79,214,165,.18);border-radius:8px;padding:7px 5px;text-align:center"><div style="font-size:9px;color:#7d94aa">电池资产</div><div style="font-size:11.5px;font-weight:800;color:#4fd6a5;margin-top:2px">¥8,420</div></div>' +
@@ -613,7 +613,7 @@ function scrPlan() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
         '<div style="position:absolute;bottom:-50px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.25),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#7dd8b5;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span>POLAR MAAS · 工业级出行即服务平台' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span>CLOUD MAAS · 工业级出行即服务平台' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:8px">' +
         '<b style="font-size:28px;letter-spacing:-.5px">智能出行编排</b>' +
@@ -829,7 +829,7 @@ function scrBattery() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
         '<div style="position:absolute;bottom:-50px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.18),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#7dd8b5;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span>POLAR ENERGY · 工业级能源运营平台' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span>CLOUD ENERGY · 工业级能源运营平台' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:8px">' +
         '<b style="font-size:30px;letter-spacing:-.5px">¥<span style="font-size:38px">1,286</span>.40</b>' +
@@ -1026,7 +1026,7 @@ function scrCarbon() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.4),transparent 70%)"></div>' +
         '<div style="position:absolute;bottom:-50px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.18),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#7dd8b5;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span>POLAR CARBON · 工业级双碳账户' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span>CLOUD CARBON · 工业级双碳账户' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:8px">' +
         '<b style="font-size:32px;letter-spacing:-.5px">¥<span style="font-size:38px">1,286</span>.40</b>' +
@@ -1082,7 +1082,7 @@ function scrFactory() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#dc2626;box-shadow:0 0 6px #dc2626"></span>' +
-        '<span style="font-size:10.5px;color:#a5b4fc;letter-spacing:1px">POLAR FACTORY · 你的车在产线</span>' +
+        '<span style="font-size:10.5px;color:#a5b4fc;letter-spacing:1px">CLOUD FACTORY · 你的车在产线</span>' +
         '</div>' +
         '<div style="font-size:13px;font-weight:700;margin-top:4px">V3 Pro 星空灰 · 正在总装</div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">' +
@@ -1135,7 +1135,7 @@ function scrDev() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.4),transparent 70%)"></div>' +
         '<div style="position:absolute;bottom:-50px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.18),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#c4b5fd;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 6px #a78bfa"></span>POLAR DEVELOPER · L4 金牌开发者' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 6px #a78bfa"></span>CLOUD DEVELOPER · L4 金牌开发者' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:8px">' +
         '<b style="font-size:30px;letter-spacing:-.5px">¥<span style="font-size:38px">486</span>K</b>' +
@@ -1194,7 +1194,7 @@ function scrTwin() {
         /* === 工业级顶部：3D 数字孪生入口 === */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#0d5b46 100%);border-radius:18px;padding:14px;color:#fff;position:relative;overflow:hidden;min-height:280px">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(79,214,165,.4),transparent 70%)"></div>' +
-        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span><span style="font-size:10.5px;color:#7dd8b5;letter-spacing:1px">POLAR · 整车 E/E 数字孪生</span></div>' +
+        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span><span style="font-size:10.5px;color:#7dd8b5;letter-spacing:1px">CLOUD · 整车 E/E 数字孪生</span></div>' +
         /* SVG 整车图（简化版） */
         '<svg viewBox="0 0 360 200" width="100%" height="160" style="display:block;margin:6px 0">' +
         '<defs><linearGradient id="twinBody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".4"/><stop offset="1" stop-color="#0ea5e9" stop-opacity=".05"/></linearGradient></defs>' +
@@ -1254,7 +1254,7 @@ function scrInsurance() {
         /* 顶部：保费与驾驶 DNA */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#16a34a 100%);border-radius:18px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.4),transparent 70%)"></div>' +
-        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span><span style="font-size:10.5px;color:#7dd8b5;letter-spacing:1px">POLAR × 平安 UBI · 智驾保</span></div>' +
+        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:6px;height:6px;border-radius:50%;background:#4fd6a5;box-shadow:0 0 6px #4fd6a5"></span><span style="font-size:10.5px;color:#7dd8b5;letter-spacing:1px">CLOUD × 平安 UBI · 智驾保</span></div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">¥<span style="font-size:38px">128</span></b><span style="font-size:11px;color:#7dd8b5">/月 · 已比传统车险省 ¥86</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">' +
         '<div style="background:rgba(255,255,255,.06);border:1px solid rgba(79,214,165,.18);border-radius:9px;padding:8px 6px;text-align:center"><div style="font-size:9px;color:#7d94aa">驾驶 DNA</div><div style="font-size:14px;font-weight:800;color:#4fd6a5;margin-top:2px">88.6</div></div>' +
@@ -1321,7 +1321,7 @@ function scrOta() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#3b82f6;box-shadow:0 0 6px #3b82f6"></span>' +
-        '<span style="font-size:10.5px;color:#93c5fd;letter-spacing:1px">POLAR FOTA · v2.8.0 待升级</span>' +
+        '<span style="font-size:10.5px;color:#93c5fd;letter-spacing:1px">CLOUD FOTA · v2.8.0 待升级</span>' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">v2.8.0</b><span style="font-size:11px;color:#93c5fd">发布日期 2026-08-20 · 8.6 MB 差分包</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">' +
@@ -1396,7 +1396,7 @@ function scrHelmet() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e"></span>' +
-        '<span style="font-size:10.5px;color:#fecaca;letter-spacing:1px">已连接 · POLAR H1 Pro 智能头盔</span>' +
+        '<span style="font-size:10.5px;color:#fecaca;letter-spacing:1px">已连接 · CLOUD H1 Pro 智能头盔</span>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:14px;margin-top:8px">' +
         /* SVG 头盔图标 */
@@ -1473,7 +1473,7 @@ function scrFleet() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#6366f1;box-shadow:0 0 6px #6366f1"></span>' +
-        '<span style="font-size:10.5px;color:#c7d2fe;letter-spacing:1px">POLAR FLEET · 上海美团直营车队</span>' +
+        '<span style="font-size:10.5px;color:#c7d2fe;letter-spacing:1px">CLOUD FLEET · 上海美团直营车队</span>' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">186</b><span style="font-size:11px;color:#c7d2fe">辆在线 · 4,286 家企业</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">' +
@@ -1544,7 +1544,7 @@ function scrCustom() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 6px #a78bfa"></span>' +
-        '<span style="font-size:10.5px;color:#ddd6fe;letter-spacing:1px">POLAR C2M · 你的 V3 Pro · 限量 #086/200</span>' +
+        '<span style="font-size:10.5px;color:#ddd6fe;letter-spacing:1px">CLOUD C2M · 你的 V3 Pro · 限量 #086/200</span>' +
         '</div>' +
         /* 简化的车辆 3D 视图 */
         '<svg viewBox="0 0 320 120" width="100%" height="120">' +
@@ -1554,7 +1554,7 @@ function scrCustom() {
         '<circle cx="248" cy="100" r="14" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="248" cy="100" r="6" fill="#0c1626"/>' +
         '<rect x="170" y="56" width="30" height="14" rx="3" fill="#0c1626" stroke="#fbbf24" stroke-width="1"/>' +
         '<text x="185" y="66" font-size="7" fill="#fbbf24" text-anchor="middle" font-weight="700">#086</text>' +
-        '<text x="120" y="80" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">POLAR V3 Pro</text>' +
+        '<text x="120" y="80" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">CLOUD V3 Pro</text>' +
         '</svg>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">' +
         '<div style="background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.18);border-radius:9px;padding:8px 6px;text-align:center"><div style="font-size:9px;color:#ddd6fe">定 制 项</div><div style="font-size:14px;font-weight:800;color:#a78bfa;margin-top:2px">8 处</div></div>' +
@@ -1737,7 +1737,7 @@ function scrCockpit() {
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">' +
         '<span style="width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee"></span>' +
-        '<span style="font-size:10.5px;color:#67e8f9;letter-spacing:1px">POLAR OS · 高通 8155 · 12GB+128GB</span>' +
+        '<span style="font-size:10.5px;color:#67e8f9;letter-spacing:1px">CLOUD OS · 高通 8155 · 12GB+128GB</span>' +
         '</div>' +
         /* 仪表盘 */
         '<div style="display:flex;justify-content:space-between;align-items:center">' +
@@ -1873,7 +1873,7 @@ function scrScenes() {
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#4338ca 100%);border-radius:18px;padding:15px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#c7d2fe;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 6px #a78bfa"></span>POLAR SCENE · 工业级自动化引擎' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 6px #a78bfa"></span>CLOUD SCENE · 工业级自动化引擎' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">12</b>' +
         '<span style="font-size:11px;color:#c7d2fe">个运行中场景 · 累计执行 <b style="color:#a5f3fc">1,286</b> 次</span></div>' +
@@ -1947,7 +1947,7 @@ function scrFamilyPro() {
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0c4a6e 0%,#0a1f3a 100%);border-radius:18px;padding:15px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#bae6fd;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#0ea5e9;box-shadow:0 0 6px #0ea5e9"></span>POLAR FAMILY · 工业级家庭协同' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#0ea5e9;box-shadow:0 0 6px #0ea5e9"></span>CLOUD FAMILY · 工业级家庭协同' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">4</b>' +
         '<span style="font-size:11px;color:#bae6fd">位家庭成员 · 共享 <b style="color:#a5f3fc">2</b> 辆车</span></div>' +
@@ -2027,7 +2027,7 @@ function scrAcademyPro() {
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#dc2626 100%);border-radius:18px;padding:15px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#fecaca;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 6px #fbbf24"></span>POLAR ACADEMY · 让骑行更安全' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 6px #fbbf24"></span>CLOUD ACADEMY · 让骑行更安全' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">92.6</b>' +
         '<span style="font-size:11px;color:#fecaca">安全分 · 已超 <b style="color:#fef3c7">86%</b> 骑友 · 获 3 张证书</span></div>' +
@@ -2094,7 +2094,7 @@ function scrAIHelper() {
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#0c4a6e 100%);border-radius:18px;padding:15px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#bae6fd;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee"></span>POLAR AI HELPER · 7×24 不打烊' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee"></span>CLOUD AI HELPER · 7×24 不打烊' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;letter-spacing:-.5px">92<span style="font-size:18px;color:#a5f3fc">%</span></b>' +
         '<span style="font-size:11px;color:#bae6fd">一次性解决率 · 平均响应 <b style="color:#a5f3fc">8s</b></span></div>' +
@@ -2191,7 +2191,7 @@ function scrCreditWallet() {
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#1e3a8a 100%);border-radius:18px;padding:15px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.4),transparent 70%)"></div>' +
         '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#c7d2fe;letter-spacing:1px;margin-bottom:6px">' +
-        '<span style="width:6px;height:6px;border-radius:50%;background:#a5b4fc;box-shadow:0 0 6px #a5b4fc"></span>POLAR CREDIT · 出行即金融' +
+        '<span style="width:6px;height:6px;border-radius:50%;background:#a5b4fc;box-shadow:0 0 6px #a5b4fc"></span>CLOUD CREDIT · 出行即金融' +
         '</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:34px;letter-spacing:-.5px">782</b><span style="font-size:11px;color:#c7d2fe">信用分 · 优秀 · 超越 96% 骑友</span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">' +
@@ -2267,7 +2267,7 @@ function scrKyc() {
     return '<div class="scr">' + sbar() + navbar('实名认证', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#1e3a8a 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;color:#7dd8b5;letter-spacing:1px">POLAR KYC · 银联级实名核验</div>' +
+        '<div style="font-size:10.5px;color:#7dd8b5;letter-spacing:1px">CLOUD KYC · 银联级实名核验</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">3 步完成 · 60 秒激活金融权益</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px">' +
         '<div style="background:rgba(34,197,94,.25);border:1px solid #22c55e;border-radius:8px;padding:6px;text-align:center"><div style="font-size:9.5px;color:#86efac">① 已完成</div><div style="font-size:11.5px;font-weight:700;margin-top:2px">手机三要素</div></div>' +
@@ -2342,7 +2342,7 @@ function scrKeyshare() {
     return '<div class="scr">' + sbar() + navbar('数字钥匙', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#16a34a 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">POLAR KEY · CCC 3.0 数字车钥匙</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">CLOUD KEY · CCC 3.0 数字车钥匙</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">1 车 5 钥匙 · 5 种模态</div>' +
         '<div style="display:flex;gap:5px;margin-top:10px;font-size:10.5px">' +
         ['📡UWB', '🔵BLE5.3', '📲NFC', '⌚手表', '🤳人脸'].map(s =>
@@ -2390,7 +2390,7 @@ function scrCharge() {
     return '<div class="scr">' + sbar() + navbar('充电网络', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#1e3a8a 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">POLAR CHARGE · 光储充换一体</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">CLOUD CHARGE · 光储充换一体</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">附近 1.2km · 6 站点</div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">' +
         '<div style="background:rgba(255,255,255,.08);border-radius:8px;padding:6px;text-align:center"><div style="font-size:9.5px;opacity:.7">总桩数</div><div style="font-size:13px;font-weight:800;margin-top:2px">12,486</div></div>' +
@@ -2441,7 +2441,7 @@ function scrPrivacy() {
     return '<div class="scr">' + sbar() + navbar('数据隐私中心', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#0c4a6e 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#86efac">POLAR PRIVACY · 端到端加密</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#86efac">CLOUD PRIVACY · 端到端加密</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">您的数据 · 您做主</div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">' +
         '<div style="background:rgba(255,255,255,.08);border-radius:8px;padding:6px;text-align:center"><div style="font-size:9.5px;opacity:.7">已收集</div><div style="font-size:13px;font-weight:800;margin-top:2px">28 项</div></div>' +
@@ -2489,7 +2489,7 @@ function scrGlobal() {
     return '<div class="scr">' + sbar() + navbar('Global · 海外版', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#dc2626 0%,#0ea5e9 50%,#f59e0b 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;opacity:.9">POLAR GLOBAL · 28 国服务网络</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;opacity:.9">CLOUD GLOBAL · 28 国服务网络</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">EU · SEA · LATAM</div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">' +
         '<div style="background:rgba(0,0,0,.2);border-radius:8px;padding:6px;text-align:center"><div style="font-size:9.5px;opacity:.7">服务国家</div><div style="font-size:13px;font-weight:800;margin-top:2px">28</div></div>' +
@@ -2540,7 +2540,7 @@ function scrAdas() {
     return '<div class="scr">' + sbar() + navbar('极星智驾 L2+', true) +
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a 0%,#06b6d4 100%);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-26px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#67e8f9">POLAR PILOT · 智驾 L2+</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#67e8f9">CLOUD PILOT · 智驾 L2+</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">智驾里程 · 2,486 km</div>' +
         '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px">' +
         '<div style="background:rgba(255,255,255,.08);border-radius:8px;padding:5px;text-align:center"><div style="font-size:9px;opacity:.7">ACC</div><div style="font-size:11.5px;font-weight:800;margin-top:2px;color:#4fd6a5">就绪</div></div>' +
@@ -2669,7 +2669,7 @@ function scrDiag() {
         /* 总分卡 */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a,#1e3a8a);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">POLAR DIAG · 工厂级整车诊断</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">CLOUD DIAG · 工厂级整车诊断</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px;margin-top:6px">' +
         '<div style="font-size:32px;font-weight:800;line-height:1">92</div>' +
         '<div style="font-size:14px;font-weight:700">/100</div>' +
@@ -2721,7 +2721,7 @@ function scrCross() {
         /* 头部 */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a,#16a34a);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.5),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">POLAR X-BRIDGE · 行业首创</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">CLOUD X-BRIDGE · 行业首创</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">4 大品牌互联互通</div>' +
         '<div style="font-size:10.5px;opacity:.7;margin-top:4px">雅迪 · 艾玛 · 9号 · 台铃 一个 App 控 4 品牌车机</div></div>' +
         /* 4 品牌状态 */
@@ -2840,7 +2840,7 @@ function scrNvh() {
         /* 总分卡 */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a,#1e3a8a);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.4),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">POLAR NVH · 工厂级静音调校</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">CLOUD NVH · 工厂级静音调校</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px;margin-top:6px">' +
         '<div style="font-size:32px;font-weight:800;line-height:1">58</div>' +
         '<div style="font-size:14px;font-weight:700">dB(A)</div>' +
@@ -2894,7 +2894,7 @@ function scrClimate() {
         /* 总分卡 */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#0a1f3a,#16a34a);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.5),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">POLAR CLIMATE · 极端气候全场景</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#7dd8b5">CLOUD CLIMATE · 极端气候全场景</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px;margin-top:6px">' +
         '<div style="font-size:30px;font-weight:800;line-height:1">-30~55℃</div></div>' +
         '<div style="font-size:10.5px;opacity:.7;margin-top:4px">IPX7 防水 · 1 米水深 30 分钟无故障</div></div>' +
@@ -3007,7 +3007,7 @@ function scrLca() {
         /* 总分卡 */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#064e3b,#10b981);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#a7f3d0">POLAR LCA · 全生命周期碳账户</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#a7f3d0">CLOUD LCA · 全生命周期碳账户</div>' +
         '<div style="display:flex;align-items:baseline;gap:6px;margin-top:6px">' +
         '<div style="font-size:30px;font-weight:800;line-height:1">-186</div>' +
         '<div style="font-size:13px;font-weight:700">kg CO₂e</div></div>' +
@@ -3059,7 +3059,7 @@ function scrFamilyGuard() {
         /* 头部 */
         '<div style="margin:4px 12px 12px;background:linear-gradient(135deg,#7c2d12,#f59e0b);border-radius:16px;padding:14px;color:#fff;position:relative;overflow:hidden">' +
         '<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%)"></div>' +
-        '<div style="font-size:10.5px;letter-spacing:1px;color:#fde68a">POLAR FAMILY · 亲情守护</div>' +
+        '<div style="font-size:10.5px;letter-spacing:1px;color:#fde68a">CLOUD FAMILY · 亲情守护</div>' +
         '<div style="font-size:18px;font-weight:800;margin-top:3px">一车 · 全家共享</div>' +
         '<div style="font-size:10.5px;opacity:.7;margin-top:4px">老人 · 小孩 · 家人 三模式智能识别</div></div>' +
         /* 3 大模式 */
@@ -3180,7 +3180,7 @@ function renderScreen(id) {
     el('phoneScreen').insertBefore(div.firstElementChild, el('pToast'));
     curScr = id;
     document.querySelectorAll('.sn-item').forEach(n => n.classList.toggle('on', n.dataset.id === id));
-    window.dispatchEvent(new CustomEvent('polar:app:screen', { detail: { id: id, cap: def.cap, sub: def.sub } }));
+    window.dispatchEvent(new CustomEvent('cloud:app:screen', { detail: { id: id, cap: def.cap, sub: def.sub } }));
 }
 function gotoScr(id, isTab, replace) {
     if (!replace) { histStack.push(curScr); }
@@ -3357,19 +3357,19 @@ function renderGallery() {
     });
     el('gallery').innerHTML = h;
 }
-window.__polarAppScreens = SCREENS.map(function (s) { return { id: s.id, cap: s.cap, sub: s.sub }; });
-window.__polarAppBoot = function (opts) {
+window.__cloudAppScreens = SCREENS.map(function (s) { return { id: s.id, cap: s.cap, sub: s.sub }; });
+window.__cloudAppBoot = function (opts) {
     opts = opts || {};
-    if (opts.live) Object.assign(__polarLive, opts.live);
+    if (opts.live) Object.assign(__cloudLive, opts.live);
     if (typeof opts.locked === 'boolean') vehLocked = opts.locked;
     renderScreen(opts.initialScreen || 'home');
 };
-window.__polarAppUpdateLive = function (patch, locked) {
-    if (patch) Object.assign(__polarLive, patch);
+window.__cloudAppUpdateLive = function (patch, locked) {
+    if (patch) Object.assign(__cloudLive, patch);
     if (typeof locked === 'boolean') vehLocked = locked;
     if (curScr === 'home' || curScr === 'control' || curScr === 'me') {
         renderScreen(curScr);
     }
 };
-window.__polarAppGoto = gotoScr;
-window.__polarAppGoBack = goBack;
+window.__cloudAppGoto = gotoScr;
+window.__cloudAppGoBack = goBack;

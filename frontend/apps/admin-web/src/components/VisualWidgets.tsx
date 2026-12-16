@@ -1,5 +1,5 @@
 import React from 'react';
-import type { GeofenceItem, TrackPoint, VehicleItem } from '@polar/shared-api';
+import type { GeofenceItem, TrackPoint, VehicleItem } from '@cloud/shared-api';
 
 /**
  * Projects lat/lng coordinates into a clean 800x420 SVG viewport for Shanghai/China demo points.

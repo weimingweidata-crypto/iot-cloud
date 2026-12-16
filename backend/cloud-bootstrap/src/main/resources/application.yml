@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8088}
+
+spring:
+  application:
+    name: cloud-iot-cloud
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cloud_iot_cloud}
+    username: ${DB_USER:cloud}
+    password: ${DB_PASSWORD:cloud_dev_pass}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+cloud:
+  jwt:
+    secret: ${JWT_SECRET:CloudDynamicsDevOnlyJwtSecretKeyChangeInProd2026!}
+    access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:86400}
+    refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:2592000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId:-none}] %logger{36} - %msg%n"

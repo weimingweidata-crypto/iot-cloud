@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { VehicleItem } from '@polar/shared-api';
+import type { VehicleItem } from '@cloud/shared-api';
 import { Activity, LogOut, RefreshCw } from 'lucide-react';
 import { adminApi } from './api';
 import { AdminSession, LoginPage } from './pages/LoginPage';
@@ -12,18 +12,18 @@ import {
 
 declare global {
   interface Window {
-    __polarAdminBoot?: (opts?: { initialPage?: string; roleLabel?: string }) => void;
-    __polarAdminGoto?: (id: string) => void;
-    __polarAdminToast?: (msg: string) => void;
-    __polarAdminCloseDrawer?: () => void;
-    __polarAdminClockTimer?: number | null;
+    __cloudAdminBoot?: (opts?: { initialPage?: string; roleLabel?: string }) => void;
+    __cloudAdminGoto?: (id: string) => void;
+    __cloudAdminToast?: (msg: string) => void;
+    __cloudAdminCloseDrawer?: () => void;
+    __cloudAdminClockTimer?: number | null;
     closeDrawer?: () => void;
   }
 }
 
 let engineScriptPromise: Promise<void> | null = null;
 function loadAdminEngineScript(): Promise<void> {
-  if (window.__polarAdminBoot) return Promise.resolve();
+  if (window.__cloudAdminBoot) return Promise.resolve();
   if (!engineScriptPromise) {
     engineScriptPromise = new Promise<void>((resolve, reject) => {
       const script = document.createElement('script');
@@ -39,7 +39,7 @@ function loadAdminEngineScript(): Promise<void> {
 
 export default function App() {
   const [session, setSession] = useState<AdminSession | null>(() => {
-    const raw = localStorage.getItem('polar_admin_session');
+    const raw = localStorage.getItem('cloud_admin_session');
     if (!raw || !adminApi.getToken()) return null;
     try { return JSON.parse(raw) as AdminSession; } catch { return null; }
   });
@@ -66,8 +66,8 @@ export default function App() {
   summaryRef.current = liveSummary;
 
   const notify = (msg: string, err = false) => {
-    if (!err && window.__polarAdminToast) {
-      window.__polarAdminToast(msg);
+    if (!err && window.__cloudAdminToast) {
+      window.__cloudAdminToast(msg);
       return;
     }
     setReactToast({ msg, err });
@@ -76,7 +76,7 @@ export default function App() {
 
   useEffect(() => {
     adminApi.setOnUnauthorized(() => {
-      localStorage.removeItem('polar_admin_session');
+      localStorage.removeItem('cloud_admin_session');
       setSession(null);
       setReactToast({ msg: '登录凭证已失效，已安全返回登录页', err: true });
       window.setTimeout(() => setReactToast(null), 3500);
@@ -105,7 +105,7 @@ export default function App() {
         if (cancelled || !mainRef.current) return;
 
         mainRef.current.innerHTML = html;
-        window.__polarAdminBoot?.({
+        window.__cloudAdminBoot?.({
           initialPage: 'dashboard',
           roleLabel: `${session.roleName || session.principal.displayName} [${session.principal.dataScope}]`,
         });
@@ -125,14 +125,14 @@ export default function App() {
       const detail = (ev as CustomEvent<string>).detail;
       if (detail) setCurrentPage(detail);
     };
-    window.addEventListener('polar:admin:page', onPageChanged);
+    window.addEventListener('cloud:admin:page', onPageChanged);
 
     return () => {
       cancelled = true;
-      window.removeEventListener('polar:admin:page', onPageChanged);
-      if (window.__polarAdminClockTimer) {
-        clearInterval(window.__polarAdminClockTimer);
-        window.__polarAdminClockTimer = null;
+      window.removeEventListener('cloud:admin:page', onPageChanged);
+      if (window.__cloudAdminClockTimer) {
+        clearInterval(window.__cloudAdminClockTimer);
+        window.__cloudAdminClockTimer = null;
       }
     };
   }, [session]);
@@ -168,7 +168,7 @@ export default function App() {
   const handleGlobalSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== 'Enter') return;
     const kw = searchText.trim();
-    window.__polarAdminGoto?.('vehicle');
+    window.__cloudAdminGoto?.('vehicle');
     if (kw) {
       const input = document.querySelector<HTMLInputElement>('#page-vehicle input.ipt');
       if (input) {
@@ -181,7 +181,7 @@ export default function App() {
 
   const logout = () => {
     adminApi.setToken(null, null);
-    localStorage.removeItem('polar_admin_session');
+    localStorage.removeItem('cloud_admin_session');
     setSession(null);
   };
 
@@ -205,7 +205,7 @@ export default function App() {
             </svg>
           </div>
           <div>
-            <b>物联网 PolarDynamics</b>
+            <b>物联网 CloudDynamics</b>
             <span>智能网联云平台 · 管理端</span>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function App() {
             <RefreshCw size={13} />
           </button>
           <span className="top-time" id="topTime">2026-12-16 11:35:00</span>
-          <div className="icon-btn" title="告警通知" onClick={() => window.__polarAdminGoto?.('alarm')}>
+          <div className="icon-btn" title="告警通知" onClick={() => window.__cloudAdminGoto?.('alarm')}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" />
             </svg>
@@ -288,12 +288,12 @@ export default function App() {
       </div>
 
       {/* ==================== 原型车辆详情抽屉 ==================== */}
-      <div className="drawer-mask" id="drawerMask" onClick={() => window.__polarAdminCloseDrawer?.()} />
+      <div className="drawer-mask" id="drawerMask" onClick={() => window.__cloudAdminCloseDrawer?.()} />
       <div className="drawer" id="vehDrawer">
         <div className="dh">
           <b>车辆详情</b>
           <span className="mono" id="drawerSn" style={{ marginLeft: 10, color: 'var(--faint)', fontSize: 12 }} />
-          <span className="x" onClick={() => window.__polarAdminCloseDrawer?.()}>×</span>
+          <span className="x" onClick={() => window.__cloudAdminCloseDrawer?.()}>×</span>
         </div>
         <div className="db" id="drawerBody" />
       </div>

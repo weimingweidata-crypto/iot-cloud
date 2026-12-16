@@ -1,6 +1,0 @@
-package com.polardynamics.iot.domain.iam;
-
-public interface PasswordVerifierPort {
-    boolean matches(String rawPassword, String encodedHash);
-    String encode(String rawPassword);
-}

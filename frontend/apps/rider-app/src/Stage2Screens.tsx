@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import type { VehicleItem } from '@polar/shared-api';
+import type { VehicleItem } from '@cloud/shared-api';
 import { ChevronLeft, Heart, Key, Plus, Send, Shield, Sparkles, Trash2 } from 'lucide-react';
 import { riderApi } from './api';
 
@@ -323,7 +323,7 @@ export function Stage2ScreenRenderer({
       <div>
         <Nav />
         <div className="hero-card">
-          <div style={{ fontSize: 11, color: '#7dd8b5' }}>POLAR ENERGY · BaaS + V2G + 碳资产</div>
+          <div style={{ fontSize: 11, color: '#7dd8b5' }}>CLOUD ENERGY · BaaS + V2G + 碳资产</div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 }}>
             <b style={{ fontSize: 26 }}>¥{((carbon?.estimatedValueCny ?? 160.7) + 8420).toLocaleString()}</b>
             <span style={{ fontSize: 11, color: '#4fd6a5' }}>碳持仓 {carbon?.carbonBalanceTons ?? 1.86} tCO₂e</span>
@@ -403,7 +403,7 @@ export function Stage2ScreenRenderer({
     <div>
       <Nav />
       <div className="hero-card">
-        <div style={{ fontSize: 11, color: '#7dd8b5' }}>POLAR DYNAMICS · {screen.toUpperCase()}</div>
+        <div style={{ fontSize: 11, color: '#7dd8b5' }}>CLOUD DYNAMICS · {screen.toUpperCase()}</div>
         <b style={{ fontSize: 18 }}>{titleMap[screen] || screen}</b>
         <div style={{ fontSize: 11.5, color: '#cbd5e1', marginTop: 4 }}>
           {activeVehicle ? `已关联车辆：${activeVehicle.modelName} (${activeVehicle.sn})` : '实时云端同步中'}
@@ -467,7 +467,7 @@ export function Stage2ScreenRenderer({
       {screen === 'climate' && (<>{renderToggleCard('低温电池自预热 (-30℃)', '出发前 10 分钟自动预热电芯', 'climatePreheat')}{renderToggleCard('雨雪湿地防滑模式 (IPX7)', '限制起步峰值扭矩防打滑', 'climateRain')}</>)}
       {screen === 'hud' && renderToggleCard('5 寸车载 HUD 抬头投屏 (BLE 5.3)', '38ms 低延迟同步导航转向与来电', 'hudEnabled')}
       {screen === 'nvh' && renderToggleCard('NVH 58dB 静音工程模式', 'FOC 正弦波矢量静音电控调校', 'nvhQuiet')}
-      {screen === 'helmet' && renderToggleCard('智能头盔转向灯同步 & 蓝牙对讲', '已配对 Polar Helmet Pro', 'helmetSync')}
+      {screen === 'helmet' && renderToggleCard('智能头盔转向灯同步 & 蓝牙对讲', '已配对 Cloud Helmet Pro', 'helmetSync')}
       {screen === 'privacy' && (<>{renderToggleCard('UBI 安全驾驶数据授权变现', '联邦学习数据不出域，保费立减', 'privacyUbi')}{renderToggleCard('位置轨迹 PIPL 端到端加密', '仅本人授权可见', 'privacyEnc')}</>)}
       {screen === 'global' && (
         <div className="a-card">

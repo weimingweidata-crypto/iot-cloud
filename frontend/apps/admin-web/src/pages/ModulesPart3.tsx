@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import type { ServiceStoreItem, ServiceTicketItem } from '@polar/shared-api';
+import type { ServiceStoreItem, ServiceTicketItem } from '@cloud/shared-api';
 import { adminApi, formatTime, STATUS_BADGE } from '../api';
 import { HBarList } from '../components/VisualWidgets';
 
@@ -247,12 +247,12 @@ export function SystemView({ refreshTick }: { refreshTick: number }) {
           <table className="tbl">
             <thead><tr><th>参数键</th><th>当前生效值</th><th>说明与治理策略</th></tr></thead>
             <tbody>
-              <tr><td className="mono">polar.jwt.access-ttl-seconds</td><td><b>86400s (24h)</b></td><td>Access Token 有效期，过期自动通过 Refresh Token (30d) 无感续签</td></tr>
-              <tr><td className="mono">polar.security.prod-secret-guard</td><td><span className="badge b-green">ENABLED</span></td><td>生产 Profile 强制校验 JWT_SECRET 环境变量 ≥32 字符，禁止默认开发密钥</td></tr>
-              <tr><td className="mono">polar.telemetry.offline-threshold</td><td><b>10 分钟</b></td><td>超 10 分钟无 T-Box 心跳自动判定 OFFLINE 并拦截常规控车</td></tr>
-              <tr><td className="mono">polar.ota.min-soc-percent</td><td><b>30%</b></td><td>OTA 组合规约强拦截：SM2 签名 + SOC ≥ 30% + 静止 + 基线匹配</td></tr>
-              <tr><td className="mono">polar.ratelimit.per-ip-minute</td><td><b>600 req/min</b></td><td>API 滑动窗口限流 + 安全响应头 (nosniff / SAMEORIGIN)</td></tr>
-              <tr><td className="mono">polar.plugin.alarm-rules</td><td><b>7 条（含低温 SPI 插件）</b></td><td>开放封闭插件管道，新增 AlarmDetectionRule Bean 自动注册</td></tr>
+              <tr><td className="mono">cloud.jwt.access-ttl-seconds</td><td><b>86400s (24h)</b></td><td>Access Token 有效期，过期自动通过 Refresh Token (30d) 无感续签</td></tr>
+              <tr><td className="mono">cloud.security.prod-secret-guard</td><td><span className="badge b-green">ENABLED</span></td><td>生产 Profile 强制校验 JWT_SECRET 环境变量 ≥32 字符，禁止默认开发密钥</td></tr>
+              <tr><td className="mono">cloud.telemetry.offline-threshold</td><td><b>10 分钟</b></td><td>超 10 分钟无 T-Box 心跳自动判定 OFFLINE 并拦截常规控车</td></tr>
+              <tr><td className="mono">cloud.ota.min-soc-percent</td><td><b>30%</b></td><td>OTA 组合规约强拦截：SM2 签名 + SOC ≥ 30% + 静止 + 基线匹配</td></tr>
+              <tr><td className="mono">cloud.ratelimit.per-ip-minute</td><td><b>600 req/min</b></td><td>API 滑动窗口限流 + 安全响应头 (nosniff / SAMEORIGIN)</td></tr>
+              <tr><td className="mono">cloud.plugin.alarm-rules</td><td><b>7 条（含低温 SPI 插件）</b></td><td>开放封闭插件管道，新增 AlarmDetectionRule Bean 自动注册</td></tr>
             </tbody>
           </table>
         </div></div>

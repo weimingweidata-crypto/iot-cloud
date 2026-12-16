@@ -204,7 +204,7 @@ export function AiEngineView({ refreshTick, notify, onNavigate }: { refreshTick:
       </div>
 
       <div className="kpi-grid">
-        <div className="kpi"><div className="kpi-label">当前激活 AI 子引擎</div><div className="kpi-val" style={{ fontSize: 16 }}>{AI_TABS[subTab]}</div><div className="kpi-sub">PolarPHM-v3.2 在线推理</div></div>
+        <div className="kpi"><div className="kpi-label">当前激活 AI 子引擎</div><div className="kpi-val" style={{ fontSize: 16 }}>{AI_TABS[subTab]}</div><div className="kpi-sub">CloudPHM-v3.2 在线推理</div></div>
         <div className="kpi"><div className="kpi-label">推理 P50 / P99 延迟</div><div className="kpi-val">14<small>ms / 38ms</small></div><div className="kpi-sub">SLA 99.98% 达标</div></div>
         <div className="kpi"><div className="kpi-label">预测准确率 / 运力匹配</div><div className="kpi-val">94.6<small>% / 98.6%</small></div></div>
         <div className="kpi"><div className="kpi-label">高风险待预派车辆</div><div className="kpi-val">{items.filter((i) => i.status === 'PENDING_DISPATCH').length}<small>台</small></div></div>
@@ -395,9 +395,9 @@ const INNOVATION_META: Record<string, {
   },
   edge: {
     title: '边缘计算节点 (5G+MEC)',
-    desc: '边云拓扑总览 · GPU 算力调度 · PolarPHM AI 模型灰度下发',
+    desc: '边云拓扑总览 · GPU 算力调度 · CloudPHM AI 模型灰度下发',
     tabs: ['① 边云拓扑总览', '② AI 模型灰度发布', '③ 节点算力调度', '④ 5G+MEC 协同', '⑤ 头部 5 家边云能力对标'],
-    kpis: [{ l: '区域边缘集群', v: '3 节点', s: '华东/华南/西南' }, { l: '峰值推理 QPS', v: '106,600' }, { l: '模型版本', v: 'PolarPHM-v3.2' }],
+    kpis: [{ l: '区域边缘集群', v: '3 节点', s: '华东/华南/西南' }, { l: '峰值推理 QPS', v: '106,600' }, { l: '模型版本', v: 'CloudPHM-v3.2' }],
     cols: [{ k: 'nodeId', h: '节点 ID', mono: true }, { k: 'region', h: '区域 MEC' }, { k: 'gpuUtil', h: 'GPU 利用率 (%)' }, { k: 'qps', h: '实时 QPS' }, { k: 'modelVersion', h: '模型版本', mono: true }, { k: 'latencyMs', h: '延迟 (ms)' }, { k: 'status', h: '状态' }],
     toggleField: 'status', toggleVals: ['HEALTHY', 'GRAY_UPDATING'],
   },

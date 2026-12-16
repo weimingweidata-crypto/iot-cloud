@@ -6,7 +6,7 @@ This guide covers containerized deployment with Docker Compose, mandatory produc
 
 ## 1. Security Prerequisites (Mandatory for Production)
 
-When running with `SPRING_PROFILES_ACTIVE=prod`, **PolarDynamics Backend enforces a Fail-Fast Startup Guard** in `JwtTokenProviderAdapter`:
+When running with `SPRING_PROFILES_ACTIVE=prod`, **CloudDynamics Backend enforces a Fail-Fast Startup Guard** in `JwtTokenProviderAdapter`:
 
 - Startup **will abort immediately** if `JWT_SECRET` is omitted, equals the development fallback value, or is shorter than **32 bytes**.
 - Generate a cryptographically strong secret before deploying:
@@ -33,8 +33,8 @@ Edit `deploy/.env` for production:
 SPRING_PROFILES_ACTIVE=prod
 SERVER_PORT=8088
 
-DB_NAME=polar_iot_cloud
-DB_USER=polar_prod
+DB_NAME=cloud_iot_cloud
+DB_USER=cloud_prod
 DB_PASSWORD=<STRONG_POSTGRES_PASSWORD>
 
 REDIS_HOST=redis

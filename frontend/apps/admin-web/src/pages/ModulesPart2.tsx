@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import type { AlarmItem, BatteryItem, FirmwareItem, GeofenceItem, OtaCampaignItem, SwapCabinetItem, SwapOrderItem, VehicleItem } from '@polar/shared-api';
+import type { AlarmItem, BatteryItem, FirmwareItem, GeofenceItem, OtaCampaignItem, SwapCabinetItem, SwapOrderItem, VehicleItem } from '@cloud/shared-api';
 import { adminApi, formatTime, STATUS_BADGE } from '../api';
 import { HBarList, VehicleGeoMap } from '../components/VisualWidgets';
 

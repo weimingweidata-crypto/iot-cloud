@@ -1,4 +1,4 @@
-import type { AlarmItem, VehicleItem } from '@polar/shared-api';
+import type { AlarmItem, VehicleItem } from '@cloud/shared-api';
 import { adminApi } from '../api';
 
 interface DashboardSnapshot {
@@ -20,7 +20,7 @@ export interface LiveBackendSummary {
 
 /**
  * Bridges real Spring Boot backend data & write operations into the
- * pixel-exact PolarDynamics Admin Prototype engine (Option A).
+ * pixel-exact CloudDynamics Admin Prototype engine (Option A).
  */
 export async function fetchLiveBackendSummary(): Promise<LiveBackendSummary> {
   try {
@@ -59,9 +59,9 @@ export async function fetchLiveBackendSummary(): Promise<LiveBackendSummary> {
  */
 export function bindPrototypeBackendMirror(getSummary: () => LiveBackendSummary, onSynced: () => void) {
   const w = window as unknown as {
-    __polarAdminToastHook?: (msg: string) => void;
+    __cloudAdminToastHook?: (msg: string) => void;
   };
-  w.__polarAdminToastHook = (msg: string) => {
+  w.__cloudAdminToastHook = (msg: string) => {
     const summary = getSummary();
     if (!summary.connected || !summary.primaryVehicleId) return;
 

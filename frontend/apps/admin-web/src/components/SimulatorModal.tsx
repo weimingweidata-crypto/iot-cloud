@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { VehicleItem } from '@polar/shared-api';
+import type { VehicleItem } from '@cloud/shared-api';
 import { adminApi } from '../api';
 
 export function SimulatorModal({

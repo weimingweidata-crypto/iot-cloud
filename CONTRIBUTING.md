@@ -1,6 +1,6 @@
-# Contributing to PolarDynamics IoT Cloud
+# Contributing to CloudDynamics IoT Cloud
 
-Thank you for your interest in contributing to **PolarDynamics IoT Cloud**! This project adheres to **Hexagonal Domain-Driven Design (DDD)** and **GitHub Spec Kit** specifications to keep the codebase clean, modular, and production-ready.
+Thank you for your interest in contributing to **CloudDynamics IoT Cloud**! This project adheres to **Hexagonal Domain-Driven Design (DDD)** and **GitHub Spec Kit** specifications to keep the codebase clean, modular, and production-ready.
 
 ---
 
@@ -9,7 +9,7 @@ Thank you for your interest in contributing to **PolarDynamics IoT Cloud**! This
 All contributions must comply with `.specify/memory/constitution.md` and `doc/DDD_软件开发与AI编码规范.md`:
 
 1. **Strict Hexagonal Dependency Direction**:
-   - `polar-domain` **MUST NOT** depend on Spring (`org.springframework.*`), Jakarta (`jakarta.*`), JPA, Jackson, JWT, or any outer layer (`application`, `infrastructure`, `interfaces`).
+   - `cloud-domain` **MUST NOT** depend on Spring (`org.springframework.*`), Jakarta (`jakarta.*`), JPA, Jackson, JWT, or any outer layer (`application`, `infrastructure`, `interfaces`).
    - Enforced automatically by `HexagonalArchitectureTest` (ArchUnit) during `mvn test`.
 2. **Rich Domain Model**:
    - Put invariants, state transitions, and safety guards inside Aggregate Roots, Value Objects, or Domain Services — never leak core rules into REST controllers.
@@ -27,8 +27,8 @@ All contributions must comply with `.specify/memory/constitution.md` and `doc/DD
 For new features or major refactors:
 
 1. Create or update the feature spec under `specs/<feature-id>/spec.md`.
-2. Update database schema exclusively via forward-only Flyway migrations (`backend/polar-infrastructure/src/main/resources/db/migration/V<N>__*.sql`). Never edit already-released migrations.
-3. Write pure-Java unit tests in `polar-domain` before or alongside implementation.
+2. Update database schema exclusively via forward-only Flyway migrations (`backend/cloud-infrastructure/src/main/resources/db/migration/V<N>__*.sql`). Never edit already-released migrations.
+3. Write pure-Java unit tests in `cloud-domain` before or alongside implementation.
 
 ---
 

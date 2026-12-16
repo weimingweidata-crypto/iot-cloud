@@ -10,7 +10,7 @@ importers:
 
   apps/admin-web:
     dependencies:
-      '@polar/shared-api':
+      '@cloud/shared-api':
         specifier: workspace:*
         version: link:../../packages/shared-api
       lucide-react:
@@ -41,7 +41,7 @@ importers:
 
   apps/rider-app:
     dependencies:
-      '@polar/shared-api':
+      '@cloud/shared-api':
         specifier: workspace:*
         version: link:../../packages/shared-api
       lucide-react:

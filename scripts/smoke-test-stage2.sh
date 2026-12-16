@@ -2,14 +2,14 @@
 set -euo pipefail
 
 API="${API_BASE:-http://localhost:8088}"
-echo "=== PolarDynamics Stage 2 Full Prototype & Hardening Smoke Test (${API}) ==="
+echo "=== CloudDynamics Stage 2 Full Prototype & Hardening Smoke Test (${API}) ==="
 
 # 1. Admin login + Refresh Token rotation + Rate-Limit Headers
-LOGIN_JSON=$(curl -sD /tmp/polar_headers.txt -X POST "${API}/api/v1/admin/auth/login" \
-  -H "Content-Type: application/json" -d '{"username":"admin","password":"Polar@2026"}')
+LOGIN_JSON=$(curl -sD /tmp/cloud_headers.txt -X POST "${API}/api/v1/admin/auth/login" \
+  -H "Content-Type: application/json" -d '{"username":"admin","password":"Cloud@2026"}')
 ADMIN_RT=$(echo "${LOGIN_JSON}" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['refreshToken'])")
-grep -qi "X-RateLimit-Limit" /tmp/polar_headers.txt
-grep -qi "X-Content-Type-Options: nosniff" /tmp/polar_headers.txt
+grep -qi "X-RateLimit-Limit" /tmp/cloud_headers.txt
+grep -qi "X-Content-Type-Options: nosniff" /tmp/cloud_headers.txt
 
 ADMIN_TOKEN=$(curl -sf -X POST "${API}/api/v1/admin/auth/refresh" \
   -H "Content-Type: application/json" -d "{\"refreshToken\":\"${ADMIN_RT}\"}" \

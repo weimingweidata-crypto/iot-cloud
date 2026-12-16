@@ -1,6 +1,6 @@
 <div align="center">
 
-# 物联网 · PolarDynamics EV Smart IoT Cloud Platform
+# 物联网 · CloudDynamics EV Smart IoT Cloud Platform
 
 **工业级两轮电动车智能网联云平台（Web 运营管理平台 27 菜单 + C 端车主 App 50 屏全景闭环）**
 
@@ -20,20 +20,20 @@
 > 如果这个项目对你有帮助，欢迎点一个 ⭐ [Star](https://github.com/weimingweidata-crypto/iot-cloud) 支持一下，这是持续更新的动力！
 
 <p align="center">
-  <img src="docs/screenshots/demo.gif" alt="PolarDynamics IoT Cloud 全景演示" width="900" />
+  <img src="docs/screenshots/demo.gif" alt="CloudDynamics IoT Cloud 全景演示" width="900" />
 </p>
 
 ---
 
 ## ✨ 项目简介
 
-**PolarDynamics（物联网）IoT Cloud** 是一套面向两轮电动车全生命周期管理的开源工业级智能网联平台，基于 **六边形架构（Hexagonal Architecture）+ DDD 领域驱动设计 + GitHub Spec Kit 规约驱动开发** 构建。
+**CloudDynamics（物联网）IoT Cloud** 是一套面向两轮电动车全生命周期管理的开源工业级智能网联平台，基于 **六边形架构（Hexagonal Architecture）+ DDD 领域驱动设计 + GitHub Spec Kit 规约驱动开发** 构建。
 
 平台完整打通 **车端 T-Box 遥测接入 → 云端领域事件与风控规则引擎 → Web B 端 8 大组 27 菜单（含全量右侧子 Tab 闭环） → C 端车主 App 10 大旅程 50 屏交互 → PostgreSQL / Flyway 真库持久化** 全链路，支持 3 分钟本地一键启动体验与生产级容器化部署。
 
 ### 核心亮点
 
-- **严格六边形 DDD 分层（ArchUnit 门禁守护）**：`polar-domain` 零 Spring / JPA / Jackson 依赖，所有核心业务不变量（如 GB 17761 车速/限速安全门禁、OTA 双校验、BMS 热失控告警规则、围栏几何判定）均沉淀在纯 Java 领域模型中，由 `HexagonalArchitectureTest` 编译测试强制校验。
+- **严格六边形 DDD 分层（ArchUnit 门禁守护）**：`cloud-domain` 零 Spring / JPA / Jackson 依赖，所有核心业务不变量（如 GB 17761 车速/限速安全门禁、OTA 双校验、BMS 热失控告警规则、围栏几何判定）均沉淀在纯 Java 领域模型中，由 `HexagonalArchitectureTest` 编译测试强制校验。
 - **开闭原则插件化 SPI 扩展**：内置 `AlarmRulePipeline` 可插拔风控规则管线（附参考插件 `LowTempBatteryProtectionPlugin`），支持零改动核心引擎接入自定义遥测告警、指令策略与 EMQX MQTT 车云网关适配器。
 - **Web 运营端 27/27 全菜单 + 全量右侧多 Tab 闭环**：覆盖驾驶舱、车辆档案（8 Tab）、实时监控（8 Tab）、轨迹回放（8 Tab）、异常告警（4 Tab）、电子围栏（8 Tab 含模板市场一键导入）、电池 BMS/RWA/V2G/碳交易（6 Tab）、OTA 升级（3 Tab）、售后工单（含 SLA 监控）、用户运营、数据分析（4 Tab）、AI 智能引擎中心（12 Tab 含一键预派工单）、PaaS 开放平台、SDV 软件定义、8 大创新中心（共 45 子 Tab）及系统设置（4 Tab）。
 - **C 端车主 App 50/50 全屏 · 10 大旅程**：支持远程解锁/寻车/设防、电池 BMS 健康度、蓝牙/NFC 1 车 5 钥匙分享、积分商城签到兑换、SDV 功能订阅、家庭账号 Pro（GB 17761 儿童 15km/h 限速守护）、智能场景、骑行社区、碳交易及 AI 出行助理。
@@ -45,7 +45,7 @@
 
 ### 1. P0 核心业务闭环（运营驾驶舱 & 实时车联网监控）
 
-| P0 · 运营驾驶舱（POLAR ENERGY + MaaS 双驾驶舱） | P0 · 车联网实时监控中心 & 远程控车 ACK 闭环 |
+| P0 · 运营驾驶舱（CLOUD ENERGY + MaaS 双驾驶舱） | P0 · 车联网实时监控中心 & 远程控车 ACK 闭环 |
 | :---: | :---: |
 | ![运营驾驶舱](docs/screenshots/admin-dashboard.png) | ![车联网实时监控中心](docs/screenshots/admin-monitor.png) |
 
@@ -70,19 +70,19 @@
 ```mermaid
 flowchart TB
   subgraph Clients["前端应用层 (pnpm Monorepo · React 19 + TypeScript + Vite 6)"]
-    ADMIN["Web 运营管理平台\n@polar/admin-web :5180\n(27 菜单 · 全量右侧子 Tab)"]
-    RIDER["C 端车主 App\n@polar/rider-app :5181\n(10 大旅程 · 50 屏全景)"]
-    SHARED["共享契约与双令牌刷新 SDK\n@polar/shared-api"]
+    ADMIN["Web 运营管理平台\n@cloud/admin-web :5180\n(27 菜单 · 全量右侧子 Tab)"]
+    RIDER["C 端车主 App\n@cloud/rider-app :5181\n(10 大旅程 · 50 屏全景)"]
+    SHARED["共享契约与双令牌刷新 SDK\n@cloud/shared-api"]
     ADMIN --> SHARED
     RIDER --> SHARED
   end
 
   subgraph Backend["后端六边形架构 (Java 21 · Spring Boot 3.4.5 · 6-Module Maven)"]
-    IF["polar-interfaces\nREST Controllers · DTO · 统一错误码 · ApiSecurityHardeningFilter"]
-    APP["polar-application\nUseCase 编排 · 事务边界 · 数据权限过滤 · Demo 保活调度"]
-    DOM["polar-domain (纯 Java 零框架依赖)\nAggregate Roots · Value Objects · Domain Services · AlarmRulePipeline SPI · Outbound Ports"]
-    INFRA["polar-infrastructure\nSpring Data JDBC · Flyway · JWT 双令牌 · SPI 插件配置 · T-Box 网关适配器"]
-    BOOT["polar-bootstrap\nSpring Boot 启动组装 · ArchUnit 六边形架构门禁测试"]
+    IF["cloud-interfaces\nREST Controllers · DTO · 统一错误码 · ApiSecurityHardeningFilter"]
+    APP["cloud-application\nUseCase 编排 · 事务边界 · 数据权限过滤 · Demo 保活调度"]
+    DOM["cloud-domain (纯 Java 零框架依赖)\nAggregate Roots · Value Objects · Domain Services · AlarmRulePipeline SPI · Outbound Ports"]
+    INFRA["cloud-infrastructure\nSpring Data JDBC · Flyway · JWT 双令牌 · SPI 插件配置 · T-Box 网关适配器"]
+    BOOT["cloud-bootstrap\nSpring Boot 启动组装 · ArchUnit 六边形架构门禁测试"]
 
     IF --> APP
     APP --> DOM
@@ -166,14 +166,14 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 
 ```bash
 # 1. 初始化数据库（确保 PostgreSQL 与 Redis 已运行）
-createdb polar_iot_cloud || true
-psql -d postgres -c "CREATE USER polar WITH PASSWORD 'polar_dev_pass';" 2>/dev/null || true
-psql -d postgres -c "GRANT ALL PRIVILEGES ON DATABASE polar_iot_cloud TO polar;"
-psql -d polar_iot_cloud -c "GRANT ALL ON SCHEMA public TO polar;"
+createdb cloud_iot_cloud || true
+psql -d postgres -c "CREATE USER cloud WITH PASSWORD 'cloud_dev_pass';" 2>/dev/null || true
+psql -d postgres -c "GRANT ALL PRIVILEGES ON DATABASE cloud_iot_cloud TO cloud;"
+psql -d cloud_iot_cloud -c "GRANT ALL ON SCHEMA public TO cloud;"
 
 # 2. 编译、运行全部单元测试 + ArchUnit 架构守卫测试，并启动后端 (:8088)
 mvn -f backend/pom.xml test package
-java -jar backend/polar-bootstrap/target/polar-bootstrap-0.1.0-SNAPSHOT.jar
+java -jar backend/cloud-bootstrap/target/cloud-bootstrap-0.1.0-SNAPSHOT.jar
 
 # 3. 新终端启动前端（Web 运营端 :5180 与 C 端 App :5181）
 cd frontend && pnpm install
@@ -196,9 +196,9 @@ Flyway 在首次启动时自动执行 `V1`（核心表结构）、`V2`（基础�
 
 | 端 | 访问地址 | 账号 / 手机号 | 密码 / 验证码 | 角色与数据域说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Web 运营管理端** | `http://localhost:5180` | `admin` | `Polar@2026` | 超级管理员（`ALL` 全局数据域） |
-| **Web 运营管理端** | `http://localhost:5180` | `store.xz` | `Polar@2026` | 门店店长（`STORE` 门店隔离数据域） |
-| **Web 运营管理端** | `http://localhost:5180` | `zhang.m` | `Polar@2026` | 售后客服（`CUSTOMER_SERVICE`） |
+| **Web 运营管理端** | `http://localhost:5180` | `admin` | `Cloud@2026` | 超级管理员（`ALL` 全局数据域） |
+| **Web 运营管理端** | `http://localhost:5180` | `store.xz` | `Cloud@2026` | 门店店长（`STORE` 门店隔离数据域） |
+| **Web 运营管理端** | `http://localhost:5180` | `zhang.m` | `Cloud@2026` | 售后客服（`CUSTOMER_SERVICE`） |
 | **C 端车主 App** | `http://localhost:5181` | `13800136211` | `8866` | 预置车主（已绑定示范车辆，亦支持任意 11 位手机号注册并扫码绑定 `YD2026080123990`） |
 | **后端健康检查** | `http://localhost:8088/actuator/health` | — | — | Spring Boot Actuator 健康探针 |
 
@@ -212,8 +212,8 @@ Flyway 在首次启动时自动执行 `V1`（核心表结构）、`V2`（基础�
 | :--- | :--- | :--- |
 | `SPRING_PROFILES_ACTIVE` | `dev` | 运行环境；设为 `prod` 时自动激活 `JWT_SECRET` Fail-Fast 安全守卫 |
 | `SERVER_PORT` | `8088` | 后端 HTTP 服务端口 |
-| `DB_HOST` / `DB_PORT` / `DB_NAME` | `localhost` / `5432` / `polar_iot_cloud` | PostgreSQL 连接信息 |
-| `DB_USER` / `DB_PASSWORD` | `polar` / `polar_dev_pass` | PostgreSQL 凭据（生产环境必须通过 Secret 注入） |
+| `DB_HOST` / `DB_PORT` / `DB_NAME` | `localhost` / `5432` / `cloud_iot_cloud` | PostgreSQL 连接信息 |
+| `DB_USER` / `DB_PASSWORD` | `cloud` / `cloud_dev_pass` | PostgreSQL 凭据（生产环境必须通过 Secret 注入） |
 | `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | `localhost` / `6379` / 空 | Redis 连接信息 |
 | `JWT_SECRET` | 开发占位符（`prod` 禁止） | HS256 签名密钥，生产环境必须 ≥ 32 字节高熵随机串 |
 | `JWT_ACCESS_TTL_SECONDS` | `86400`（24h） | Access Token 有效期 |
@@ -227,12 +227,12 @@ Flyway 在首次启动时自动执行 `V1`（核心表结构）、`V2`（基础�
 ```text
 iot-cloud/
 ├── backend/                          # Java 21 + Spring Boot 3.4.5 六边形 DDD 后端
-│   ├── polar-common/                 # 统一返回结构、错误码、基础值对象
-│   ├── polar-domain/                 # 纯 Java 领域核心（零框架依赖）+ SPI 接口定义
-│   ├── polar-application/            # 用例编排、事务边界、权限过滤与保活调度
-│   ├── polar-infrastructure/         # PostgreSQL/Flyway 持久化、JWT 适配器、SPI 插件装配
-│   ├── polar-interfaces/             # Web/App REST 控制器、DTO 与安全限流过滤器
-│   └── polar-bootstrap/              # 启动入口与 ArchUnit 架构约束测试
+│   ├── cloud-common/                 # 统一返回结构、错误码、基础值对象
+│   ├── cloud-domain/                 # 纯 Java 领域核心（零框架依赖）+ SPI 接口定义
+│   ├── cloud-application/            # 用例编排、事务边界、权限过滤与保活调度
+│   ├── cloud-infrastructure/         # PostgreSQL/Flyway 持久化、JWT 适配器、SPI 插件装配
+│   ├── cloud-interfaces/             # Web/App REST 控制器、DTO 与安全限流过滤器
+│   └── cloud-bootstrap/              # 启动入口与 ArchUnit 架构约束测试
 ├── frontend/                         # pnpm Monorepo (React 19 + TypeScript + Vite 6)
 │   ├── packages/shared-api/          # 共享类型定义、API 客户端与 401 无感双令牌刷新器
 │   ├── apps/admin-web/               # Web B 端运营管理平台（27 菜单 + 全量右侧子 Tab）

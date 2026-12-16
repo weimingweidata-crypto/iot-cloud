@@ -1,4 +1,4 @@
-# 物联网行业 PolarDynamics · 电动车智能网联云平台
+# 物联网行业 CloudDynamics · 电动车智能网联云平台
 ## 阶段 0（谋定阶段）整体业务与技术架构蓝图
 
 > **文档状态**：阶段 0 评审稿（已初始化 GitHub Spec Kit 规格驱动底座 `.specify/`，零业务代码写入）  
@@ -368,9 +368,9 @@ iot-cloud/
 ├── doc/                               # 原始原型与 DDD 编码规范
 ├── backend/                           # Java 21 + Spring Boot 3.4 Maven 多模块（DDD 分层）
 │   ├── pom.xml
-│   ├── polar-common/                  # 统一错误码、基础值对象、DomainEvent/Outbox 抽象
-│   ├── polar-domain/                  # 【纯领域层】零框架依赖，按 7 个限界上下文分包
-│   │   └── src/main/java/com/polardynamics/iot/domain/
+│   ├── cloud-common/                  # 统一错误码、基础值对象、DomainEvent/Outbox 抽象
+│   ├── cloud-domain/                  # 【纯领域层】零框架依赖，按 7 个限界上下文分包
+│   │   └── src/main/java/com/clouddynamics/iot/domain/
 │   │       ├── vehicle/               # 车辆资产聚合、值对象、仓储接口
 │   │       ├── telemetry/             # 车况影子、轨迹行程、远程控车、风控策略
 │   │       ├── alarm/                 # 电子围栏、几何策略、告警规则与处置聚合
@@ -378,10 +378,10 @@ iot-cloud/
 │   │       ├── ota/                   # 固件包、灰度任务、升级准入规约
 │   │       ├── aftersales/            # 经销商、门店、售后工单与 SLA
 │   │       └── iam/                   # 账号、角色、数据域策略、审计模型
-│   ├── polar-application/             # 【应用层】Command/Query Handler、事务边界、事件编排
-│   ├── polar-infrastructure/          # 【基础设施层】PostgreSQL Repo、Flyway、Redis、Outbox、ACL/模拟器
-│   ├── polar-interfaces/              # 【接口适配层】Admin/App/IoT REST API、SSE、鉴权过滤器、OpenAPI
-│   └── polar-bootstrap/               # 启动入口、ArchUnit 架构守护测试、集成测试
+│   ├── cloud-application/             # 【应用层】Command/Query Handler、事务边界、事件编排
+│   ├── cloud-infrastructure/          # 【基础设施层】PostgreSQL Repo、Flyway、Redis、Outbox、ACL/模拟器
+│   ├── cloud-interfaces/              # 【接口适配层】Admin/App/IoT REST API、SSE、鉴权过滤器、OpenAPI
+│   └── cloud-bootstrap/               # 启动入口、ArchUnit 架构守护测试、集成测试
 ├── frontend/                          # pnpm Workspace 前端工程
 │   ├── package.json
 │   ├── pnpm-workspace.yaml

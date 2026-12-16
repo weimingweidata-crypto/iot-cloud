@@ -2,7 +2,7 @@
 set -euo pipefail
 
 API="${API_BASE:-http://localhost:8088}"
-echo "=== PolarDynamics Stage 1 P0 Full-Stack Smoke Test (${API}) ==="
+echo "=== CloudDynamics Stage 1 P0 Full-Stack Smoke Test (${API}) ==="
 
 # 1. Health check
 curl -sf "${API}/actuator/health" | grep -q '"status":"UP"'
@@ -11,10 +11,10 @@ echo "[PASS] 1. Actuator health UP"
 # 2. Admin login + Store DataScope check
 ADMIN_TOKEN=$(curl -sf -X POST "${API}/api/v1/admin/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"Polar@2026"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['accessToken'])")
+  -d '{"username":"admin","password":"Cloud@2026"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['accessToken'])")
 STORE_TOKEN=$(curl -sf -X POST "${API}/api/v1/admin/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"username":"store.xz","password":"Polar@2026"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['accessToken'])")
+  -d '{"username":"store.xz","password":"Cloud@2026"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['accessToken'])")
 
 ALL_CNT=$(curl -sf "${API}/api/v1/admin/vehicles" -H "Authorization: Bearer ${ADMIN_TOKEN}" | python3 -c "import sys,json; print(len(json.load(sys.stdin)['data']))")
 STORE_CNT=$(curl -sf "${API}/api/v1/admin/vehicles" -H "Authorization: Bearer ${STORE_TOKEN}" | python3 -c "import sys,json; print(len(json.load(sys.stdin)['data']))")

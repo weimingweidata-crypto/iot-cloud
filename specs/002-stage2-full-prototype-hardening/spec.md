@@ -7,7 +7,7 @@
 ## 1. Auth & Test Data Reliability Fixes
 - Dual-token JWT architecture: `accessToken` (24h dev / configurable) + `refreshToken` (30d).
 - `POST /api/v1/admin/auth/refresh` and `POST /api/v1/app/auth/refresh` renew access tokens seamlessly.
-- `@polar/shared-api` transparently retries `401` once via refresh token; if refresh fails, clears stale session and triggers `onUnauthorized` redirect to login.
+- `@cloud/shared-api` transparently retries `401` once via refresh token; if refresh fails, clears stale session and triggers `onUnauthorized` redirect to login.
 - Scheduled demo heartbeat keep-alive + rich `V3__stage2_full_schema_and_seed.sql` dataset + one-click "刷新演示心跳与数据" admin utility.
 
 ## 2. Full Web Admin Parity (All 27 Prototype Menus)
